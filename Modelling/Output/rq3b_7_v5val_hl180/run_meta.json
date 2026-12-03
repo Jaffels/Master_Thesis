@@ -1,0 +1,39 @@
+{
+ "hl": 180.0,
+ "rounds": 400,
+ "cache": "/sessions/rcw-01bkmqvwx6xbujz9bcqqffkq/work/hourly.parquet",
+ "tag": "_v5val_hl180",
+ "origin": "d1",
+ "side": "long",
+ "test_start": "2020-07-01",
+ "folds": "0:5",
+ "extra": true,
+ "hp": "base",
+ "no_spreadhist": false,
+ "merge": false,
+ "rungs": [
+  0.0,
+  50.0,
+  100.0,
+  200.0,
+  300.0,
+  500.0,
+  800.0,
+  1200.0,
+  2000.0
+ ],
+ "params": {
+  "objective": "binary",
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_data_in_leaf": 200,
+  "feature_fraction": 0.5,
+  "bagging_fraction": 0.7,
+  "bagging_freq": 1,
+  "lambda_l2": 10.0,
+  "num_threads": 4,
+  "verbose": -1,
+  "seed": 7
+ },
+ "runtime_s": 130
+}
