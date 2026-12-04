@@ -41,6 +41,12 @@ Features (roles as in _rq3_dictionary.csv, so the same selection logic applies)
                   +/-100 and +/-500 MW, spare sell / purchase volume, price-taking volumes, curve volume.
                   Published with the day-ahead result (D-1 ~11:10 to 13:00), so known at the d1 origin.
                   Available from 2016 (curves file), i.e. for the whole RQ3 window to 2025.
+  forecast  (d1)  ch_ida1_curve_*__fc_d1 (added 4 Dec 2026): CH-IDA1 aggregated curves of the hour
+                  (clean_epex_ida_curves.py), same definitions and IDA1 timing mask as the IDA1 price.
+  nowcast   (h1)  ch_ida2_curve_*__nc_h1 (added 4 Dec 2026): CH-IDA2 aggregated curves, IDA2 timing mask.
+  forecast  (d1)  ch_da_block_*__fc_d1 (added 4 Dec 2026): day-ahead block bids of the hour
+                  (clean_epex_block_bids.py): number of blocks, offered / accepted / rejected volume,
+                  accepted share, limit price of accepted sell blocks. Known with the D-1 result.
   descriptive     ex-post values for RQ3a (mechanisms) and figures - NEVER features:
                   ch_idc_{vwap,da_spread,vol}_*__expost (trades), ch_idc_h_*__expost (EOD results,
                   from 2015), ch_idc_{id1,id3}_h_eur_mwh__expost (indices, from Jul 2020)
@@ -280,6 +286,30 @@ def build():
                 "IDA2 published QH known at the h1 origin": known2[raw2].mean() if raw2.any() else np.nan,
                 f"IDA1 published QH with >= {IDA_MIN_MW} MW (price kept)": (~np.isnan(p1))[raw1].mean() if raw1.any() else np.nan,
                 f"IDA2 published QH with >= {IDA_MIN_MW} MW (price kept)": (~np.isnan(p2))[raw2].mean() if raw2.any() else np.nan}
+
+    # --- intraday-auction aggregated curves (optional table, clean_epex_ida_curves.py, 4 Dec 2026) ----
+    icv = read_grid_table("ida_curves", [f"ch_ida{k}_curve_{c}" for k in (1, 2) for c in CURVE])
+    if icv is None:
+        print("notice: Clean/Data/epex/ida_curves.parquet missing - IDA curve features skipped "
+              "(run python Clean/clean_epex_ida_curves.py --write)")
+    else:
+        for c in CURVE:
+            put(f"ch_ida1_curve_{c}__fc_d1", np.where(known1, icv[f"ch_ida1_curve_{c}"], np.nan), "forecast", "d1",
+                f"ch_ida1_curve_{c}", "CH-IDA1 aggregated curves of the QH's hour; " + r1)
+            put(f"ch_ida2_curve_{c}__nc_h1", np.where(known2, icv[f"ch_ida2_curve_{c}"], np.nan), "nowcast", "h1",
+                f"ch_ida2_curve_{c}", "CH-IDA2 aggregated curves of the QH's hour; " + r2)
+
+    # --- day-ahead block bids (optional table, clean_epex_block_bids.py, 4 Dec 2026) ---------
+    BLK = ["n_n", "sell_off_mw", "buy_off_mw", "sell_acc_mw", "buy_acc_mw", "net_acc_mw", "acc_share",
+           "sell_rej_mw", "sell_lim_eur_mwh"]
+    bk = read_grid_table("da_blocks", [f"ch_da_block_{c}" for c in BLK])
+    if bk is None:
+        print("notice: Clean/Data/epex/da_blocks.parquet missing - block-bid features skipped "
+              "(run python Clean/clean_epex_block_bids.py --write)")
+    else:
+        for c in BLK:
+            put(f"ch_da_block_{c}__fc_d1", bk[f"ch_da_block_{c}"], "forecast", "d1", f"ch_da_block_{c}",
+                "day-ahead block bids of the QH's hour (offered / accepted, published with the D-1 auction result)")
 
     # --- continuous trades ---------------------------------------------------------------
     p = EPEX_DIR / "idc_trades.parquet"
