@@ -1,5 +1,0 @@
-h1 short fold 2020-07-01: train 33,579 h, ladder rows 201,474 (pos share 0.101), test 4,416  [55s]
-h1 long fold 2020-07-01: train 33,579 h, ladder rows 201,474 (pos share 0.104), test 4,416  [57s]
-h1 short fold 2021-01-01: train 37,995 h, ladder rows 227,970 (pos share 0.101), test 4,344  [113s]
-h1 long fold 2021-01-01: train 37,995 h, ladder rows 227,970 (pos share 0.103), test 4,344  [116s]
-h1 short fold 2021-07-01: train 42,339 h, ladder rows 254,034 (pos share 0.102), test 4,416  [174s]

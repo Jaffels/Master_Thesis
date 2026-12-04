@@ -35,6 +35,8 @@ env/
 /data/
 /Thesis_Working_Files/
 /BruteForce/
+/Clean/
+/_to_delete/
 
 # Data file formats, wherever they live in the tree
 *.csv
