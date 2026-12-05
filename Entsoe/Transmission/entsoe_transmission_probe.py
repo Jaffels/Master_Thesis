@@ -16,11 +16,12 @@ Covers the Transmission-domain articles requested:
     12.1.G  Physical Flows                       -> query_crossborder_flows (A11)
     13.1.B  Countertrading                       -> query_countertrading (A91)*
     13.1.C  Costs of Congestion Management        -> query_congestion_costs (A92)*
+    13.1.A  Redispatching (internal / x-border)   -> query_redispatching (A63)*  [probe-only]
     11.1.A  Explicit offered capacity            -> query_explicit_offered_capacity (A31/A02)**
     12.1.A  Explicit allocations (cap. / revenue) -> query_explicit_allocation (A25 B05/B07)**
               daily A01 / monthly A03 / yearly A04 / intraday A07
 
-    * 13.1.B and 13.1.C have no entsoe-py method; thin wrappers are added below
+    * 13.1.A, 13.1.B and 13.1.C have no entsoe-py method; thin wrappers are added below
       (documentType A91 / A92), the same monkeypatch approach the load probe uses
       for its 8.1 forecast-margin wrapper. They lean on the library's own
       _base_request (so "No matching data found" -> NoMatchingDataError, i.e. a
@@ -238,6 +239,10 @@ def _add_congestion_methods() -> None:
                 "in_Domain": area_in.code,
                 "out_Domain": area_out.code,
             }
+            # 13.1.A redispatching needs a businessType (A85 internal, A46
+            # cross-border); A91/A92 calls never pass one.
+            if business_type := kwargs.get("business_type"):
+                params["businessType"] = business_type
             # _base_request raises NoMatchingDataError on an empty response, so
             # "no data for this period" surfaces as empty, not an error.
             text = self._base_request(params=params, start=start, end=end).text
@@ -255,6 +260,7 @@ def _add_congestion_methods() -> None:
 
     EntsoePandasClient.query_countertrading = _make_query("A91")     # 13.1.B
     EntsoePandasClient.query_congestion_costs = _make_query("A92")   # 13.1.C
+    EntsoePandasClient.query_redispatching = _make_query("A63")      # 13.1.A
     return window_on_overflow  # reused by the explicit-allocation wrappers
 
 
@@ -528,6 +534,13 @@ PINNED_BORDER_CODE: dict[tuple[str, str], tuple[str, str]] = {
        for b, (f, t) in {"CH-DE": ("CH", "DE_LU"), "DE-CH": ("DE_LU", "CH"),
                          "CH-IT_NORD": ("CH", "IT"),
                          "IT_NORD-CH": ("IT", "CH")}.items()},
+    # 2026-11-27: 13.1.A redispatching, resolved by the 2025 probe.
+    #   German borders deliberately NOT pinned: 2025 resolved DE-CH to
+    #   DE_TRANSNET but CH-DE to DE_AMPRION (TransnetBW empty), so events sit on
+    #   whichever CTA ran them. Pinning one CTA would hide events on the others
+    #   in other years; leave them on fallthrough.
+    ("redispatching", "AT"): ("AT", "AT"),
+    ("redispatching", "CH-AT"): ("CH", "AT"),
 }
 
 # 2026-09-28 (pre-2021 extension): before 1 Oct 2018 the German bidding zone was
@@ -569,7 +582,8 @@ REQUEST_TIMEOUT_S = 60
 # ENTSO-E code reminders (Transmission domain)
 #   documentType: A61 Forecasted transfer capacity (NTC)   A11 Physical flows
 #                 A09 Finalised/DA commercial schedules      A91 Counter trade
-#                 A92 Congestion costs
+#                 A92 Congestion costs                     A63 Redispatch notice
+#   redispatching businessType: A85 internal (in == out)  A46 cross-border
 #   contract_MarketAgreement.Type (NTC horizon):
 #                 A01 day  A02 week  A03 month  A04 year
 #   scheduled_exchanges: A05 total commercial schedule, A01 day-ahead
@@ -638,6 +652,23 @@ def build_tasks() -> list[Task]:
         "congestion_costs", "A92", "query_congestion_costs", {},
         "13.1.C costs of congestion management (per area) — A92 wrapper",
         scope="area",
+    ))
+
+    # --- 13.1.A : Redispatching (added 2026-11-27, probe-only) ------------
+    # Checks the thesis claim (1.55) that redispatch volumes are unavailable.
+    # Internal redispatching is a per-area figure (in == out, A85); cross-border
+    # redispatching is directional (A46). Event-driven: probe a long window.
+    tasks.append(Task(
+        "redispatching", "internal_A85", "query_redispatching",
+        {"business_type": "A85"},
+        "13.1.A internal redispatching (MW) — A63 wrapper, verify output",
+        scope="area", pull=False,
+    ))
+    tasks.append(Task(
+        "redispatching", "crossborder_A46", "query_redispatching",
+        {"business_type": "A46"},
+        "13.1.A cross-border redispatching (MW) — A63 wrapper, verify output",
+        pull=False,
     ))
 
     # --- 11.1.A / 12.1.A : explicit auctions on the Swiss borders (JAO) ----
