@@ -1,0 +1,914 @@
+device: cuda Tesla T4
+data: /content/drive/MyDrive/Master_Thesis/Data | out: /content/drive/MyDrive/Master_Thesis/justchecking/Output/big_ch
+view: 365,376 QH, 2016-03-30 22:00:00+00:00 -> 2026-08-31 21:45:00+00:00 | base features 218, EPEX features 43
+hourly rows: 91,344 | covariates: 266 | load 13s
+corr(volume, short imbalance price) = -0.184 -> system short = NEGATIVE volume
+CH short: event rate 0.0211 (1,876 hours)
+CH long: event rate 0.0237 (2,114 hours)
+graph inputs from /content/drive/MyDrive/Master_Thesis/Data/Data_gnn
+graph inputs: 409,052 QH | 10 nodes x 37 channels, 88 CH channels, 36 edges x 14 features = 962 series | 2014-12-31 23:00:00+00:00 -> 2026-08-31 21:45:00+00:00
+  CH: event rate short 0.0224 long 0.0227, labelled hours 97,847
+  DE: event rate short 0.0232 long 0.0243, labelled hours 100,006
+  FR: event rate short 0.0147 long 0.0160, labelled hours 98,935
+  IT: event rate short 0.0225 long 0.0216, labelled hours 98,628
+  AT: event rate short 0.0242 long 0.0254, labelled hours 100,006
+  BE: event rate short 0.0260 long 0.0278, labelled hours 100,006
+  NL: event rate short 0.0562 long 0.0235, labelled hours 60,302
+  CZ: no volume -> context node (no labels)
+  SI: no volume -> context node (no labels)
+  DK1: no volume -> context node (no labels)
+CH labels graph grid vs view: agreement short 0.9747, long 0.9740 (differences only where the rolling window history differs)
+samples: 91,318 hours, 2016-04-01 00:00:00+00:00 -> 2026-08-31 21:00:00+00:00
+variant full: nodes ['CH', 'DE', 'FR', 'IT', 'AT', 'BE', 'NL', 'CZ', 'SI', 'DK1'], 36 edges
+variant ch_big: nodes ['CH'], 0 edges
+fold 0 (2021-01-01 -> 2021-07-01): done, loaded
+fold 1 (2021-07-01 -> 2022-01-01): done, loaded
+fold 2 (2022-01-01 -> 2022-07-01): done, loaded
+fold 3 (2022-07-01 -> 2023-01-01): done, loaded
+fold 4 (2023-01-01 -> 2023-07-01): fit 53,230, val 1,465, calib 4,392, test 4,343
+    ch_big s0 epoch 1/25: train loss 0.1348, val CH Brier 0.02891 (19s)
+    ch_big s0 epoch 2/25: train loss 0.1103, val CH Brier 0.02851 (13s)
+    ch_big s0 epoch 3/25: train loss 0.1027, val CH Brier 0.02043 (13s)
+    ch_big s0 epoch 4/25: train loss 0.0979, val CH Brier 0.02118 (13s)
+    ch_big s0 epoch 5/25: train loss 0.0936, val CH Brier 0.01805 (13s)
+    ch_big s0 epoch 6/25: train loss 0.0899, val CH Brier 0.02467 (13s)
+    ch_big s0 epoch 7/25: train loss 0.0853, val CH Brier 0.01560 (14s)
+    ch_big s0 epoch 8/25: train loss 0.0815, val CH Brier 0.01708 (14s)
+    ch_big s0 epoch 9/25: train loss 0.0776, val CH Brier 0.01997 (13s)
+    ch_big s0 epoch 10/25: train loss 0.0742, val CH Brier 0.01593 (13s)
+    ch_big s0 epoch 11/25: train loss 0.0718, val CH Brier 0.01701 (13s)
+    ch_big s1 epoch 1/25: train loss 0.1338, val CH Brier 0.02764 (13s)
+    ch_big s1 epoch 2/25: train loss 0.1081, val CH Brier 0.02160 (14s)
+    ch_big s1 epoch 3/25: train loss 0.1006, val CH Brier 0.02148 (14s)
+    ch_big s1 epoch 4/25: train loss 0.0941, val CH Brier 0.01707 (13s)
+    ch_big s1 epoch 5/25: train loss 0.0887, val CH Brier 0.01701 (14s)
+    ch_big s1 epoch 6/25: train loss 0.0838, val CH Brier 0.01582 (13s)
+    ch_big s1 epoch 7/25: train loss 0.0790, val CH Brier 0.01657 (13s)
+    ch_big s1 epoch 8/25: train loss 0.0756, val CH Brier 0.01595 (14s)
+    ch_big s1 epoch 9/25: train loss 0.0722, val CH Brier 0.01405 (13s)
+    ch_big s1 epoch 10/25: train loss 0.0687, val CH Brier 0.01641 (13s)
+    ch_big s1 epoch 11/25: train loss 0.0663, val CH Brier 0.01661 (13s)
+    ch_big s1 epoch 12/25: train loss 0.0642, val CH Brier 0.01362 (14s)
+    ch_big s1 epoch 13/25: train loss 0.0616, val CH Brier 0.01411 (14s)
+    ch_big s1 epoch 14/25: train loss 0.0605, val CH Brier 0.01610 (13s)
+    ch_big s1 epoch 15/25: train loss 0.0579, val CH Brier 0.01331 (14s)
+    ch_big s1 epoch 16/25: train loss 0.0567, val CH Brier 0.01612 (13s)
+    ch_big s1 epoch 17/25: train loss 0.0550, val CH Brier 0.01637 (13s)
+    ch_big s1 epoch 18/25: train loss 0.0542, val CH Brier 0.01377 (14s)
+    ch_big s1 epoch 19/25: train loss 0.0534, val CH Brier 0.01485 (14s)
+    ch_big s2 epoch 1/25: train loss 0.1329, val CH Brier 0.03314 (13s)
+    ch_big s2 epoch 2/25: train loss 0.1091, val CH Brier 0.02401 (13s)
+    ch_big s2 epoch 3/25: train loss 0.1011, val CH Brier 0.02226 (14s)
+    ch_big s2 epoch 4/25: train loss 0.0961, val CH Brier 0.01673 (13s)
+    ch_big s2 epoch 5/25: train loss 0.0902, val CH Brier 0.01522 (13s)
+    ch_big s2 epoch 6/25: train loss 0.0848, val CH Brier 0.01770 (13s)
+    ch_big s2 epoch 7/25: train loss 0.0814, val CH Brier 0.01737 (14s)
+    ch_big s2 epoch 8/25: train loss 0.0767, val CH Brier 0.01608 (14s)
+    ch_big s2 epoch 9/25: train loss 0.0731, val CH Brier 0.01661 (13s)
+    ch_big s3 epoch 1/25: train loss 0.1330, val CH Brier 0.02677 (13s)
+    ch_big s3 epoch 2/25: train loss 0.1103, val CH Brier 0.02132 (13s)
+    ch_big s3 epoch 3/25: train loss 0.1022, val CH Brier 0.02043 (13s)
+    ch_big s3 epoch 4/25: train loss 0.0976, val CH Brier 0.02128 (14s)
+    ch_big s3 epoch 5/25: train loss 0.0929, val CH Brier 0.02169 (13s)
+    ch_big s3 epoch 6/25: train loss 0.0881, val CH Brier 0.01674 (13s)
+    ch_big s3 epoch 7/25: train loss 0.0839, val CH Brier 0.01494 (14s)
+    ch_big s3 epoch 8/25: train loss 0.0800, val CH Brier 0.01516 (13s)
+    ch_big s3 epoch 9/25: train loss 0.0764, val CH Brier 0.01402 (14s)
+    ch_big s3 epoch 10/25: train loss 0.0732, val CH Brier 0.01472 (14s)
+    ch_big s3 epoch 11/25: train loss 0.0709, val CH Brier 0.01495 (14s)
+    ch_big s3 epoch 12/25: train loss 0.0680, val CH Brier 0.01199 (14s)
+    ch_big s3 epoch 13/25: train loss 0.0654, val CH Brier 0.01429 (14s)
+    ch_big s3 epoch 14/25: train loss 0.0632, val CH Brier 0.01268 (14s)
+    ch_big s3 epoch 15/25: train loss 0.0612, val CH Brier 0.01610 (14s)
+    ch_big s3 epoch 16/25: train loss 0.0598, val CH Brier 0.01491 (14s)
+    ch_big s4 epoch 1/25: train loss 0.1370, val CH Brier 0.02721 (14s)
+    ch_big s4 epoch 2/25: train loss 0.1109, val CH Brier 0.02126 (14s)
+    ch_big s4 epoch 3/25: train loss 0.1033, val CH Brier 0.02158 (14s)
+    ch_big s4 epoch 4/25: train loss 0.0985, val CH Brier 0.01949 (14s)
+    ch_big s4 epoch 5/25: train loss 0.0942, val CH Brier 0.01753 (14s)
+    ch_big s4 epoch 6/25: train loss 0.0900, val CH Brier 0.02074 (14s)
+    ch_big s4 epoch 7/25: train loss 0.0858, val CH Brier 0.02144 (14s)
+    ch_big s4 epoch 8/25: train loss 0.0813, val CH Brier 0.01624 (14s)
+    ch_big s4 epoch 9/25: train loss 0.0791, val CH Brier 0.01914 (14s)
+    ch_big s4 epoch 10/25: train loss 0.0750, val CH Brier 0.01571 (14s)
+    ch_big s4 epoch 11/25: train loss 0.0725, val CH Brier 0.01696 (14s)
+    ch_big s4 epoch 12/25: train loss 0.0695, val CH Brier 0.01590 (14s)
+    ch_big s4 epoch 13/25: train loss 0.0664, val CH Brier 0.01366 (14s)
+    ch_big s4 epoch 14/25: train loss 0.0646, val CH Brier 0.01337 (14s)
+    ch_big s4 epoch 15/25: train loss 0.0628, val CH Brier 0.01534 (14s)
+    ch_big s4 epoch 16/25: train loss 0.0607, val CH Brier 0.01363 (14s)
+    ch_big s4 epoch 17/25: train loss 0.0587, val CH Brier 0.01303 (14s)
+    ch_big s4 epoch 18/25: train loss 0.0574, val CH Brier 0.01348 (14s)
+    ch_big s4 epoch 19/25: train loss 0.0554, val CH Brier 0.01348 (14s)
+    ch_big s4 epoch 20/25: train loss 0.0556, val CH Brier 0.01418 (14s)
+    ch_big s4 epoch 21/25: train loss 0.0537, val CH Brier 0.01396 (14s)
+fold 4 finished in 1048s
+fold 5 (2023-07-01 -> 2024-01-01): fit 57,597, val 1,465, calib 4,368, test 4,417
+    ch_big s0 epoch 1/25: train loss 0.1344, val CH Brier 0.02576 (15s)
+    ch_big s0 epoch 2/25: train loss 0.1109, val CH Brier 0.02419 (15s)
+    ch_big s0 epoch 3/25: train loss 0.1042, val CH Brier 0.02561 (15s)
+    ch_big s0 epoch 4/25: train loss 0.0986, val CH Brier 0.02440 (15s)
+    ch_big s0 epoch 5/25: train loss 0.0947, val CH Brier 0.02201 (15s)
+    ch_big s0 epoch 6/25: train loss 0.0905, val CH Brier 0.01836 (15s)
+    ch_big s0 epoch 7/25: train loss 0.0875, val CH Brier 0.02433 (15s)
+    ch_big s0 epoch 8/25: train loss 0.0831, val CH Brier 0.01748 (15s)
+    ch_big s0 epoch 9/25: train loss 0.0791, val CH Brier 0.02092 (15s)
+    ch_big s0 epoch 10/25: train loss 0.0761, val CH Brier 0.01698 (15s)
+    ch_big s0 epoch 11/25: train loss 0.0739, val CH Brier 0.01540 (15s)
+    ch_big s0 epoch 12/25: train loss 0.0711, val CH Brier 0.01562 (15s)
+    ch_big s0 epoch 13/25: train loss 0.0685, val CH Brier 0.01659 (15s)
+    ch_big s0 epoch 14/25: train loss 0.0659, val CH Brier 0.01596 (15s)
+    ch_big s0 epoch 15/25: train loss 0.0641, val CH Brier 0.01365 (15s)
+    ch_big s0 epoch 16/25: train loss 0.0626, val CH Brier 0.01493 (15s)
+    ch_big s0 epoch 17/25: train loss 0.0607, val CH Brier 0.01508 (15s)
+    ch_big s0 epoch 18/25: train loss 0.0593, val CH Brier 0.01582 (15s)
+    ch_big s0 epoch 19/25: train loss 0.0581, val CH Brier 0.01460 (15s)
+    ch_big s1 epoch 1/25: train loss 0.1331, val CH Brier 0.02694 (15s)
+    ch_big s1 epoch 2/25: train loss 0.1087, val CH Brier 0.02442 (15s)
+    ch_big s1 epoch 3/25: train loss 0.1013, val CH Brier 0.02123 (15s)
+    ch_big s1 epoch 4/25: train loss 0.0948, val CH Brier 0.01801 (15s)
+    ch_big s1 epoch 5/25: train loss 0.0896, val CH Brier 0.01739 (15s)
+    ch_big s1 epoch 6/25: train loss 0.0842, val CH Brier 0.01712 (15s)
+    ch_big s1 epoch 7/25: train loss 0.0804, val CH Brier 0.02037 (15s)
+    ch_big s1 epoch 8/25: train loss 0.0764, val CH Brier 0.01773 (15s)
+    ch_big s1 epoch 9/25: train loss 0.0734, val CH Brier 0.01671 (15s)
+    ch_big s1 epoch 10/25: train loss 0.0704, val CH Brier 0.01806 (15s)
+    ch_big s1 epoch 11/25: train loss 0.0685, val CH Brier 0.01470 (15s)
+    ch_big s1 epoch 12/25: train loss 0.0652, val CH Brier 0.01652 (15s)
+    ch_big s1 epoch 13/25: train loss 0.0634, val CH Brier 0.01566 (15s)
+    ch_big s1 epoch 14/25: train loss 0.0616, val CH Brier 0.01470 (15s)
+    ch_big s1 epoch 15/25: train loss 0.0599, val CH Brier 0.01416 (15s)
+    ch_big s1 epoch 16/25: train loss 0.0588, val CH Brier 0.01414 (15s)
+    ch_big s1 epoch 17/25: train loss 0.0568, val CH Brier 0.01338 (15s)
+    ch_big s1 epoch 18/25: train loss 0.0557, val CH Brier 0.01348 (15s)
+    ch_big s1 epoch 19/25: train loss 0.0545, val CH Brier 0.01484 (15s)
+    ch_big s1 epoch 20/25: train loss 0.0534, val CH Brier 0.01640 (15s)
+    ch_big s1 epoch 21/25: train loss 0.0519, val CH Brier 0.01599 (15s)
+    ch_big s2 epoch 1/25: train loss 0.1327, val CH Brier 0.02612 (15s)
+    ch_big s2 epoch 2/25: train loss 0.1085, val CH Brier 0.02266 (15s)
+    ch_big s2 epoch 3/25: train loss 0.1004, val CH Brier 0.02312 (15s)
+    ch_big s2 epoch 4/25: train loss 0.0949, val CH Brier 0.02016 (15s)
+    ch_big s2 epoch 5/25: train loss 0.0886, val CH Brier 0.01649 (15s)
+    ch_big s2 epoch 6/25: train loss 0.0833, val CH Brier 0.01628 (15s)
+    ch_big s2 epoch 7/25: train loss 0.0791, val CH Brier 0.01696 (15s)
+    ch_big s2 epoch 8/25: train loss 0.0751, val CH Brier 0.01524 (15s)
+    ch_big s2 epoch 9/25: train loss 0.0719, val CH Brier 0.01469 (15s)
+    ch_big s2 epoch 10/25: train loss 0.0689, val CH Brier 0.01406 (15s)
+    ch_big s2 epoch 11/25: train loss 0.0659, val CH Brier 0.01569 (15s)
+    ch_big s2 epoch 12/25: train loss 0.0642, val CH Brier 0.01656 (15s)
+    ch_big s2 epoch 13/25: train loss 0.0621, val CH Brier 0.01277 (15s)
+    ch_big s2 epoch 14/25: train loss 0.0597, val CH Brier 0.01236 (15s)
+    ch_big s2 epoch 15/25: train loss 0.0584, val CH Brier 0.01390 (15s)
+    ch_big s2 epoch 16/25: train loss 0.0572, val CH Brier 0.01302 (15s)
+    ch_big s2 epoch 17/25: train loss 0.0552, val CH Brier 0.01172 (15s)
+    ch_big s2 epoch 18/25: train loss 0.0542, val CH Brier 0.01328 (15s)
+    ch_big s2 epoch 19/25: train loss 0.0530, val CH Brier 0.01228 (15s)
+    ch_big s2 epoch 20/25: train loss 0.0524, val CH Brier 0.01222 (15s)
+    ch_big s2 epoch 21/25: train loss 0.0510, val CH Brier 0.01289 (15s)
+    ch_big s3 epoch 1/25: train loss 0.1341, val CH Brier 0.02983 (15s)
+    ch_big s3 epoch 2/25: train loss 0.1105, val CH Brier 0.02276 (15s)
+    ch_big s3 epoch 3/25: train loss 0.1033, val CH Brier 0.02454 (15s)
+    ch_big s3 epoch 4/25: train loss 0.0969, val CH Brier 0.02878 (15s)
+    ch_big s3 epoch 5/25: train loss 0.0931, val CH Brier 0.02260 (15s)
+    ch_big s3 epoch 6/25: train loss 0.0881, val CH Brier 0.01828 (15s)
+    ch_big s3 epoch 7/25: train loss 0.0843, val CH Brier 0.01950 (15s)
+    ch_big s3 epoch 8/25: train loss 0.0807, val CH Brier 0.01899 (15s)
+    ch_big s3 epoch 9/25: train loss 0.0769, val CH Brier 0.01792 (15s)
+    ch_big s3 epoch 10/25: train loss 0.0742, val CH Brier 0.01562 (15s)
+    ch_big s3 epoch 11/25: train loss 0.0716, val CH Brier 0.01582 (15s)
+    ch_big s3 epoch 12/25: train loss 0.0686, val CH Brier 0.01580 (15s)
+    ch_big s3 epoch 13/25: train loss 0.0661, val CH Brier 0.01650 (15s)
+    ch_big s3 epoch 14/25: train loss 0.0637, val CH Brier 0.01566 (15s)
+    ch_big s4 epoch 1/25: train loss 0.1345, val CH Brier 0.03197 (15s)
+    ch_big s4 epoch 2/25: train loss 0.1093, val CH Brier 0.02853 (15s)
+    ch_big s4 epoch 3/25: train loss 0.1017, val CH Brier 0.01960 (15s)
+    ch_big s4 epoch 4/25: train loss 0.0959, val CH Brier 0.02092 (15s)
+    ch_big s4 epoch 5/25: train loss 0.0915, val CH Brier 0.01989 (15s)
+    ch_big s4 epoch 6/25: train loss 0.0863, val CH Brier 0.01835 (15s)
+    ch_big s4 epoch 7/25: train loss 0.0825, val CH Brier 0.01784 (15s)
+    ch_big s4 epoch 8/25: train loss 0.0783, val CH Brier 0.01777 (15s)
+    ch_big s4 epoch 9/25: train loss 0.0754, val CH Brier 0.01740 (15s)
+    ch_big s4 epoch 10/25: train loss 0.0718, val CH Brier 0.01581 (15s)
+    ch_big s4 epoch 11/25: train loss 0.0691, val CH Brier 0.01555 (15s)
+    ch_big s4 epoch 12/25: train loss 0.0670, val CH Brier 0.01487 (15s)
+    ch_big s4 epoch 13/25: train loss 0.0640, val CH Brier 0.01353 (15s)
+    ch_big s4 epoch 14/25: train loss 0.0621, val CH Brier 0.01370 (15s)
+    ch_big s4 epoch 15/25: train loss 0.0602, val CH Brier 0.01405 (15s)
+    ch_big s4 epoch 16/25: train loss 0.0590, val CH Brier 0.01439 (15s)
+    ch_big s4 epoch 17/25: train loss 0.0575, val CH Brier 0.01348 (15s)
+    ch_big s4 epoch 18/25: train loss 0.0566, val CH Brier 0.01347 (15s)
+    ch_big s4 epoch 19/25: train loss 0.0549, val CH Brier 0.01477 (15s)
+    ch_big s4 epoch 20/25: train loss 0.0541, val CH Brier 0.01368 (15s)
+    ch_big s4 epoch 21/25: train loss 0.0527, val CH Brier 0.01429 (15s)
+    ch_big s4 epoch 22/25: train loss 0.0514, val CH Brier 0.01435 (15s)
+fold 5 finished in 1430s
+fold 6 (2024-01-01 -> 2024-07-01): fit 61,990, val 1,465, calib 4,392, test 4,367
+    ch_big s0 epoch 1/25: train loss 0.1336, val CH Brier 0.02357 (16s)
+    ch_big s0 epoch 2/25: train loss 0.1112, val CH Brier 0.02600 (16s)
+    ch_big s0 epoch 3/25: train loss 0.1047, val CH Brier 0.02463 (16s)
+    ch_big s0 epoch 4/25: train loss 0.0989, val CH Brier 0.02102 (16s)
+    ch_big s0 epoch 5/25: train loss 0.0944, val CH Brier 0.01642 (16s)
+    ch_big s0 epoch 6/25: train loss 0.0900, val CH Brier 0.01303 (16s)
+    ch_big s0 epoch 7/25: train loss 0.0862, val CH Brier 0.01554 (16s)
+    ch_big s0 epoch 8/25: train loss 0.0814, val CH Brier 0.01434 (16s)
+    ch_big s0 epoch 9/25: train loss 0.0787, val CH Brier 0.01378 (16s)
+    ch_big s0 epoch 10/25: train loss 0.0754, val CH Brier 0.01132 (16s)
+    ch_big s0 epoch 11/25: train loss 0.0725, val CH Brier 0.01153 (16s)
+    ch_big s0 epoch 12/25: train loss 0.0695, val CH Brier 0.01188 (16s)
+    ch_big s0 epoch 13/25: train loss 0.0674, val CH Brier 0.01211 (16s)
+    ch_big s0 epoch 14/25: train loss 0.0659, val CH Brier 0.01161 (16s)
+    ch_big s1 epoch 1/25: train loss 0.1347, val CH Brier 0.03173 (16s)
+    ch_big s1 epoch 2/25: train loss 0.1111, val CH Brier 0.02085 (16s)
+    ch_big s1 epoch 3/25: train loss 0.1033, val CH Brier 0.02063 (16s)
+    ch_big s1 epoch 4/25: train loss 0.0979, val CH Brier 0.01534 (16s)
+    ch_big s1 epoch 5/25: train loss 0.0919, val CH Brier 0.02018 (16s)
+    ch_big s1 epoch 6/25: train loss 0.0879, val CH Brier 0.01734 (16s)
+    ch_big s1 epoch 7/25: train loss 0.0831, val CH Brier 0.01577 (16s)
+    ch_big s1 epoch 8/25: train loss 0.0790, val CH Brier 0.01221 (16s)
+    ch_big s1 epoch 9/25: train loss 0.0759, val CH Brier 0.01300 (16s)
+    ch_big s1 epoch 10/25: train loss 0.0734, val CH Brier 0.01423 (16s)
+    ch_big s1 epoch 11/25: train loss 0.0703, val CH Brier 0.01214 (16s)
+    ch_big s1 epoch 12/25: train loss 0.0682, val CH Brier 0.01282 (16s)
+    ch_big s1 epoch 13/25: train loss 0.0659, val CH Brier 0.01391 (16s)
+    ch_big s1 epoch 14/25: train loss 0.0642, val CH Brier 0.01141 (16s)
+    ch_big s1 epoch 15/25: train loss 0.0623, val CH Brier 0.01201 (16s)
+    ch_big s1 epoch 16/25: train loss 0.0604, val CH Brier 0.01277 (16s)
+    ch_big s1 epoch 17/25: train loss 0.0583, val CH Brier 0.01278 (16s)
+    ch_big s1 epoch 18/25: train loss 0.0578, val CH Brier 0.01214 (16s)
+    ch_big s2 epoch 1/25: train loss 0.1342, val CH Brier 0.03006 (16s)
+    ch_big s2 epoch 2/25: train loss 0.1067, val CH Brier 0.02750 (16s)
+    ch_big s2 epoch 3/25: train loss 0.0968, val CH Brier 0.02568 (16s)
+    ch_big s2 epoch 4/25: train loss 0.0901, val CH Brier 0.01936 (16s)
+    ch_big s2 epoch 5/25: train loss 0.0844, val CH Brier 0.01554 (16s)
+    ch_big s2 epoch 6/25: train loss 0.0794, val CH Brier 0.01217 (16s)
+    ch_big s2 epoch 7/25: train loss 0.0757, val CH Brier 0.01374 (16s)
+    ch_big s2 epoch 8/25: train loss 0.0726, val CH Brier 0.01480 (16s)
+    ch_big s2 epoch 9/25: train loss 0.0697, val CH Brier 0.01435 (16s)
+    ch_big s2 epoch 10/25: train loss 0.0669, val CH Brier 0.01186 (16s)
+    ch_big s2 epoch 11/25: train loss 0.0648, val CH Brier 0.01341 (16s)
+    ch_big s2 epoch 12/25: train loss 0.0631, val CH Brier 0.01291 (16s)
+    ch_big s2 epoch 13/25: train loss 0.0607, val CH Brier 0.01312 (16s)
+    ch_big s2 epoch 14/25: train loss 0.0590, val CH Brier 0.01470 (16s)
+    ch_big s3 epoch 1/25: train loss 0.1352, val CH Brier 0.03248 (16s)
+    ch_big s3 epoch 2/25: train loss 0.1117, val CH Brier 0.02165 (16s)
+    ch_big s3 epoch 3/25: train loss 0.1044, val CH Brier 0.01962 (16s)
+    ch_big s3 epoch 4/25: train loss 0.0992, val CH Brier 0.01881 (16s)
+    ch_big s3 epoch 5/25: train loss 0.0933, val CH Brier 0.01550 (16s)
+    ch_big s3 epoch 6/25: train loss 0.0893, val CH Brier 0.01905 (16s)
+    ch_big s3 epoch 7/25: train loss 0.0848, val CH Brier 0.01510 (16s)
+    ch_big s3 epoch 8/25: train loss 0.0815, val CH Brier 0.01564 (16s)
+    ch_big s3 epoch 9/25: train loss 0.0783, val CH Brier 0.01431 (16s)
+    ch_big s3 epoch 10/25: train loss 0.0753, val CH Brier 0.01893 (16s)
+    ch_big s3 epoch 11/25: train loss 0.0720, val CH Brier 0.01558 (16s)
+    ch_big s3 epoch 12/25: train loss 0.0696, val CH Brier 0.01513 (16s)
+    ch_big s3 epoch 13/25: train loss 0.0680, val CH Brier 0.01260 (16s)
+    ch_big s3 epoch 14/25: train loss 0.0653, val CH Brier 0.01349 (16s)
+    ch_big s3 epoch 15/25: train loss 0.0635, val CH Brier 0.01346 (16s)
+    ch_big s3 epoch 16/25: train loss 0.0622, val CH Brier 0.01281 (16s)
+    ch_big s3 epoch 17/25: train loss 0.0609, val CH Brier 0.01363 (16s)
+    ch_big s4 epoch 1/25: train loss 0.1358, val CH Brier 0.02673 (16s)
+    ch_big s4 epoch 2/25: train loss 0.1111, val CH Brier 0.02200 (16s)
+    ch_big s4 epoch 3/25: train loss 0.1037, val CH Brier 0.01742 (16s)
+    ch_big s4 epoch 4/25: train loss 0.0989, val CH Brier 0.01643 (16s)
+    ch_big s4 epoch 5/25: train loss 0.0944, val CH Brier 0.02060 (16s)
+    ch_big s4 epoch 6/25: train loss 0.0902, val CH Brier 0.01810 (16s)
+    ch_big s4 epoch 7/25: train loss 0.0864, val CH Brier 0.01469 (16s)
+    ch_big s4 epoch 8/25: train loss 0.0831, val CH Brier 0.01487 (16s)
+    ch_big s4 epoch 9/25: train loss 0.0796, val CH Brier 0.01355 (16s)
+    ch_big s4 epoch 10/25: train loss 0.0765, val CH Brier 0.01643 (16s)
+    ch_big s4 epoch 11/25: train loss 0.0736, val CH Brier 0.01343 (16s)
+    ch_big s4 epoch 12/25: train loss 0.0705, val CH Brier 0.01130 (16s)
+    ch_big s4 epoch 13/25: train loss 0.0686, val CH Brier 0.01246 (16s)
+    ch_big s4 epoch 14/25: train loss 0.0667, val CH Brier 0.01222 (16s)
+    ch_big s4 epoch 15/25: train loss 0.0652, val CH Brier 0.01200 (16s)
+    ch_big s4 epoch 16/25: train loss 0.0641, val CH Brier 0.01258 (16s)
+fold 6 finished in 1262s
+fold 7 (2024-07-01 -> 2025-01-01): fit 66,357, val 1,465, calib 4,392, test 4,417
+    ch_big s0 epoch 1/25: train loss 0.1355, val CH Brier 0.02681 (17s)
+    ch_big s0 epoch 2/25: train loss 0.1113, val CH Brier 0.02111 (17s)
+    ch_big s0 epoch 3/25: train loss 0.1043, val CH Brier 0.02266 (17s)
+    ch_big s0 epoch 4/25: train loss 0.0980, val CH Brier 0.02292 (17s)
+    ch_big s0 epoch 5/25: train loss 0.0937, val CH Brier 0.01730 (17s)
+    ch_big s0 epoch 6/25: train loss 0.0894, val CH Brier 0.01882 (17s)
+    ch_big s0 epoch 7/25: train loss 0.0852, val CH Brier 0.01751 (17s)
+    ch_big s0 epoch 8/25: train loss 0.0817, val CH Brier 0.01714 (17s)
+    ch_big s0 epoch 9/25: train loss 0.0784, val CH Brier 0.01404 (17s)
+    ch_big s0 epoch 10/25: train loss 0.0749, val CH Brier 0.01009 (17s)
+    ch_big s0 epoch 11/25: train loss 0.0722, val CH Brier 0.01309 (17s)
+    ch_big s0 epoch 12/25: train loss 0.0694, val CH Brier 0.01520 (17s)
+    ch_big s0 epoch 13/25: train loss 0.0675, val CH Brier 0.01455 (17s)
+    ch_big s0 epoch 14/25: train loss 0.0653, val CH Brier 0.01050 (17s)
+    ch_big s1 epoch 1/25: train loss 0.1343, val CH Brier 0.02248 (17s)
+    ch_big s1 epoch 2/25: train loss 0.1106, val CH Brier 0.02381 (17s)
+    ch_big s1 epoch 3/25: train loss 0.1039, val CH Brier 0.02061 (17s)
+    ch_big s1 epoch 4/25: train loss 0.0988, val CH Brier 0.02172 (17s)
+    ch_big s1 epoch 5/25: train loss 0.0937, val CH Brier 0.01787 (17s)
+    ch_big s1 epoch 6/25: train loss 0.0895, val CH Brier 0.01553 (17s)
+    ch_big s1 epoch 7/25: train loss 0.0853, val CH Brier 0.01563 (17s)
+    ch_big s1 epoch 8/25: train loss 0.0817, val CH Brier 0.01925 (17s)
+    ch_big s1 epoch 9/25: train loss 0.0776, val CH Brier 0.01424 (17s)
+    ch_big s1 epoch 10/25: train loss 0.0751, val CH Brier 0.01562 (17s)
+    ch_big s1 epoch 11/25: train loss 0.0716, val CH Brier 0.01199 (17s)
+    ch_big s1 epoch 12/25: train loss 0.0695, val CH Brier 0.01418 (17s)
+    ch_big s1 epoch 13/25: train loss 0.0673, val CH Brier 0.01158 (17s)
+    ch_big s1 epoch 14/25: train loss 0.0650, val CH Brier 0.01160 (17s)
+    ch_big s1 epoch 15/25: train loss 0.0638, val CH Brier 0.01289 (17s)
+    ch_big s1 epoch 16/25: train loss 0.0614, val CH Brier 0.01173 (17s)
+    ch_big s1 epoch 17/25: train loss 0.0596, val CH Brier 0.01546 (17s)
+    ch_big s2 epoch 1/25: train loss 0.1330, val CH Brier 0.02489 (17s)
+    ch_big s2 epoch 2/25: train loss 0.1076, val CH Brier 0.02283 (17s)
+    ch_big s2 epoch 3/25: train loss 0.0994, val CH Brier 0.02269 (17s)
+    ch_big s2 epoch 4/25: train loss 0.0924, val CH Brier 0.01769 (17s)
+    ch_big s2 epoch 5/25: train loss 0.0869, val CH Brier 0.01991 (17s)
+    ch_big s2 epoch 6/25: train loss 0.0820, val CH Brier 0.01512 (17s)
+    ch_big s2 epoch 7/25: train loss 0.0776, val CH Brier 0.01370 (17s)
+    ch_big s2 epoch 8/25: train loss 0.0747, val CH Brier 0.00941 (17s)
+    ch_big s2 epoch 9/25: train loss 0.0717, val CH Brier 0.01260 (17s)
+    ch_big s2 epoch 10/25: train loss 0.0688, val CH Brier 0.01321 (17s)
+    ch_big s2 epoch 11/25: train loss 0.0665, val CH Brier 0.00958 (17s)
+    ch_big s2 epoch 12/25: train loss 0.0645, val CH Brier 0.01331 (17s)
+    ch_big s3 epoch 1/25: train loss 0.1339, val CH Brier 0.03989 (17s)
+    ch_big s3 epoch 2/25: train loss 0.1116, val CH Brier 0.03062 (17s)
+    ch_big s3 epoch 3/25: train loss 0.1042, val CH Brier 0.02244 (17s)
+    ch_big s3 epoch 4/25: train loss 0.0979, val CH Brier 0.02306 (17s)
+    ch_big s3 epoch 5/25: train loss 0.0933, val CH Brier 0.01816 (17s)
+    ch_big s3 epoch 6/25: train loss 0.0892, val CH Brier 0.02031 (17s)
+    ch_big s3 epoch 7/25: train loss 0.0848, val CH Brier 0.01670 (17s)
+    ch_big s3 epoch 8/25: train loss 0.0811, val CH Brier 0.01516 (17s)
+    ch_big s3 epoch 9/25: train loss 0.0780, val CH Brier 0.01347 (17s)
+    ch_big s3 epoch 10/25: train loss 0.0751, val CH Brier 0.01332 (17s)
+    ch_big s3 epoch 11/25: train loss 0.0723, val CH Brier 0.01277 (17s)
+    ch_big s3 epoch 12/25: train loss 0.0699, val CH Brier 0.01200 (17s)
+    ch_big s3 epoch 13/25: train loss 0.0679, val CH Brier 0.01358 (17s)
+    ch_big s3 epoch 14/25: train loss 0.0658, val CH Brier 0.01111 (17s)
+    ch_big s3 epoch 15/25: train loss 0.0631, val CH Brier 0.01122 (17s)
+    ch_big s3 epoch 16/25: train loss 0.0617, val CH Brier 0.01201 (17s)
+    ch_big s3 epoch 17/25: train loss 0.0602, val CH Brier 0.01160 (17s)
+    ch_big s3 epoch 18/25: train loss 0.0589, val CH Brier 0.01201 (17s)
+    ch_big s4 epoch 1/25: train loss 0.1357, val CH Brier 0.03391 (17s)
+    ch_big s4 epoch 2/25: train loss 0.1108, val CH Brier 0.02703 (17s)
+    ch_big s4 epoch 3/25: train loss 0.1025, val CH Brier 0.02368 (17s)
+    ch_big s4 epoch 4/25: train loss 0.0982, val CH Brier 0.01667 (17s)
+    ch_big s4 epoch 5/25: train loss 0.0923, val CH Brier 0.01724 (17s)
+    ch_big s4 epoch 6/25: train loss 0.0887, val CH Brier 0.01778 (17s)
+    ch_big s4 epoch 7/25: train loss 0.0844, val CH Brier 0.01068 (17s)
+    ch_big s4 epoch 8/25: train loss 0.0811, val CH Brier 0.01127 (17s)
+    ch_big s4 epoch 9/25: train loss 0.0777, val CH Brier 0.01458 (17s)
+    ch_big s4 epoch 10/25: train loss 0.0740, val CH Brier 0.01318 (17s)
+    ch_big s4 epoch 11/25: train loss 0.0713, val CH Brier 0.00983 (17s)
+    ch_big s4 epoch 12/25: train loss 0.0687, val CH Brier 0.00920 (17s)
+    ch_big s4 epoch 13/25: train loss 0.0669, val CH Brier 0.01091 (17s)
+    ch_big s4 epoch 14/25: train loss 0.0646, val CH Brier 0.00925 (17s)
+    ch_big s4 epoch 15/25: train loss 0.0630, val CH Brier 0.00898 (17s)
+    ch_big s4 epoch 16/25: train loss 0.0615, val CH Brier 0.00997 (17s)
+    ch_big s4 epoch 17/25: train loss 0.0599, val CH Brier 0.00995 (17s)
+    ch_big s4 epoch 18/25: train loss 0.0586, val CH Brier 0.00909 (17s)
+    ch_big s4 epoch 19/25: train loss 0.0572, val CH Brier 0.00966 (17s)
+fold 7 finished in 1366s
+fold 8 (2025-01-01 -> 2025-07-01): fit 70,774, val 1,465, calib 4,392, test 4,343
+    ch_big s0 epoch 1/25: train loss 0.1353, val CH Brier 0.03699 (18s)
+    ch_big s0 epoch 2/25: train loss 0.1121, val CH Brier 0.03107 (18s)
+    ch_big s0 epoch 3/25: train loss 0.1051, val CH Brier 0.04475 (18s)
+    ch_big s0 epoch 4/25: train loss 0.0994, val CH Brier 0.03379 (18s)
+    ch_big s0 epoch 5/25: train loss 0.0948, val CH Brier 0.02672 (18s)
+    ch_big s0 epoch 6/25: train loss 0.0899, val CH Brier 0.03085 (18s)
+    ch_big s0 epoch 7/25: train loss 0.0861, val CH Brier 0.02814 (18s)
+    ch_big s0 epoch 8/25: train loss 0.0819, val CH Brier 0.03002 (18s)
+    ch_big s0 epoch 9/25: train loss 0.0788, val CH Brier 0.02304 (18s)
+    ch_big s0 epoch 10/25: train loss 0.0753, val CH Brier 0.02576 (18s)
+    ch_big s0 epoch 11/25: train loss 0.0724, val CH Brier 0.02142 (18s)
+    ch_big s0 epoch 12/25: train loss 0.0699, val CH Brier 0.02236 (18s)
+    ch_big s0 epoch 13/25: train loss 0.0680, val CH Brier 0.02135 (18s)
+    ch_big s0 epoch 14/25: train loss 0.0658, val CH Brier 0.02971 (18s)
+    ch_big s0 epoch 15/25: train loss 0.0641, val CH Brier 0.03195 (18s)
+    ch_big s0 epoch 16/25: train loss 0.0627, val CH Brier 0.02511 (18s)
+    ch_big s0 epoch 17/25: train loss 0.0608, val CH Brier 0.02489 (18s)
+    ch_big s1 epoch 1/25: train loss 0.1354, val CH Brier 0.04739 (18s)
+    ch_big s1 epoch 2/25: train loss 0.1109, val CH Brier 0.03454 (18s)
+    ch_big s1 epoch 3/25: train loss 0.1033, val CH Brier 0.02967 (18s)
+    ch_big s1 epoch 4/25: train loss 0.0976, val CH Brier 0.05454 (18s)
+    ch_big s1 epoch 5/25: train loss 0.0918, val CH Brier 0.02833 (18s)
+    ch_big s1 epoch 6/25: train loss 0.0876, val CH Brier 0.04757 (18s)
+    ch_big s1 epoch 7/25: train loss 0.0828, val CH Brier 0.02865 (18s)
+    ch_big s1 epoch 8/25: train loss 0.0800, val CH Brier 0.02937 (18s)
+    ch_big s1 epoch 9/25: train loss 0.0764, val CH Brier 0.02231 (18s)
+    ch_big s1 epoch 10/25: train loss 0.0730, val CH Brier 0.03318 (18s)
+    ch_big s1 epoch 11/25: train loss 0.0706, val CH Brier 0.03442 (18s)
+    ch_big s1 epoch 12/25: train loss 0.0676, val CH Brier 0.02712 (18s)
+    ch_big s1 epoch 13/25: train loss 0.0655, val CH Brier 0.03484 (18s)
+    ch_big s2 epoch 1/25: train loss 0.1345, val CH Brier 0.03433 (18s)
+    ch_big s2 epoch 2/25: train loss 0.1077, val CH Brier 0.03087 (18s)
+    ch_big s2 epoch 3/25: train loss 0.0994, val CH Brier 0.03525 (18s)
+    ch_big s2 epoch 4/25: train loss 0.0926, val CH Brier 0.03598 (18s)
+    ch_big s2 epoch 5/25: train loss 0.0865, val CH Brier 0.03734 (18s)
+    ch_big s2 epoch 6/25: train loss 0.0821, val CH Brier 0.03032 (18s)
+    ch_big s2 epoch 7/25: train loss 0.0780, val CH Brier 0.02558 (18s)
+    ch_big s2 epoch 8/25: train loss 0.0744, val CH Brier 0.02511 (18s)
+    ch_big s2 epoch 9/25: train loss 0.0716, val CH Brier 0.03220 (18s)
+    ch_big s2 epoch 10/25: train loss 0.0686, val CH Brier 0.02708 (18s)
+    ch_big s2 epoch 11/25: train loss 0.0664, val CH Brier 0.02892 (18s)
+    ch_big s2 epoch 12/25: train loss 0.0641, val CH Brier 0.02948 (18s)
+    ch_big s3 epoch 1/25: train loss 0.1363, val CH Brier 0.03877 (18s)
+    ch_big s3 epoch 2/25: train loss 0.1128, val CH Brier 0.03676 (18s)
+    ch_big s3 epoch 3/25: train loss 0.1049, val CH Brier 0.03901 (18s)
+    ch_big s3 epoch 4/25: train loss 0.0987, val CH Brier 0.03095 (18s)
+    ch_big s3 epoch 5/25: train loss 0.0935, val CH Brier 0.03572 (18s)
+    ch_big s3 epoch 6/25: train loss 0.0883, val CH Brier 0.03164 (18s)
+    ch_big s3 epoch 7/25: train loss 0.0847, val CH Brier 0.02568 (18s)
+    ch_big s3 epoch 8/25: train loss 0.0809, val CH Brier 0.02971 (18s)
+    ch_big s3 epoch 9/25: train loss 0.0772, val CH Brier 0.03131 (18s)
+    ch_big s3 epoch 10/25: train loss 0.0743, val CH Brier 0.02349 (18s)
+    ch_big s3 epoch 11/25: train loss 0.0708, val CH Brier 0.02267 (18s)
+    ch_big s3 epoch 12/25: train loss 0.0688, val CH Brier 0.02736 (18s)
+    ch_big s3 epoch 13/25: train loss 0.0671, val CH Brier 0.02694 (18s)
+    ch_big s3 epoch 14/25: train loss 0.0645, val CH Brier 0.02338 (18s)
+    ch_big s3 epoch 15/25: train loss 0.0632, val CH Brier 0.02460 (18s)
+    ch_big s4 epoch 1/25: train loss 0.1376, val CH Brier 0.03799 (18s)
+    ch_big s4 epoch 2/25: train loss 0.1117, val CH Brier 0.03670 (18s)
+    ch_big s4 epoch 3/25: train loss 0.1039, val CH Brier 0.03426 (18s)
+    ch_big s4 epoch 4/25: train loss 0.0976, val CH Brier 0.02917 (18s)
+    ch_big s4 epoch 5/25: train loss 0.0919, val CH Brier 0.02939 (18s)
+    ch_big s4 epoch 6/25: train loss 0.0875, val CH Brier 0.03605 (18s)
+    ch_big s4 epoch 7/25: train loss 0.0829, val CH Brier 0.02546 (18s)
+    ch_big s4 epoch 8/25: train loss 0.0792, val CH Brier 0.02700 (18s)
+    ch_big s4 epoch 9/25: train loss 0.0757, val CH Brier 0.02717 (18s)
+    ch_big s4 epoch 10/25: train loss 0.0731, val CH Brier 0.02839 (18s)
+    ch_big s4 epoch 11/25: train loss 0.0705, val CH Brier 0.02502 (18s)
+    ch_big s4 epoch 12/25: train loss 0.0681, val CH Brier 0.03014 (18s)
+    ch_big s4 epoch 13/25: train loss 0.0660, val CH Brier 0.02591 (18s)
+    ch_big s4 epoch 14/25: train loss 0.0643, val CH Brier 0.03534 (18s)
+    ch_big s4 epoch 15/25: train loss 0.0620, val CH Brier 0.02593 (18s)
+fold 8 finished in 1308s
+fold 9 (2025-07-01 -> 2026-01-01): fit 75,141, val 1,465, calib 4,368, test 4,417
+    ch_big s0 epoch 1/25: train loss 0.1384, val CH Brier 0.02919 (19s)
+    ch_big s0 epoch 2/25: train loss 0.1152, val CH Brier 0.01904 (19s)
+    ch_big s0 epoch 3/25: train loss 0.1070, val CH Brier 0.02062 (19s)
+    ch_big s0 epoch 4/25: train loss 0.1010, val CH Brier 0.02155 (19s)
+    ch_big s0 epoch 5/25: train loss 0.0947, val CH Brier 0.02074 (19s)
+    ch_big s0 epoch 6/25: train loss 0.0899, val CH Brier 0.02151 (19s)
+    ch_big s1 epoch 1/25: train loss 0.1401, val CH Brier 0.03109 (19s)
+    ch_big s1 epoch 2/25: train loss 0.1145, val CH Brier 0.02328 (19s)
+    ch_big s1 epoch 3/25: train loss 0.1065, val CH Brier 0.01976 (19s)
+    ch_big s1 epoch 4/25: train loss 0.1012, val CH Brier 0.01992 (19s)
+    ch_big s1 epoch 5/25: train loss 0.0956, val CH Brier 0.01879 (19s)
+    ch_big s1 epoch 6/25: train loss 0.0901, val CH Brier 0.01708 (19s)
+    ch_big s1 epoch 7/25: train loss 0.0854, val CH Brier 0.01718 (19s)
+    ch_big s1 epoch 8/25: train loss 0.0820, val CH Brier 0.01511 (19s)
+    ch_big s1 epoch 9/25: train loss 0.0784, val CH Brier 0.01573 (19s)
+    ch_big s1 epoch 10/25: train loss 0.0756, val CH Brier 0.01474 (19s)
+    ch_big s1 epoch 11/25: train loss 0.0726, val CH Brier 0.01384 (19s)
+    ch_big s1 epoch 12/25: train loss 0.0708, val CH Brier 0.01465 (19s)
+    ch_big s1 epoch 13/25: train loss 0.0683, val CH Brier 0.01522 (20s)
+    ch_big s1 epoch 14/25: train loss 0.0661, val CH Brier 0.01386 (20s)
+    ch_big s1 epoch 15/25: train loss 0.0646, val CH Brier 0.01399 (20s)
+    ch_big s2 epoch 1/25: train loss 0.1384, val CH Brier 0.02322 (19s)
+    ch_big s2 epoch 2/25: train loss 0.1134, val CH Brier 0.02807 (19s)
+    ch_big s2 epoch 3/25: train loss 0.1041, val CH Brier 0.02005 (20s)
+    ch_big s2 epoch 4/25: train loss 0.0966, val CH Brier 0.02073 (19s)
+    ch_big s2 epoch 5/25: train loss 0.0910, val CH Brier 0.01942 (19s)
+    ch_big s2 epoch 6/25: train loss 0.0860, val CH Brier 0.01870 (19s)
+    ch_big s2 epoch 7/25: train loss 0.0819, val CH Brier 0.01704 (19s)
+    ch_big s2 epoch 8/25: train loss 0.0781, val CH Brier 0.01511 (19s)
+    ch_big s2 epoch 9/25: train loss 0.0747, val CH Brier 0.01465 (19s)
+    ch_big s2 epoch 10/25: train loss 0.0720, val CH Brier 0.01383 (19s)
+    ch_big s2 epoch 11/25: train loss 0.0691, val CH Brier 0.01488 (19s)
+    ch_big s2 epoch 12/25: train loss 0.0678, val CH Brier 0.01335 (19s)
+    ch_big s2 epoch 13/25: train loss 0.0656, val CH Brier 0.01387 (20s)
+    ch_big s2 epoch 14/25: train loss 0.0635, val CH Brier 0.01398 (19s)
+    ch_big s2 epoch 15/25: train loss 0.0614, val CH Brier 0.01414 (19s)
+    ch_big s2 epoch 16/25: train loss 0.0600, val CH Brier 0.01392 (19s)
+    ch_big s3 epoch 1/25: train loss 0.1394, val CH Brier 0.02736 (19s)
+    ch_big s3 epoch 2/25: train loss 0.1159, val CH Brier 0.02476 (19s)
+    ch_big s3 epoch 3/25: train loss 0.1069, val CH Brier 0.01851 (19s)
+    ch_big s3 epoch 4/25: train loss 0.1007, val CH Brier 0.02136 (19s)
+    ch_big s3 epoch 5/25: train loss 0.0948, val CH Brier 0.01819 (19s)
+    ch_big s3 epoch 6/25: train loss 0.0900, val CH Brier 0.01944 (19s)
+    ch_big s3 epoch 7/25: train loss 0.0852, val CH Brier 0.01659 (19s)
+    ch_big s3 epoch 8/25: train loss 0.0817, val CH Brier 0.02009 (19s)
+    ch_big s3 epoch 9/25: train loss 0.0779, val CH Brier 0.01686 (19s)
+    ch_big s3 epoch 10/25: train loss 0.0753, val CH Brier 0.01546 (19s)
+    ch_big s3 epoch 11/25: train loss 0.0721, val CH Brier 0.01548 (19s)
+    ch_big s3 epoch 12/25: train loss 0.0696, val CH Brier 0.01443 (19s)
+    ch_big s3 epoch 13/25: train loss 0.0674, val CH Brier 0.01483 (19s)
+    ch_big s3 epoch 14/25: train loss 0.0654, val CH Brier 0.01365 (19s)
+    ch_big s3 epoch 15/25: train loss 0.0640, val CH Brier 0.01345 (19s)
+    ch_big s3 epoch 16/25: train loss 0.0623, val CH Brier 0.01447 (19s)
+    ch_big s3 epoch 17/25: train loss 0.0608, val CH Brier 0.01322 (19s)
+    ch_big s3 epoch 18/25: train loss 0.0598, val CH Brier 0.01288 (19s)
+    ch_big s3 epoch 19/25: train loss 0.0585, val CH Brier 0.01397 (19s)
+    ch_big s3 epoch 20/25: train loss 0.0575, val CH Brier 0.01360 (19s)
+    ch_big s3 epoch 21/25: train loss 0.0563, val CH Brier 0.01418 (19s)
+    ch_big s3 epoch 22/25: train loss 0.0558, val CH Brier 0.01506 (19s)
+    ch_big s4 epoch 1/25: train loss 0.1404, val CH Brier 0.03475 (19s)
+    ch_big s4 epoch 2/25: train loss 0.1154, val CH Brier 0.02666 (19s)
+    ch_big s4 epoch 3/25: train loss 0.1084, val CH Brier 0.02088 (19s)
+    ch_big s4 epoch 4/25: train loss 0.1032, val CH Brier 0.02121 (19s)
+    ch_big s4 epoch 5/25: train loss 0.0987, val CH Brier 0.02085 (19s)
+    ch_big s4 epoch 6/25: train loss 0.0929, val CH Brier 0.01571 (19s)
+    ch_big s4 epoch 7/25: train loss 0.0892, val CH Brier 0.01720 (19s)
+    ch_big s4 epoch 8/25: train loss 0.0859, val CH Brier 0.01546 (19s)
+    ch_big s4 epoch 9/25: train loss 0.0818, val CH Brier 0.01488 (20s)
+    ch_big s4 epoch 10/25: train loss 0.0788, val CH Brier 0.01604 (19s)
+    ch_big s4 epoch 11/25: train loss 0.0756, val CH Brier 0.01464 (19s)
+    ch_big s4 epoch 12/25: train loss 0.0735, val CH Brier 0.01330 (20s)
+    ch_big s4 epoch 13/25: train loss 0.0713, val CH Brier 0.01397 (20s)
+    ch_big s4 epoch 14/25: train loss 0.0687, val CH Brier 0.01406 (20s)
+    ch_big s4 epoch 15/25: train loss 0.0668, val CH Brier 0.01351 (19s)
+    ch_big s4 epoch 16/25: train loss 0.0649, val CH Brier 0.01472 (19s)
+fold 9 finished in 1449s
+fold 10 (2026-01-01 -> 2026-07-01): fit 79,534, val 1,465, calib 4,392, test 4,343
+    ch_big s0 epoch 1/25: train loss 0.1401, val CH Brier 0.03460 (20s)
+    ch_big s0 epoch 2/25: train loss 0.1177, val CH Brier 0.04236 (21s)
+    ch_big s0 epoch 3/25: train loss 0.1100, val CH Brier 0.03754 (21s)
+    ch_big s0 epoch 4/25: train loss 0.1054, val CH Brier 0.03524 (21s)
+    ch_big s0 epoch 5/25: train loss 0.0991, val CH Brier 0.02842 (21s)
+    ch_big s0 epoch 6/25: train loss 0.0948, val CH Brier 0.03144 (20s)
+    ch_big s0 epoch 7/25: train loss 0.0910, val CH Brier 0.02814 (21s)
+    ch_big s0 epoch 8/25: train loss 0.0863, val CH Brier 0.02366 (20s)
+    ch_big s0 epoch 9/25: train loss 0.0829, val CH Brier 0.02291 (21s)
+    ch_big s0 epoch 10/25: train loss 0.0794, val CH Brier 0.02141 (20s)
+    ch_big s0 epoch 11/25: train loss 0.0772, val CH Brier 0.02202 (21s)
+    ch_big s0 epoch 12/25: train loss 0.0747, val CH Brier 0.02301 (20s)
+    ch_big s0 epoch 13/25: train loss 0.0721, val CH Brier 0.02624 (21s)
+    ch_big s0 epoch 14/25: train loss 0.0699, val CH Brier 0.02297 (20s)
+    ch_big s1 epoch 1/25: train loss 0.1407, val CH Brier 0.04467 (21s)
+    ch_big s1 epoch 2/25: train loss 0.1165, val CH Brier 0.03155 (20s)
+    ch_big s1 epoch 3/25: train loss 0.1078, val CH Brier 0.03084 (20s)
+    ch_big s1 epoch 4/25: train loss 0.1005, val CH Brier 0.03027 (20s)
+    ch_big s1 epoch 5/25: train loss 0.0948, val CH Brier 0.02556 (20s)
+    ch_big s1 epoch 6/25: train loss 0.0902, val CH Brier 0.02458 (20s)
+    ch_big s1 epoch 7/25: train loss 0.0856, val CH Brier 0.03255 (20s)
+    ch_big s1 epoch 8/25: train loss 0.0821, val CH Brier 0.02756 (20s)
+    ch_big s1 epoch 9/25: train loss 0.0792, val CH Brier 0.02437 (20s)
+    ch_big s1 epoch 10/25: train loss 0.0759, val CH Brier 0.02674 (20s)
+    ch_big s1 epoch 11/25: train loss 0.0733, val CH Brier 0.02365 (20s)
+    ch_big s1 epoch 12/25: train loss 0.0711, val CH Brier 0.02280 (21s)
+    ch_big s1 epoch 13/25: train loss 0.0688, val CH Brier 0.02325 (20s)
+    ch_big s1 epoch 14/25: train loss 0.0669, val CH Brier 0.02237 (21s)
+    ch_big s1 epoch 15/25: train loss 0.0655, val CH Brier 0.02280 (20s)
+    ch_big s1 epoch 16/25: train loss 0.0637, val CH Brier 0.02165 (20s)
+    ch_big s1 epoch 17/25: train loss 0.0621, val CH Brier 0.02487 (20s)
+    ch_big s1 epoch 18/25: train loss 0.0612, val CH Brier 0.02246 (20s)
+    ch_big s1 epoch 19/25: train loss 0.0596, val CH Brier 0.02069 (20s)
+    ch_big s1 epoch 20/25: train loss 0.0589, val CH Brier 0.02213 (20s)
+    ch_big s1 epoch 21/25: train loss 0.0579, val CH Brier 0.02344 (20s)
+    ch_big s1 epoch 22/25: train loss 0.0568, val CH Brier 0.02457 (20s)
+    ch_big s1 epoch 23/25: train loss 0.0562, val CH Brier 0.02255 (20s)
+    ch_big s2 epoch 1/25: train loss 0.1397, val CH Brier 0.03539 (20s)
+    ch_big s2 epoch 2/25: train loss 0.1161, val CH Brier 0.03442 (20s)
+    ch_big s2 epoch 3/25: train loss 0.1089, val CH Brier 0.03109 (20s)
+    ch_big s2 epoch 4/25: train loss 0.1020, val CH Brier 0.02780 (21s)
+    ch_big s2 epoch 5/25: train loss 0.0972, val CH Brier 0.02703 (20s)
+    ch_big s2 epoch 6/25: train loss 0.0916, val CH Brier 0.02476 (20s)
+    ch_big s2 epoch 7/25: train loss 0.0874, val CH Brier 0.02497 (20s)
+    ch_big s2 epoch 8/25: train loss 0.0833, val CH Brier 0.02898 (20s)
+    ch_big s2 epoch 9/25: train loss 0.0796, val CH Brier 0.02455 (20s)
+    ch_big s2 epoch 10/25: train loss 0.0766, val CH Brier 0.02571 (20s)
+    ch_big s2 epoch 11/25: train loss 0.0746, val CH Brier 0.02332 (20s)
+    ch_big s2 epoch 12/25: train loss 0.0719, val CH Brier 0.02539 (20s)
+    ch_big s2 epoch 13/25: train loss 0.0700, val CH Brier 0.02424 (20s)
+    ch_big s2 epoch 14/25: train loss 0.0677, val CH Brier 0.02557 (20s)
+    ch_big s2 epoch 15/25: train loss 0.0656, val CH Brier 0.02386 (20s)
+    ch_big s3 epoch 1/25: train loss 0.1420, val CH Brier 0.03791 (20s)
+    ch_big s3 epoch 2/25: train loss 0.1197, val CH Brier 0.03285 (20s)
+    ch_big s3 epoch 3/25: train loss 0.1112, val CH Brier 0.02702 (20s)
+    ch_big s3 epoch 4/25: train loss 0.1058, val CH Brier 0.03043 (20s)
+    ch_big s3 epoch 5/25: train loss 0.1008, val CH Brier 0.02405 (20s)
+    ch_big s3 epoch 6/25: train loss 0.0966, val CH Brier 0.03003 (20s)
+    ch_big s3 epoch 7/25: train loss 0.0923, val CH Brier 0.02100 (20s)
+    ch_big s3 epoch 8/25: train loss 0.0887, val CH Brier 0.02589 (20s)
+    ch_big s3 epoch 9/25: train loss 0.0847, val CH Brier 0.02353 (20s)
+    ch_big s3 epoch 10/25: train loss 0.0815, val CH Brier 0.02540 (20s)
+    ch_big s3 epoch 11/25: train loss 0.0786, val CH Brier 0.02114 (20s)
+    ch_big s4 epoch 1/25: train loss 0.1430, val CH Brier 0.04194 (20s)
+    ch_big s4 epoch 2/25: train loss 0.1180, val CH Brier 0.02940 (20s)
+    ch_big s4 epoch 3/25: train loss 0.1106, val CH Brier 0.02980 (20s)
+    ch_big s4 epoch 4/25: train loss 0.1056, val CH Brier 0.02813 (20s)
+    ch_big s4 epoch 5/25: train loss 0.1008, val CH Brier 0.03197 (20s)
+    ch_big s4 epoch 6/25: train loss 0.0958, val CH Brier 0.02534 (21s)
+    ch_big s4 epoch 7/25: train loss 0.0914, val CH Brier 0.03078 (20s)
+    ch_big s4 epoch 8/25: train loss 0.0875, val CH Brier 0.02433 (20s)
+    ch_big s4 epoch 9/25: train loss 0.0841, val CH Brier 0.02762 (20s)
+    ch_big s4 epoch 10/25: train loss 0.0808, val CH Brier 0.02571 (20s)
+    ch_big s4 epoch 11/25: train loss 0.0777, val CH Brier 0.02483 (20s)
+    ch_big s4 epoch 12/25: train loss 0.0754, val CH Brier 0.02317 (20s)
+    ch_big s4 epoch 13/25: train loss 0.0730, val CH Brier 0.02309 (20s)
+    ch_big s4 epoch 14/25: train loss 0.0714, val CH Brier 0.02530 (20s)
+    ch_big s4 epoch 15/25: train loss 0.0695, val CH Brier 0.02154 (20s)
+    ch_big s4 epoch 16/25: train loss 0.0670, val CH Brier 0.02682 (20s)
+    ch_big s4 epoch 17/25: train loss 0.0661, val CH Brier 0.02413 (21s)
+    ch_big s4 epoch 18/25: train loss 0.0641, val CH Brier 0.02427 (20s)
+    ch_big s4 epoch 19/25: train loss 0.0634, val CH Brier 0.02294 (20s)
+fold 10 finished in 1676s
+fold 11 (2026-07-01 -> 2026-09-01): fit 83,901, val 1,465, calib 4,368, test 1,488
+    ch_big s0 epoch 1/25: train loss 0.1421, val CH Brier 0.02126 (21s)
+    ch_big s0 epoch 2/25: train loss 0.1201, val CH Brier 0.01686 (21s)
+    ch_big s0 epoch 3/25: train loss 0.1119, val CH Brier 0.01483 (21s)
+    ch_big s0 epoch 4/25: train loss 0.1060, val CH Brier 0.01674 (21s)
+    ch_big s0 epoch 5/25: train loss 0.1004, val CH Brier 0.01565 (22s)
+    ch_big s0 epoch 6/25: train loss 0.0955, val CH Brier 0.01091 (21s)
+    ch_big s0 epoch 7/25: train loss 0.0912, val CH Brier 0.00909 (21s)
+    ch_big s0 epoch 8/25: train loss 0.0873, val CH Brier 0.01262 (21s)
+    ch_big s0 epoch 9/25: train loss 0.0840, val CH Brier 0.00974 (22s)
+    ch_big s0 epoch 10/25: train loss 0.0812, val CH Brier 0.00712 (21s)
+    ch_big s0 epoch 11/25: train loss 0.0781, val CH Brier 0.00473 (21s)
+    ch_big s0 epoch 12/25: train loss 0.0760, val CH Brier 0.00760 (21s)
+    ch_big s0 epoch 13/25: train loss 0.0738, val CH Brier 0.00470 (22s)
+    ch_big s0 epoch 14/25: train loss 0.0717, val CH Brier 0.00499 (21s)
+    ch_big s0 epoch 15/25: train loss 0.0700, val CH Brier 0.00563 (21s)
+    ch_big s0 epoch 16/25: train loss 0.0681, val CH Brier 0.00508 (22s)
+    ch_big s0 epoch 17/25: train loss 0.0665, val CH Brier 0.00559 (21s)
+    ch_big s1 epoch 1/25: train loss 0.1423, val CH Brier 0.01660 (22s)
+    ch_big s1 epoch 2/25: train loss 0.1186, val CH Brier 0.01566 (21s)
+    ch_big s1 epoch 3/25: train loss 0.1096, val CH Brier 0.01086 (21s)
+    ch_big s1 epoch 4/25: train loss 0.1036, val CH Brier 0.01577 (21s)
+    ch_big s1 epoch 5/25: train loss 0.0983, val CH Brier 0.01100 (22s)
+    ch_big s1 epoch 6/25: train loss 0.0928, val CH Brier 0.01055 (21s)
+    ch_big s1 epoch 7/25: train loss 0.0885, val CH Brier 0.01146 (21s)
+    ch_big s1 epoch 8/25: train loss 0.0847, val CH Brier 0.00717 (21s)
+    ch_big s1 epoch 9/25: train loss 0.0817, val CH Brier 0.00823 (21s)
+    ch_big s1 epoch 10/25: train loss 0.0790, val CH Brier 0.00572 (21s)
+    ch_big s1 epoch 11/25: train loss 0.0760, val CH Brier 0.00588 (21s)
+    ch_big s1 epoch 12/25: train loss 0.0735, val CH Brier 0.00761 (22s)
+    ch_big s1 epoch 13/25: train loss 0.0714, val CH Brier 0.00589 (21s)
+    ch_big s1 epoch 14/25: train loss 0.0698, val CH Brier 0.00409 (21s)
+    ch_big s1 epoch 15/25: train loss 0.0679, val CH Brier 0.00396 (21s)
+    ch_big s1 epoch 16/25: train loss 0.0663, val CH Brier 0.00395 (22s)
+    ch_big s1 epoch 17/25: train loss 0.0654, val CH Brier 0.00381 (21s)
+    ch_big s1 epoch 18/25: train loss 0.0638, val CH Brier 0.00304 (21s)
+    ch_big s1 epoch 19/25: train loss 0.0624, val CH Brier 0.00362 (21s)
+    ch_big s1 epoch 20/25: train loss 0.0612, val CH Brier 0.00277 (21s)
+    ch_big s1 epoch 21/25: train loss 0.0597, val CH Brier 0.00422 (21s)
+    ch_big s1 epoch 22/25: train loss 0.0589, val CH Brier 0.00449 (21s)
+    ch_big s1 epoch 23/25: train loss 0.0583, val CH Brier 0.00307 (21s)
+    ch_big s1 epoch 24/25: train loss 0.0575, val CH Brier 0.00354 (21s)
+    ch_big s2 epoch 1/25: train loss 0.1415, val CH Brier 0.01503 (21s)
+    ch_big s2 epoch 2/25: train loss 0.1162, val CH Brier 0.01802 (21s)
+    ch_big s2 epoch 3/25: train loss 0.1069, val CH Brier 0.01174 (21s)
+    ch_big s2 epoch 4/25: train loss 0.1000, val CH Brier 0.01498 (21s)
+    ch_big s2 epoch 5/25: train loss 0.0945, val CH Brier 0.01345 (21s)
+    ch_big s2 epoch 6/25: train loss 0.0898, val CH Brier 0.00990 (21s)
+    ch_big s2 epoch 7/25: train loss 0.0857, val CH Brier 0.00997 (21s)
+    ch_big s2 epoch 8/25: train loss 0.0813, val CH Brier 0.00974 (21s)
+    ch_big s2 epoch 9/25: train loss 0.0780, val CH Brier 0.01284 (21s)
+    ch_big s2 epoch 10/25: train loss 0.0755, val CH Brier 0.00920 (22s)
+    ch_big s2 epoch 11/25: train loss 0.0732, val CH Brier 0.00499 (21s)
+    ch_big s2 epoch 12/25: train loss 0.0714, val CH Brier 0.00629 (22s)
+    ch_big s2 epoch 13/25: train loss 0.0688, val CH Brier 0.00483 (21s)
+    ch_big s2 epoch 14/25: train loss 0.0671, val CH Brier 0.00639 (22s)
+    ch_big s2 epoch 15/25: train loss 0.0655, val CH Brier 0.00564 (21s)
+    ch_big s2 epoch 16/25: train loss 0.0642, val CH Brier 0.00702 (22s)
+    ch_big s2 epoch 17/25: train loss 0.0632, val CH Brier 0.00596 (21s)
+    ch_big s3 epoch 1/25: train loss 0.1436, val CH Brier 0.02135 (21s)
+    ch_big s3 epoch 2/25: train loss 0.1199, val CH Brier 0.01952 (21s)
+    ch_big s3 epoch 3/25: train loss 0.1113, val CH Brier 0.01393 (21s)
+    ch_big s3 epoch 4/25: train loss 0.1060, val CH Brier 0.01112 (21s)
+    ch_big s3 epoch 5/25: train loss 0.1002, val CH Brier 0.01180 (21s)
+    ch_big s3 epoch 6/25: train loss 0.0953, val CH Brier 0.00941 (21s)
+    ch_big s3 epoch 7/25: train loss 0.0914, val CH Brier 0.00781 (21s)
+    ch_big s3 epoch 8/25: train loss 0.0875, val CH Brier 0.00907 (22s)
+    ch_big s3 epoch 9/25: train loss 0.0837, val CH Brier 0.00760 (21s)
+    ch_big s3 epoch 10/25: train loss 0.0804, val CH Brier 0.01047 (22s)
+    ch_big s3 epoch 11/25: train loss 0.0779, val CH Brier 0.00624 (21s)
+    ch_big s3 epoch 12/25: train loss 0.0758, val CH Brier 0.00982 (22s)
+    ch_big s3 epoch 13/25: train loss 0.0728, val CH Brier 0.00498 (22s)
+    ch_big s3 epoch 14/25: train loss 0.0714, val CH Brier 0.00491 (22s)
+    ch_big s3 epoch 15/25: train loss 0.0690, val CH Brier 0.00550 (22s)
+    ch_big s3 epoch 16/25: train loss 0.0677, val CH Brier 0.00479 (22s)
+    ch_big s3 epoch 17/25: train loss 0.0667, val CH Brier 0.00390 (22s)
+    ch_big s3 epoch 18/25: train loss 0.0646, val CH Brier 0.00503 (21s)
+    ch_big s3 epoch 19/25: train loss 0.0634, val CH Brier 0.00461 (22s)
+    ch_big s3 epoch 20/25: train loss 0.0627, val CH Brier 0.00453 (22s)
+    ch_big s3 epoch 21/25: train loss 0.0607, val CH Brier 0.00382 (22s)
+    ch_big s3 epoch 22/25: train loss 0.0601, val CH Brier 0.00630 (22s)
+    ch_big s3 epoch 23/25: train loss 0.0590, val CH Brier 0.00372 (22s)
+    ch_big s3 epoch 24/25: train loss 0.0582, val CH Brier 0.00428 (22s)
+    ch_big s3 epoch 25/25: train loss 0.0577, val CH Brier 0.00402 (21s)
+    ch_big s4 epoch 1/25: train loss 0.1450, val CH Brier 0.01652 (22s)
+    ch_big s4 epoch 2/25: train loss 0.1197, val CH Brier 0.01283 (21s)
+    ch_big s4 epoch 3/25: train loss 0.1126, val CH Brier 0.01540 (22s)
+    ch_big s4 epoch 4/25: train loss 0.1068, val CH Brier 0.01581 (21s)
+    ch_big s4 epoch 5/25: train loss 0.1013, val CH Brier 0.01593 (22s)
+    ch_big s4 epoch 6/25: train loss 0.0974, val CH Brier 0.01194 (21s)
+    ch_big s4 epoch 7/25: train loss 0.0927, val CH Brier 0.00845 (22s)
+    ch_big s4 epoch 8/25: train loss 0.0884, val CH Brier 0.00971 (22s)
+    ch_big s4 epoch 9/25: train loss 0.0857, val CH Brier 0.00709 (22s)
+    ch_big s4 epoch 10/25: train loss 0.0825, val CH Brier 0.00810 (22s)
+    ch_big s4 epoch 11/25: train loss 0.0797, val CH Brier 0.00704 (21s)
+    ch_big s4 epoch 12/25: train loss 0.0770, val CH Brier 0.00557 (22s)
+    ch_big s4 epoch 13/25: train loss 0.0745, val CH Brier 0.00592 (21s)
+    ch_big s4 epoch 14/25: train loss 0.0731, val CH Brier 0.00684 (21s)
+    ch_big s4 epoch 15/25: train loss 0.0706, val CH Brier 0.00721 (21s)
+    ch_big s4 epoch 16/25: train loss 0.0696, val CH Brier 0.00782 (22s)
+fold 11 finished in 2130s
+variant full: nodes ['CH', 'DE', 'FR', 'IT', 'AT', 'BE', 'NL', 'CZ', 'SI', 'DK1'], 36 edges
+merged rq3b_13 predictions: ['tft_ewp30', 'lgbm_ewp30', 'gnn_ewp30_ref', 'ens3'] | missing after merge: 0
+ side        period           model  events  bss_pct  bss_ci_lo  bss_ci_hi  pr_auc  roc_auc   O/E
+short       2021-25            ens4     920   19.799     16.809     22.543   0.396    0.944 0.994
+short       2021-25         ens3big     920   18.686     15.625     21.404   0.374    0.938 0.996
+short       2021-25            ens3     920   17.626     14.922     20.147   0.359    0.936 0.982
+short       2021-25 gnn_chbig_ewp30     920   17.140     12.721     21.323   0.345    0.934 1.031
+short       2021-25   gnn_ewp30_ref     920   13.506      9.663     17.631   0.293    0.910 0.986
+short       2021-25       gnn_chbig     920  -37.068    -51.241    -24.020   0.213    0.911 0.497
+short       2021-25       tft_ewp30     920   10.592      7.450     13.418   0.235    0.897 0.962
+short       2021-25      lgbm_ewp30     920   10.510      7.219     13.453   0.237    0.898 0.998
+short       2021-25            clim     920    0.000        NaN        NaN   0.069    0.807 0.900
+short       2021-25         persist     920   -1.391        NaN        NaN   0.085    0.661 0.940
+short       2021-22            ens4     368   23.440     19.373     27.540   0.460    0.950 1.068
+short       2021-22         ens3big     368   21.801     17.683     25.886   0.425    0.944 1.063
+short       2021-22            ens3     368   19.996     16.485     23.468   0.406    0.939 1.047
+short       2021-22 gnn_chbig_ewp30     368   23.290     16.270     29.679   0.424    0.935 1.133
+short       2021-22   gnn_ewp30_ref     368   18.481     11.823     24.426   0.345    0.890 1.082
+short       2021-22       gnn_chbig     368   18.152     13.225     22.802   0.387    0.918 1.334
+short       2021-22       tft_ewp30     368   10.820      6.711     14.339   0.221    0.891 1.020
+short       2021-22      lgbm_ewp30     368   11.337      6.363     15.470   0.251    0.889 1.041
+short       2021-22            clim     368    0.000        NaN        NaN   0.062    0.785 0.874
+short       2021-22         persist     368   -1.025        NaN        NaN   0.092    0.703 0.912
+short       2023-25            ens4     552   17.351     13.608     21.210   0.361    0.939 0.950
+short       2023-25         ens3big     552   16.592     12.968     20.196   0.348    0.934 0.956
+short       2023-25            ens3     552   16.032     12.438     19.654   0.336    0.933 0.943
+short       2023-25 gnn_chbig_ewp30     552   13.006      7.279     18.197   0.293    0.932 0.973
+short       2023-25   gnn_ewp30_ref     552   10.162      4.722     15.346   0.263    0.920 0.932
+short       2023-25       gnn_chbig     552  -74.188   -104.725    -52.198   0.239    0.913 0.351
+short       2023-25       tft_ewp30     552   10.438      6.268     14.612   0.243    0.901 0.926
+short       2023-25      lgbm_ewp30     552    9.955      5.884     13.748   0.233    0.904 0.971
+short       2023-25            clim     552    0.000        NaN        NaN   0.073    0.819 0.917
+short       2023-25         persist     552   -1.638        NaN        NaN   0.080    0.644 0.960
+short post-cap 2025            ens4     123   12.039      7.331     16.416   0.265    0.947 1.025
+short post-cap 2025         ens3big     123    9.952      5.743     13.933   0.228    0.938 1.012
+short post-cap 2025            ens3     123   10.344      6.015     14.318   0.238    0.938 0.993
+short post-cap 2025 gnn_chbig_ewp30     123   12.522      5.900     19.234   0.269    0.950 1.134
+short post-cap 2025   gnn_ewp30_ref     123   12.544      5.077     20.009   0.270    0.939 1.065
+short post-cap 2025       gnn_chbig     123   13.756      7.456     19.871   0.281    0.942 0.979
+short post-cap 2025       tft_ewp30     123    3.212     -0.835      7.258   0.137    0.881 0.935
+short post-cap 2025      lgbm_ewp30     123    4.885     -0.220      9.196   0.167    0.912 0.988
+short post-cap 2025            clim     123    0.000        NaN        NaN   0.065    0.859 0.737
+short post-cap 2025         persist     123   -3.607        NaN        NaN   0.022    0.509 0.863
+short  2026 holdout            ens4      89    9.227      5.086     14.417   0.242    0.885 1.300
+short  2026 holdout         ens3big      89    7.981      4.493     12.207   0.229    0.880 1.318
+short  2026 holdout            ens3      89    6.832      3.272     10.869   0.207    0.867 1.301
+short  2026 holdout gnn_chbig_ewp30      89   11.598      4.843     19.104   0.262    0.893 1.298
+short  2026 holdout   gnn_ewp30_ref      89    9.508      3.065     16.761   0.228    0.861 1.250
+short  2026 holdout       gnn_chbig      89   10.772      3.168     18.055   0.235    0.879 1.100
+short  2026 holdout       tft_ewp30      89    2.334      0.152      4.747   0.091    0.822 1.237
+short  2026 holdout      lgbm_ewp30      89    1.997     -0.155      4.767   0.098    0.817 1.433
+short  2026 holdout            clim      89    0.000        NaN        NaN   0.047    0.799 0.689
+short  2026 holdout         persist      89   -1.683        NaN        NaN   0.026    0.566 0.826
+ long       2021-25            ens4    1070   16.439     13.558     19.339   0.330    0.913 0.960
+ long       2021-25         ens3big    1070   15.175     12.517     17.953   0.312    0.910 0.966
+ long       2021-25            ens3    1070   15.341     12.478     18.195   0.312    0.908 0.962
+ long       2021-25 gnn_chbig_ewp30    1070   12.473      8.824     16.162   0.277    0.878 0.954
+ long       2021-25   gnn_ewp30_ref    1070   12.310      7.897     16.377   0.278    0.882 0.943
+ long       2021-25       gnn_chbig    1070   11.164      8.529     13.631   0.243    0.856 0.999
+ long       2021-25       tft_ewp30    1070    9.926      6.800     13.111   0.230    0.877 0.979
+ long       2021-25      lgbm_ewp30    1070    9.357      6.356     12.206   0.217    0.884 0.965
+ long       2021-25            clim    1070    0.000        NaN        NaN   0.067    0.751 0.925
+ long       2021-25         persist    1070   -0.329        NaN        NaN   0.103    0.658 1.017
+ long       2021-22            ens4     503   18.999     14.742     22.973   0.394    0.919 0.981
+ long       2021-22         ens3big     503   17.661     13.500     21.578   0.377    0.915 0.979
+ long       2021-22            ens3     503   17.408     13.492     21.056   0.373    0.910 0.986
+ long       2021-22 gnn_chbig_ewp30     503   15.019      9.082     20.802   0.340    0.918 0.965
+ long       2021-22   gnn_ewp30_ref     503   14.567      8.578     20.084   0.326    0.906 0.987
+ long       2021-22       gnn_chbig     503   12.076      6.774     16.809   0.288    0.903 0.998
+ long       2021-22       tft_ewp30     503   11.497      8.011     15.101   0.285    0.877 1.000
+ long       2021-22      lgbm_ewp30     503   10.197      5.190     14.609   0.250    0.882 0.972
+ long       2021-22            clim     503   -2.596        NaN        NaN   0.064    0.688 1.060
+ long       2021-22         persist     503    0.000        NaN        NaN   0.156    0.691 1.088
+ long       2023-25            ens4     567   12.326      9.254     15.333   0.271    0.908 0.942
+ long       2023-25         ens3big     567   11.098      8.527     13.833   0.252    0.905 0.954
+ long       2023-25            ens3     567   11.632      8.806     14.391   0.259    0.907 0.942
+ long       2023-25 gnn_chbig_ewp30     567    8.284      3.719     12.771   0.220    0.834 0.945
+ long       2023-25   gnn_ewp30_ref     567    8.369      2.897     13.056   0.238    0.859 0.908
+ long       2023-25       gnn_chbig     567    8.366      4.593     11.887   0.207    0.814 0.999
+ long       2023-25       tft_ewp30     567    6.527      3.821      9.206   0.179    0.876 0.960
+ long       2023-25      lgbm_ewp30     567    6.580      3.548      9.307   0.187    0.886 0.959
+ long       2023-25            clim     567    0.000        NaN        NaN   0.071    0.796 0.831
+ long       2023-25         persist     567   -2.879        NaN        NaN   0.056    0.631 0.962
+ long post-cap 2025            ens4     169   15.233     10.752     19.500   0.307    0.930 0.850
+ long post-cap 2025         ens3big     169   13.325      8.837     17.542   0.281    0.926 0.859
+ long post-cap 2025            ens3     169   12.590      8.172     16.629   0.268    0.915 0.856
+ long post-cap 2025 gnn_chbig_ewp30     169   15.566      8.834     21.603   0.322    0.924 0.832
+ long post-cap 2025   gnn_ewp30_ref     169   11.687      4.962     17.903   0.289    0.915 0.825
+ long post-cap 2025       gnn_chbig     169   12.724      7.784     17.020   0.262    0.927 0.893
+ long post-cap 2025       tft_ewp30     169    3.936     -0.041      7.725   0.160    0.872 0.881
+ long post-cap 2025      lgbm_ewp30     169    9.086      4.135     13.751   0.227    0.893 0.865
+ long post-cap 2025            clim     169    0.000        NaN        NaN   0.065    0.784 0.912
+ long post-cap 2025         persist     169   -2.668        NaN        NaN   0.055    0.679 1.069
+ long  2026 holdout            ens4      90    2.779      1.170      4.445   0.087    0.814 1.380
+ long  2026 holdout         ens3big      90    2.362      1.224      3.531   0.079    0.812 1.479
+ long  2026 holdout            ens3      90    2.321      0.989      3.785   0.076    0.813 1.379
+ long  2026 holdout gnn_chbig_ewp30      90    3.122      0.197      5.790   0.092    0.776 1.383
+ long  2026 holdout   gnn_ewp30_ref      90    2.326     -1.524      6.030   0.085    0.787 1.147
+ long  2026 holdout       gnn_chbig      90   -1.877     -4.404      0.114   0.046    0.726 1.296
+ long  2026 holdout       tft_ewp30      90    1.553      0.706      2.424   0.063    0.782 1.396
+ long  2026 holdout      lgbm_ewp30      90    0.460     -0.188      1.211   0.043    0.786 1.700
+ long  2026 holdout            clim      90   -1.046        NaN        NaN   0.028    0.696 0.616
+ long  2026 holdout         persist      90    0.000        NaN        NaN   0.031    0.613 0.795
+
+Paired Brier skill (model over vs, %; CI excludes 0 = significant):
+ side        period           model            vs  skill_pct  ci_lo  ci_hi
+short       2021-25 gnn_chbig_ewp30 gnn_ewp30_ref       4.20   0.74   7.39
+short       2021-25 gnn_chbig_ewp30          ens3      -0.59  -3.96   2.79
+short       2021-25         ens3big          ens3       1.29   0.06   2.47
+short       2021-25            ens4          ens3       2.64   1.72   3.61
+short       2021-25 gnn_chbig_ewp30     tft_ewp30       7.32   3.38  11.44
+short       2021-25 gnn_chbig_ewp30     gnn_chbig      39.55  34.13  44.40
+short       2021-22 gnn_chbig_ewp30 gnn_ewp30_ref       5.90   0.56  11.10
+short       2021-22 gnn_chbig_ewp30          ens3       4.12  -2.22  10.40
+short       2021-22         ens3big          ens3       2.26   0.14   4.47
+short       2021-22            ens4          ens3       4.30   2.52   6.23
+short       2021-22 gnn_chbig_ewp30     tft_ewp30      13.98   6.90  20.90
+short       2021-22 gnn_chbig_ewp30     gnn_chbig       6.28   0.99  11.24
+short       2023-25 gnn_chbig_ewp30 gnn_ewp30_ref       3.17  -0.77   6.96
+short       2023-25 gnn_chbig_ewp30          ens3      -3.60  -7.90   0.13
+short       2023-25         ens3big          ens3       0.67  -0.55   1.94
+short       2023-25            ens4          ens3       1.57   0.63   2.48
+short       2023-25 gnn_chbig_ewp30     tft_ewp30       2.87  -1.95   7.09
+short       2023-25 gnn_chbig_ewp30     gnn_chbig      50.06  44.25  56.17
+short post-cap 2025 gnn_chbig_ewp30 gnn_ewp30_ref      -0.02  -5.51   5.36
+short post-cap 2025 gnn_chbig_ewp30          ens3       2.43  -3.08   7.37
+short post-cap 2025         ens3big          ens3      -0.44  -2.20   1.22
+short post-cap 2025            ens4          ens3       1.89   0.59   3.25
+short post-cap 2025 gnn_chbig_ewp30     tft_ewp30       9.62   2.62  16.39
+short post-cap 2025 gnn_chbig_ewp30     gnn_chbig      -1.43  -4.48   1.45
+short  2026 holdout gnn_chbig_ewp30 gnn_ewp30_ref       2.31  -1.43   5.72
+short  2026 holdout gnn_chbig_ewp30          ens3       5.12   0.20  10.16
+short  2026 holdout         ens3big          ens3       1.23   0.14   2.40
+short  2026 holdout            ens4          ens3       2.57   1.29   4.06
+short  2026 holdout gnn_chbig_ewp30     tft_ewp30       9.48   3.14  16.62
+short  2026 holdout gnn_chbig_ewp30     gnn_chbig       0.93  -5.96   7.27
+ long       2021-25 gnn_chbig_ewp30 gnn_ewp30_ref       0.19  -2.25   2.62
+ long       2021-25 gnn_chbig_ewp30          ens3      -3.39  -6.01  -0.79
+ long       2021-25         ens3big          ens3      -0.20  -1.08   0.70
+ long       2021-25            ens4          ens3       1.30   0.66   1.99
+ long       2021-25 gnn_chbig_ewp30     tft_ewp30       2.83  -0.74   6.43
+ long       2021-25 gnn_chbig_ewp30     gnn_chbig       1.47  -0.65   3.33
+ long       2021-22 gnn_chbig_ewp30 gnn_ewp30_ref       0.53  -3.88   4.83
+ long       2021-22 gnn_chbig_ewp30          ens3      -2.89  -7.30   1.54
+ long       2021-22         ens3big          ens3       0.31  -1.14   1.88
+ long       2021-22            ens4          ens3       1.93   0.83   3.08
+ long       2021-22 gnn_chbig_ewp30     tft_ewp30       3.98  -2.32   9.64
+ long       2021-22 gnn_chbig_ewp30     gnn_chbig       3.35  -0.32   6.94
+ long       2023-25 gnn_chbig_ewp30 gnn_ewp30_ref      -0.09  -3.11   2.99
+ long       2023-25 gnn_chbig_ewp30          ens3      -3.79  -7.00  -0.70
+ long       2023-25         ens3big          ens3      -0.60  -1.70   0.53
+ long       2023-25            ens4          ens3       0.79   0.03   1.61
+ long       2023-25 gnn_chbig_ewp30     tft_ewp30       1.88  -2.59   6.29
+ long       2023-25 gnn_chbig_ewp30     gnn_chbig      -0.09  -1.61   1.45
+ long post-cap 2025 gnn_chbig_ewp30 gnn_ewp30_ref       4.39  -1.81   9.94
+ long post-cap 2025 gnn_chbig_ewp30          ens3       3.41  -2.00   7.95
+ long post-cap 2025         ens3big          ens3       0.84  -1.17   2.83
+ long post-cap 2025            ens4          ens3       3.02   1.81   4.22
+ long post-cap 2025 gnn_chbig_ewp30     tft_ewp30      12.11   6.55  17.27
+ long post-cap 2025 gnn_chbig_ewp30     gnn_chbig       3.26  -0.15   6.48
+ long  2026 holdout gnn_chbig_ewp30 gnn_ewp30_ref       0.82  -1.75   3.06
+ long  2026 holdout gnn_chbig_ewp30          ens3       0.82  -1.28   2.67
+ long  2026 holdout         ens3big          ens3       0.04  -0.75   0.72
+ long  2026 holdout            ens4          ens3       0.47  -0.01   0.95
+ long  2026 holdout gnn_chbig_ewp30     tft_ewp30       1.59  -1.03   3.90
+ long  2026 holdout gnn_chbig_ewp30     gnn_chbig       4.91   2.30   7.33
+
+Safe hours: share of events inside the lowest-risk X % of hours (lower = better):
+safe_share                                0.5        0.8
+side  period       model                                
+long  2021-25      clim             17.500000  46.200001
+                   ens3              3.000000  14.800000
+                   ens3big           3.000000  14.900000
+                   ens4              3.300000  13.900000
+                   gnn_chbig         8.400000  23.600000
+                   gnn_chbig_ewp30   5.000000  23.799999
+                   gnn_ewp30_ref     5.700000  21.500000
+                   lgbm_ewp30        4.700000  20.299999
+                   persist          33.799999  46.599998
+                   tft_ewp30         5.200000  22.299999
+      2026 holdout clim              8.900000  66.699997
+                   ens3              8.900000  32.200001
+                   ens3big           8.900000  34.400002
+                   ens4              8.900000  34.400002
+                   gnn_chbig        23.299999  42.200001
+                   gnn_chbig_ewp30  17.799999  43.299999
+                   gnn_ewp30_ref    11.100000  38.900002
+                   lgbm_ewp30        8.900000  43.299999
+                   persist          31.100000  61.099998
+                   tft_ewp30        14.400000  37.799999
+short 2021-25      clim              7.100000  39.000000
+                   ens3              1.600000   9.100000
+                   ens3big           1.100000   8.000000
+                   ens4              1.200000   7.000000
+                   gnn_chbig         2.300000  10.800000
+                   gnn_chbig_ewp30   1.800000   8.500000
+                   gnn_ewp30_ref     4.100000  12.100000
+                   lgbm_ewp30        4.200000  16.200001
+                   persist          34.000000  50.299999
+                   tft_ewp30         3.300000  19.200001
+      2026 holdout clim              6.700000  43.799999
+                   ens3              4.500000  21.299999
+                   ens3big           2.200000  21.299999
+                   ens4              3.400000  19.100000
+                   gnn_chbig         7.900000  22.500000
+                   gnn_chbig_ewp30   4.500000  15.700000
+                   gnn_ewp30_ref     7.900000  21.299999
+                   lgbm_ewp30        7.900000  32.599998
+                   persist          29.200001  58.400002
+                   tft_ewp30         7.900000  31.500000
+outputs in /content/drive/MyDrive/Master_Thesis/justchecking/Output/big_ch

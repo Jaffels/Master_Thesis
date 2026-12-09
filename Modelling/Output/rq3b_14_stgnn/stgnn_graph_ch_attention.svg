@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="570" viewBox="0 0 680 570" font-family="Helvetica, Arial, sans-serif">
+<title>RQ3b STGNN control-area graph with CH attention weights (final graph layer, mean over 10 folds, h1)</title>
+<rect width="680" height="570" fill="#FFFFFF"/>
+<g stroke="#C8C7C0" stroke-width="1" fill="none">
+<line x1="390" y1="180" x2="210" y2="370"/><line x1="390" y1="180" x2="530" y2="320"/>
+<line x1="390" y1="180" x2="240" y2="140"/><line x1="390" y1="180" x2="190" y2="230"/>
+<line x1="210" y1="370" x2="190" y2="230"/><line x1="190" y1="230" x2="240" y2="140"/>
+<line x1="210" y1="370" x2="420" y2="460"/><line x1="530" y1="320" x2="420" y2="460"/>
+<line x1="390" y1="180" x2="550" y2="215"/><line x1="530" y1="320" x2="550" y2="215"/>
+<line x1="530" y1="320" x2="575" y2="430"/><line x1="420" y1="460" x2="575" y2="430"/>
+<line x1="390" y1="180" x2="380" y2="70"/><line x1="240" y1="140" x2="380" y2="70"/>
+</g>
+<g stroke="#EF9F27" stroke-linecap="round" fill="none">
+<line x1="370" y1="340" x2="390" y2="180" stroke-width="4.4"/>
+<line x1="370" y1="340" x2="210" y2="370" stroke-width="4.2"/>
+<line x1="370" y1="340" x2="420" y2="460" stroke-width="3.8"/>
+<line x1="370" y1="340" x2="530" y2="320" stroke-width="4.4"/>
+</g>
+<g font-size="12" fill="#5F5E5A">
+<text x="388" y="262">0.22</text><text x="276" y="340">0.21</text>
+<text x="404" y="404">0.19</text><text x="440" y="318">0.22</text>
+<text x="345" y="306" text-anchor="end">self 0.16</text>
+</g>
+<g font-size="14" font-weight="500" text-anchor="middle" dominant-baseline="central">
+<g fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8">
+<circle cx="390" cy="180" r="24"/><circle cx="210" cy="370" r="24"/><circle cx="420" cy="460" r="24"/>
+<circle cx="530" cy="320" r="24"/><circle cx="190" cy="230" r="24"/><circle cx="240" cy="140" r="24"/>
+</g>
+<g fill="#085041">
+<text x="390" y="180">DE</text><text x="210" y="370">FR</text><text x="420" y="460">IT</text>
+<text x="530" y="320">AT</text><text x="190" y="230">BE</text><text x="240" y="140">NL</text>
+</g>
+<g fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="3 3">
+<circle cx="550" cy="215" r="24"/><circle cx="575" cy="430" r="24"/><circle cx="380" cy="70" r="24"/>
+</g>
+<g fill="#444441"><text x="550" y="215">CZ</text><text x="575" y="430">SI</text><text x="380" y="70">DK1</text></g>
+<circle cx="370" cy="340" r="28" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.2"/>
+<text x="370" y="340" fill="#633806">CH</text>
+</g>
+<g font-size="12" fill="#5F5E5A">
+<circle cx="60" cy="525" r="7" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/><text x="74" y="529">Target node</text>
+<circle cx="180" cy="525" r="7" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/><text x="194" y="529">Labelled node</text>
+<circle cx="310" cy="525" r="7" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8" stroke-dasharray="2 2"/><text x="324" y="529">Context node</text>
+<line x1="430" y1="525" x2="460" y2="525" stroke="#EF9F27" stroke-width="4" stroke-linecap="round"/><text x="468" y="529">CH attention weight</text>
+</g>
+</svg>

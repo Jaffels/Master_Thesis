@@ -1,0 +1,52 @@
+{
+  "origin": "h1",
+  "q_target": 0.01,
+  "q_pretrain": 0.05,
+  "train_from": "2016-04-01",
+  "test_start": "2021-01-01",
+  "test_end": "2026-09-01",
+  "epex_file": "rq3_epex_2026.parquet",
+  "drop_prefix": [
+    "ch_idc_"
+  ],
+  "long_hours": 168,
+  "cap_date": "2025-03-03",
+  "refit_months": 6,
+  "embargo_days": 2,
+  "calib_months": 6,
+  "seq_len": 96,
+  "pub_lag_min": 60,
+  "thr_window_days": 365,
+  "thr_delay_days": 2,
+  "d_model": 128,
+  "heads": 4,
+  "dropout": 0.15,
+  "batch": 256,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "epochs": 25,
+  "patience": 4,
+  "focal_gamma": 2.0,
+  "quantiles": [
+    0.05,
+    0.25,
+    0.5,
+    0.75,
+    0.95
+  ],
+  "q_weight": 0.5,
+  "ch_weight": 2.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "variants": [
+    "ch_big"
+  ],
+  "ewp_halflife_days": 30,
+  "bootstrap": 1000,
+  "smoke": false
+}
