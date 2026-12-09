@@ -1,0 +1,371 @@
+device: cuda Tesla T4
+data: /content/drive/MyDrive/Master_Thesis/Data | out: /content/drive/MyDrive/Master_Thesis/justchecking/Output/h26_tft
+view: 365,376 QH, 2016-03-30 22:00:00+00:00 -> 2026-08-31 21:45:00+00:00 | base features 218, EPEX features 43
+hourly rows: 91,344 | covariates: 266 | load 13s
+corr(volume, short imbalance price) = -0.184 -> system short = NEGATIVE volume
+CH short: event rate 0.0211 (1,876 hours)
+CH long: event rate 0.0237 (2,114 hours)
+ENTSO-E variables: ['Imbalance Volume']
+ENTSO-E CH net vs Swissgrid volume: corr +1.000 on 365,277 QH -> flip sign: False
+  DE splice: DE_LU vs sum of TSOs corr 0.926 on 7,008 QH
+  IT splice: national vs macro north + south corr 0.902 on 17,280 QH
+  CH: 74,447 hours, 2016-03-30 -> 2024-12-29, event rate short 0.100 long 0.106
+  AT: 85,367 hours, 2014-12-31 -> 2024-12-29, event rate short 0.105 long 0.113
+  BE: 85,367 hours, 2014-12-31 -> 2024-12-29, event rate short 0.124 long 0.121
+  FR: 84,297 hours, 2014-12-31 -> 2024-12-29, event rate short 0.077 long 0.079
+  NL: 45,671 hours, 2014-12-31 -> 2024-12-29, event rate short 0.249 long 0.118
+  IT: 84,121 hours, 2015-01-05 -> 2024-12-29, event rate short 0.113 long 0.096
+  DE: 85,367 hours, 2014-12-31 -> 2024-12-29, event rate short 0.102 long 0.106
+pretraining set: 544,637 hours from 7 areas (34s)
+pretrain seed 0: reused /content/drive/MyDrive/Master_Thesis/Output/rq3b_13_tft/pretrain_h1_seed0.pt
+pretrain seed 1: reused /content/drive/MyDrive/Master_Thesis/Output/rq3b_13_tft/pretrain_h1_seed1.pt
+pretrain seed 2: reused /content/drive/MyDrive/Master_Thesis/Output/rq3b_13_tft/pretrain_h1_seed2.pt
+pretrain seed 0: checkpoint found, skipped
+pretrain seed 1: checkpoint found, skipped
+pretrain seed 2: checkpoint found, skipped
+
+=== variant full: 270 covariates, pretraining on
+fold 0 (2025-01-01 -> 2025-07-01): fit 44,088, val 1,465, calib 4,392, test 4,343
+  seed 0: pretrained weights loaded (22 new tensors)
+    ft s0 epoch 1/30: train loss 0.0716, val Brier 0.04626 (8s)
+    ft s0 epoch 2/30: train loss 0.0642, val Brier 0.03971 (6s)
+    ft s0 epoch 3/30: train loss 0.0618, val Brier 0.04256 (6s)
+    ft s0 epoch 4/30: train loss 0.0607, val Brier 0.04740 (6s)
+    ft s0 epoch 5/30: train loss 0.0566, val Brier 0.04941 (6s)
+    ft s0 epoch 6/30: train loss 0.0589, val Brier 0.04301 (7s)
+    refine s0 epoch 1/3: train loss 0.1075, val Brier 0.08632 (7s)
+    refine s0 epoch 2/3: train loss 0.0984, val Brier 0.08364 (7s)
+    refine s0 epoch 3/3: train loss 0.0927, val Brier 0.07502 (7s)
+  seed 1: pretrained weights loaded (22 new tensors)
+    ft s1 epoch 1/30: train loss 0.1304, val Brier 0.04876 (7s)
+    ft s1 epoch 2/30: train loss 0.1217, val Brier 0.04303 (7s)
+    ft s1 epoch 3/30: train loss 0.1115, val Brier 0.04735 (7s)
+    ft s1 epoch 4/30: train loss 0.1134, val Brier 0.04903 (7s)
+    ft s1 epoch 5/30: train loss 0.1051, val Brier 0.03836 (7s)
+    ft s1 epoch 6/30: train loss 0.1041, val Brier 0.03918 (7s)
+    ft s1 epoch 7/30: train loss 0.1045, val Brier 0.04541 (7s)
+    ft s1 epoch 8/30: train loss 0.0997, val Brier 0.05275 (7s)
+    ft s1 epoch 9/30: train loss 0.1013, val Brier 0.04246 (7s)
+    refine s1 epoch 1/3: train loss 0.1493, val Brier 0.09275 (7s)
+    refine s1 epoch 2/3: train loss 0.1341, val Brier 0.08656 (7s)
+    refine s1 epoch 3/3: train loss 0.1277, val Brier 0.08064 (7s)
+  seed 2: pretrained weights loaded (22 new tensors)
+    ft s2 epoch 1/30: train loss 0.0693, val Brier 0.04383 (7s)
+    ft s2 epoch 2/30: train loss 0.0663, val Brier 0.04130 (7s)
+    ft s2 epoch 3/30: train loss 0.0638, val Brier 0.04462 (7s)
+    ft s2 epoch 4/30: train loss 0.0593, val Brier 0.04121 (7s)
+    ft s2 epoch 5/30: train loss 0.0597, val Brier 0.03911 (7s)
+    ft s2 epoch 6/30: train loss 0.0567, val Brier 0.03825 (7s)
+    ft s2 epoch 7/30: train loss 0.0556, val Brier 0.04739 (7s)
+    ft s2 epoch 8/30: train loss 0.0517, val Brier 0.04030 (7s)
+    ft s2 epoch 9/30: train loss 0.0514, val Brier 0.04084 (7s)
+    ft s2 epoch 10/30: train loss 0.0514, val Brier 0.04378 (7s)
+    refine s2 epoch 1/3: train loss 0.1022, val Brier 0.08412 (7s)
+    refine s2 epoch 2/3: train loss 0.0883, val Brier 0.08000 (7s)
+    refine s2 epoch 3/3: train loss 0.0855, val Brier 0.07334 (7s)
+fold 0 finished in 239s
+fold 1 (2025-07-01 -> 2026-01-01): fit 48,455, val 1,465, calib 4,368, test 4,417
+  seed 0: pretrained weights loaded (22 new tensors)
+    ft s0 epoch 1/30: train loss 0.0773, val Brier 0.04100 (7s)
+    ft s0 epoch 2/30: train loss 0.0687, val Brier 0.02692 (7s)
+    ft s0 epoch 3/30: train loss 0.0650, val Brier 0.03319 (7s)
+    ft s0 epoch 4/30: train loss 0.0641, val Brier 0.03022 (7s)
+    ft s0 epoch 5/30: train loss 0.0612, val Brier 0.03209 (7s)
+    ft s0 epoch 6/30: train loss 0.0620, val Brier 0.03354 (7s)
+    refine s0 epoch 1/3: train loss 0.1106, val Brier 0.07151 (7s)
+    refine s0 epoch 2/3: train loss 0.0977, val Brier 0.06009 (7s)
+    refine s0 epoch 3/3: train loss 0.0910, val Brier 0.05830 (7s)
+  seed 1: pretrained weights loaded (22 new tensors)
+    ft s1 epoch 1/30: train loss 0.1334, val Brier 0.03833 (7s)
+    ft s1 epoch 2/30: train loss 0.1287, val Brier 0.03680 (7s)
+    ft s1 epoch 3/30: train loss 0.1205, val Brier 0.03811 (7s)
+    ft s1 epoch 4/30: train loss 0.1203, val Brier 0.02725 (7s)
+    ft s1 epoch 5/30: train loss 0.1158, val Brier 0.03518 (7s)
+    ft s1 epoch 6/30: train loss 0.1124, val Brier 0.03636 (7s)
+    ft s1 epoch 7/30: train loss 0.1119, val Brier 0.03432 (7s)
+    ft s1 epoch 8/30: train loss 0.1111, val Brier 0.03265 (7s)
+    refine s1 epoch 1/3: train loss 0.1653, val Brier 0.07672 (7s)
+    refine s1 epoch 2/3: train loss 0.1501, val Brier 0.07190 (7s)
+    refine s1 epoch 3/3: train loss 0.1399, val Brier 0.06457 (7s)
+  seed 2: pretrained weights loaded (22 new tensors)
+    ft s2 epoch 1/30: train loss 0.0744, val Brier 0.04300 (7s)
+    ft s2 epoch 2/30: train loss 0.0711, val Brier 0.03488 (7s)
+    ft s2 epoch 3/30: train loss 0.0696, val Brier 0.02535 (7s)
+    ft s2 epoch 4/30: train loss 0.0647, val Brier 0.03075 (7s)
+    ft s2 epoch 5/30: train loss 0.0700, val Brier 0.03751 (7s)
+    ft s2 epoch 6/30: train loss 0.0639, val Brier 0.03120 (7s)
+    ft s2 epoch 7/30: train loss 0.0638, val Brier 0.02976 (7s)
+    refine s2 epoch 1/3: train loss 0.1133, val Brier 0.06651 (7s)
+    refine s2 epoch 2/3: train loss 0.1048, val Brier 0.05995 (7s)
+    refine s2 epoch 3/3: train loss 0.0962, val Brier 0.05689 (7s)
+fold 1 finished in 225s
+fold 2 (2026-01-01 -> 2026-07-01): fit 52,848, val 1,465, calib 4,392, test 4,343
+  seed 0: pretrained weights loaded (22 new tensors)
+    ft s0 epoch 1/30: train loss 0.0749, val Brier 0.05115 (8s)
+    ft s0 epoch 2/30: train loss 0.0713, val Brier 0.05228 (8s)
+    ft s0 epoch 3/30: train loss 0.0690, val Brier 0.04530 (8s)
+    ft s0 epoch 4/30: train loss 0.0666, val Brier 0.04226 (8s)
+    ft s0 epoch 5/30: train loss 0.0661, val Brier 0.04585 (8s)
+    ft s0 epoch 6/30: train loss 0.0637, val Brier 0.04200 (8s)
+    ft s0 epoch 7/30: train loss 0.0624, val Brier 0.03837 (8s)
+    ft s0 epoch 8/30: train loss 0.0617, val Brier 0.03959 (8s)
+    ft s0 epoch 9/30: train loss 0.0605, val Brier 0.03731 (8s)
+    ft s0 epoch 10/30: train loss 0.0590, val Brier 0.04409 (8s)
+    ft s0 epoch 11/30: train loss 0.0584, val Brier 0.04438 (8s)
+    ft s0 epoch 12/30: train loss 0.0559, val Brier 0.04269 (8s)
+    ft s0 epoch 13/30: train loss 0.0542, val Brier 0.04170 (8s)
+    refine s0 epoch 1/3: train loss 0.1043, val Brier 0.08573 (8s)
+    refine s0 epoch 2/3: train loss 0.0977, val Brier 0.08152 (8s)
+    refine s0 epoch 3/3: train loss 0.0935, val Brier 0.08002 (8s)
+  seed 1: pretrained weights loaded (22 new tensors)
+    ft s1 epoch 1/30: train loss 0.1374, val Brier 0.04454 (8s)
+    ft s1 epoch 2/30: train loss 0.1352, val Brier 0.05046 (8s)
+    ft s1 epoch 3/30: train loss 0.1302, val Brier 0.04955 (8s)
+    ft s1 epoch 4/30: train loss 0.1242, val Brier 0.04917 (8s)
+    ft s1 epoch 5/30: train loss 0.1214, val Brier 0.04519 (8s)
+    refine s1 epoch 1/3: train loss 0.1851, val Brier 0.10078 (8s)
+    refine s1 epoch 2/3: train loss 0.1663, val Brier 0.08556 (8s)
+    refine s1 epoch 3/3: train loss 0.1501, val Brier 0.07933 (8s)
+  seed 2: pretrained weights loaded (22 new tensors)
+    ft s2 epoch 1/30: train loss 0.0746, val Brier 0.04461 (8s)
+    ft s2 epoch 2/30: train loss 0.0736, val Brier 0.04091 (8s)
+    ft s2 epoch 3/30: train loss 0.0656, val Brier 0.04280 (8s)
+    ft s2 epoch 4/30: train loss 0.0634, val Brier 0.04172 (8s)
+    ft s2 epoch 5/30: train loss 0.0611, val Brier 0.04277 (8s)
+    ft s2 epoch 6/30: train loss 0.0595, val Brier 0.04736 (8s)
+    refine s2 epoch 1/3: train loss 0.1192, val Brier 0.08847 (8s)
+    refine s2 epoch 2/3: train loss 0.1066, val Brier 0.08091 (8s)
+    refine s2 epoch 3/3: train loss 0.0983, val Brier 0.08068 (8s)
+fold 2 finished in 268s
+fold 3 (2026-07-01 -> 2026-09-01): fit 57,215, val 1,465, calib 4,368, test 1,488
+  seed 0: pretrained weights loaded (22 new tensors)
+    ft s0 epoch 1/30: train loss 0.0789, val Brier 0.02339 (9s)
+    ft s0 epoch 2/30: train loss 0.0726, val Brier 0.02361 (9s)
+    ft s0 epoch 3/30: train loss 0.0710, val Brier 0.01931 (9s)
+    ft s0 epoch 4/30: train loss 0.0730, val Brier 0.03255 (9s)
+    ft s0 epoch 5/30: train loss 0.0675, val Brier 0.02108 (9s)
+    ft s0 epoch 6/30: train loss 0.0650, val Brier 0.01476 (9s)
+    ft s0 epoch 7/30: train loss 0.0681, val Brier 0.02146 (9s)
+    ft s0 epoch 8/30: train loss 0.0685, val Brier 0.02556 (9s)
+    ft s0 epoch 9/30: train loss 0.0648, val Brier 0.02270 (9s)
+    ft s0 epoch 10/30: train loss 0.0617, val Brier 0.02841 (9s)
+    refine s0 epoch 1/3: train loss 0.1143, val Brier 0.05089 (9s)
+    refine s0 epoch 2/3: train loss 0.1022, val Brier 0.05558 (9s)
+    refine s0 epoch 3/3: train loss 0.0971, val Brier 0.04769 (9s)
+  seed 1: pretrained weights loaded (22 new tensors)
+    ft s1 epoch 1/30: train loss 0.1413, val Brier 0.03128 (9s)
+    ft s1 epoch 2/30: train loss 0.1347, val Brier 0.02804 (9s)
+    ft s1 epoch 3/30: train loss 0.1294, val Brier 0.02266 (9s)
+    ft s1 epoch 4/30: train loss 0.1246, val Brier 0.02799 (9s)
+    ft s1 epoch 5/30: train loss 0.1244, val Brier 0.02950 (9s)
+    ft s1 epoch 6/30: train loss 0.1220, val Brier 0.02502 (9s)
+    ft s1 epoch 7/30: train loss 0.1195, val Brier 0.02288 (9s)
+    refine s1 epoch 1/3: train loss 0.1698, val Brier 0.06283 (9s)
+    refine s1 epoch 2/3: train loss 0.1588, val Brier 0.05909 (9s)
+    refine s1 epoch 3/3: train loss 0.1541, val Brier 0.05542 (9s)
+  seed 2: pretrained weights loaded (22 new tensors)
+    ft s2 epoch 1/30: train loss 0.0824, val Brier 0.02726 (9s)
+    ft s2 epoch 2/30: train loss 0.0741, val Brier 0.01996 (9s)
+    ft s2 epoch 3/30: train loss 0.0811, val Brier 0.02035 (9s)
+    ft s2 epoch 4/30: train loss 0.0713, val Brier 0.02286 (9s)
+    ft s2 epoch 5/30: train loss 0.0679, val Brier 0.02291 (9s)
+    ft s2 epoch 6/30: train loss 0.0644, val Brier 0.02142 (9s)
+    refine s2 epoch 1/3: train loss 0.1217, val Brier 0.05220 (9s)
+    refine s2 epoch 2/3: train loss 0.1098, val Brier 0.04522 (9s)
+    refine s2 epoch 3/3: train loss 0.1000, val Brier 0.03910 (9s)
+fold 3 finished in 281s
+lgbm fold 0 (2025-01-01 -> 2025-07-01): 39s, trees short/long {'long': 183, 'short': 144}
+lgbm fold 1 (2025-07-01 -> 2026-01-01): 35s, trees short/long {'long': 89, 'short': 176}
+lgbm fold 2 (2026-01-01 -> 2026-07-01): 36s, trees short/long {'long': 98, 'short': 128}
+lgbm fold 3 (2026-07-01 -> 2026-09-01): 138s, trees short/long {'long': 887, 'short': 689}
+models in PRED: ['clim', 'persist', 'tft', 'tft_p1', 'tft_raw', 'lgbm_raw', 'lgbm', 'tft_ewp30', 'lgbm_ewp30']
+ML-Poly mean weight per year (TFT share):
+side  long  short
+date             
+2025  0.25   0.29
+2026  0.37   0.30
+ side       period      model  events  bss_pct  bss_ci_lo  bss_ci_hi  pr_auc  roc_auc   O/E
+short 2026 holdout     mlpoly      89    2.549      0.343      5.340   0.108    0.828 1.364
+short 2026 holdout        ens      89    2.703      0.457      5.366   0.115    0.830 1.328
+short 2026 holdout        tft      89    2.263      0.350      4.571   0.087    0.809 1.148
+short 2026 holdout  tft_ewp30      89    2.458      0.141      5.032   0.091    0.822 1.237
+short 2026 holdout     tft_p1      89    1.989      0.002      4.366   0.085    0.782 1.153
+short 2026 holdout       lgbm      89   -0.229     -3.679      3.612   0.085    0.824 1.044
+short 2026 holdout lgbm_ewp30      89    2.121     -0.121      4.978   0.098    0.817 1.433
+short 2026 holdout    tft_raw      89 -384.676   -521.849   -293.498   0.092    0.812 0.065
+short 2026 holdout       clim      89    0.000        NaN        NaN   0.048    0.799 0.701
+short 2026 holdout    persist      89   -1.525        NaN        NaN   0.026    0.566 0.841
+short 2026 Jan-Jun     mlpoly      52    2.782      0.080      6.552   0.087    0.833 1.407
+short 2026 Jan-Jun        ens      52    2.942      0.282      6.600   0.092    0.836 1.403
+short 2026 Jan-Jun        tft      52    3.208     -0.220      6.787   0.075    0.819 0.899
+short 2026 Jan-Jun  tft_ewp30      52    2.846     -0.082      6.519   0.072    0.827 1.396
+short 2026 Jan-Jun     tft_p1      52    2.773      0.139      5.660   0.083    0.793 0.899
+short 2026 Jan-Jun       lgbm      52   -1.688    -10.007      5.475   0.082    0.834 0.847
+short 2026 Jan-Jun lgbm_ewp30      52    2.441     -0.485      6.442   0.083    0.825 1.411
+short 2026 Jan-Jun    tft_raw      52 -491.317   -758.161   -350.367   0.072    0.820 0.051
+short 2026 Jan-Jun       clim      52   -0.232        NaN        NaN   0.040    0.807 0.545
+short 2026 Jan-Jun    persist      52    0.000        NaN        NaN   0.027    0.623 0.672
+short 2026 Jul-Aug     mlpoly      37    1.873     -1.110      4.758   0.198    0.779 1.308
+short 2026 Jul-Aug        ens      37    2.017     -0.875      4.742   0.171    0.786 1.234
+short 2026 Jul-Aug        tft      37    0.536     -1.498      3.491   0.140    0.796 1.877
+short 2026 Jul-Aug  tft_ewp30      37    1.554     -1.483      4.352   0.129    0.788 1.066
+short 2026 Jul-Aug     tft_p1      37    0.499     -2.276      4.347   0.123    0.779 1.913
+short 2026 Jul-Aug       lgbm      37    1.581     -1.825      5.059   0.194    0.784 1.553
+short 2026 Jul-Aug lgbm_ewp30      37    1.314     -2.064      4.713   0.169    0.764 1.465
+short 2026 Jul-Aug    tft_raw      37 -229.012   -407.174   -139.888   0.154    0.798 0.105
+short 2026 Jul-Aug       clim      37    0.000        NaN        NaN   0.082    0.800 1.168
+short 2026 Jul-Aug    persist      37   -4.121        NaN        NaN   0.034    0.563 1.302
+short 2025 burn-in     mlpoly     142    4.515      0.303      8.499   0.158    0.913 0.893
+short 2025 burn-in        ens     142    5.170      1.423      8.742   0.163    0.909 0.885
+short 2025 burn-in        tft     142    3.276     -0.145      6.503   0.134    0.887 0.800
+short 2025 burn-in  tft_ewp30     142    2.554     -0.891      5.841   0.131    0.892 0.878
+short 2025 burn-in     tft_p1     142    2.757     -0.421      5.902   0.127    0.870 0.873
+short 2025 burn-in       lgbm     142    4.421     -1.393      9.704   0.187    0.914 0.736
+short 2025 burn-in lgbm_ewp30     142    4.994      0.156      9.628   0.180    0.915 0.892
+short 2025 burn-in    tft_raw     142 -356.991   -464.314   -280.646   0.132    0.886 0.071
+short 2025 burn-in       clim     142    0.000        NaN        NaN   0.069    0.866 0.710
+short 2025 burn-in    persist     142   -3.826        NaN        NaN   0.024    0.529 0.842
+ long 2026 holdout     mlpoly      90    1.083      0.435      1.808   0.050    0.793 1.567
+ long 2026 holdout        ens      90    1.210      0.547      1.948   0.051    0.792 1.533
+ long 2026 holdout        tft      90   -1.050     -2.311      0.118   0.030    0.695 1.075
+ long 2026 holdout  tft_ewp30      90    1.582      0.736      2.458   0.063    0.782 1.396
+ long 2026 holdout     tft_p1      90   -0.078     -0.946      0.739   0.033    0.687 1.036
+ long 2026 holdout       lgbm      90   -4.630     -7.332     -2.502   0.031    0.743 1.012
+ long 2026 holdout lgbm_ewp30      90    0.489     -0.155      1.262   0.043    0.786 1.700
+ long 2026 holdout    tft_raw      90 -353.953   -491.682   -261.238   0.037    0.729 0.068
+ long 2026 holdout       clim      90   -1.859        NaN        NaN   0.029    0.710 0.636
+ long 2026 holdout    persist      90    0.000        NaN        NaN   0.031    0.613 0.779
+ long 2026 Jan-Jun     mlpoly      43    1.299      0.266      2.735   0.031    0.791 1.377
+ long 2026 Jan-Jun        ens      43    1.374      0.343      2.796   0.031    0.785 1.374
+ long 2026 Jan-Jun        tft      43   -1.489     -4.414      0.718   0.027    0.721 0.599
+ long 2026 Jan-Jun  tft_ewp30      43    1.451      0.426      2.839   0.030    0.753 1.361
+ long 2026 Jan-Jun     tft_p1      43   -0.078     -1.774      1.353   0.028    0.709 0.596
+ long 2026 Jan-Jun       lgbm      43   -8.582    -15.370     -4.033   0.028    0.793 0.556
+ long 2026 Jan-Jun lgbm_ewp30      43    1.079     -0.093      2.547   0.031    0.802 1.387
+ long 2026 Jan-Jun    tft_raw      43 -602.425   -927.095   -424.683   0.028    0.725 0.043
+ long 2026 Jan-Jun       clim      43   -3.669        NaN        NaN   0.023    0.755 0.402
+ long 2026 Jan-Jun    persist      43    0.000        NaN        NaN   0.015    0.556 0.512
+ long 2026 Jul-Aug     mlpoly      47    0.880      0.027      1.715   0.086    0.723 1.793
+ long 2026 Jul-Aug        ens      47    1.056      0.113      1.857   0.078    0.729 1.714
+ long 2026 Jul-Aug        tft      47   -0.637     -1.060      0.044   0.083    0.764 3.957
+ long 2026 Jul-Aug  tft_ewp30      47    1.706      0.053      2.843   0.096    0.748 1.428
+ long 2026 Jul-Aug     tft_p1      47   -0.078     -0.698      0.641   0.087    0.760 3.208
+ long 2026 Jul-Aug       lgbm      47   -0.903     -1.497      0.045   0.066    0.752 4.036
+ long 2026 Jul-Aug lgbm_ewp30      47   -0.068     -0.716      0.678   0.054    0.682 2.143
+ long 2026 Jul-Aug    tft_raw      47 -119.657   -224.208    -71.457   0.082    0.765 0.153
+ long 2026 Jul-Aug       clim      47   -0.151        NaN        NaN   0.053    0.684 1.357
+ long 2026 Jul-Aug    persist      47    0.000        NaN        NaN   0.057    0.659 1.495
+ long 2025 burn-in     mlpoly     223    7.830      3.416     12.423   0.226    0.884 0.906
+ long 2025 burn-in        ens     223    7.955      3.815     12.037   0.222    0.884 0.915
+ long 2025 burn-in        tft     223    5.824      1.985      9.313   0.196    0.864 0.932
+ long 2025 burn-in  tft_ewp30     223    5.774      1.574      9.620   0.198    0.868 0.934
+ long 2025 burn-in     tft_p1     223    4.658      0.720      8.225   0.186    0.855 0.907
+ long 2025 burn-in       lgbm     223    7.394      2.762     11.801   0.223    0.887 0.917
+ long 2025 burn-in lgbm_ewp30     223    7.757      3.315     12.264   0.223    0.887 0.896
+ long 2025 burn-in    tft_raw     223 -197.981   -259.521   -159.742   0.198    0.868 0.112
+ long 2025 burn-in       clim     223    0.000        NaN        NaN   0.079    0.812 1.030
+ long 2025 burn-in    persist     223   -3.689        NaN        NaN   0.055    0.623 1.151
+
+Paired Brier skill (model over vs, %; CI excludes 0 = significant):
+ side       period     model         vs  skill_pct  ci_lo  ci_hi
+short 2026 holdout    mlpoly        ens      -0.16  -0.41   0.12
+short 2026 holdout    mlpoly  tft_ewp30       0.09  -0.81   1.13
+short 2026 holdout    mlpoly lgbm_ewp30       0.44  -0.04   0.91
+short 2026 holdout       ens  tft_ewp30       0.25  -0.41   1.02
+short 2026 holdout       ens lgbm_ewp30       0.59  -0.13   1.29
+short 2026 holdout       tft       lgbm       2.49  -0.26   5.71
+short 2026 holdout tft_ewp30 lgbm_ewp30       0.34  -1.18   1.66
+short 2026 holdout tft_ewp30        tft       0.20  -1.08   1.43
+short 2026 holdout       tft     tft_p1       0.28  -0.80   1.32
+short 2026 Jan-Jun    mlpoly        ens      -0.17  -0.50   0.14
+short 2026 Jan-Jun    mlpoly  tft_ewp30      -0.07  -1.10   0.99
+short 2026 Jan-Jun    mlpoly lgbm_ewp30       0.35  -0.11   0.86
+short 2026 Jan-Jun       ens  tft_ewp30       0.10  -0.61   0.87
+short 2026 Jan-Jun       ens lgbm_ewp30       0.51  -0.26   1.34
+short 2026 Jan-Jun       tft       lgbm       4.81   0.55   9.83
+short 2026 Jan-Jun tft_ewp30 lgbm_ewp30       0.41  -1.09   1.90
+short 2026 Jan-Jun tft_ewp30        tft      -0.37  -1.71   1.23
+short 2026 Jan-Jun       tft     tft_p1       0.45  -1.28   1.74
+short 2026 Jul-Aug    mlpoly        ens      -0.15  -0.56   0.35
+short 2026 Jul-Aug    mlpoly  tft_ewp30       0.32  -1.43   2.37
+short 2026 Jul-Aug    mlpoly lgbm_ewp30       0.57  -0.40   1.38
+short 2026 Jul-Aug       ens  tft_ewp30       0.47  -0.84   2.04
+short 2026 Jul-Aug       ens lgbm_ewp30       0.71  -0.77   1.93
+short 2026 Jul-Aug       tft       lgbm      -1.06  -3.90   1.88
+short 2026 Jul-Aug tft_ewp30 lgbm_ewp30       0.24  -2.86   2.71
+short 2026 Jul-Aug tft_ewp30        tft       1.02  -1.40   2.52
+short 2026 Jul-Aug       tft     tft_p1       0.04  -1.49   1.24
+short 2025 burn-in    mlpoly        ens      -0.69  -2.09   0.51
+short 2025 burn-in    mlpoly  tft_ewp30       2.01  -0.64   4.51
+short 2025 burn-in    mlpoly lgbm_ewp30      -0.50  -2.39   1.24
+short 2025 burn-in       ens  tft_ewp30       2.68   0.70   4.47
+short 2025 burn-in       ens lgbm_ewp30       0.19  -1.84   2.21
+short 2025 burn-in       tft       lgbm      -1.20  -5.34   3.16
+short 2025 burn-in tft_ewp30 lgbm_ewp30      -2.57  -6.53   1.49
+short 2025 burn-in tft_ewp30        tft      -0.75  -1.76   0.17
+short 2025 burn-in       tft     tft_p1       0.53  -0.85   1.66
+ long 2026 holdout    mlpoly        ens      -0.13  -0.22  -0.04
+ long 2026 holdout    mlpoly  tft_ewp30      -0.51  -0.98   0.03
+ long 2026 holdout    mlpoly lgbm_ewp30       0.60   0.25   0.96
+ long 2026 holdout       ens  tft_ewp30      -0.38  -0.78   0.06
+ long 2026 holdout       ens lgbm_ewp30       0.73   0.29   1.15
+ long 2026 holdout       tft       lgbm       3.42   2.03   5.25
+ long 2026 holdout tft_ewp30 lgbm_ewp30       1.10   0.23   1.91
+ long 2026 holdout tft_ewp30        tft       2.61   1.17   4.10
+ long 2026 holdout       tft     tft_p1      -0.97  -1.59  -0.46
+ long 2026 Jan-Jun    mlpoly        ens      -0.08  -0.21   0.01
+ long 2026 Jan-Jun    mlpoly  tft_ewp30      -0.15  -0.56   0.18
+ long 2026 Jan-Jun    mlpoly lgbm_ewp30       0.22   0.01   0.51
+ long 2026 Jan-Jun       ens  tft_ewp30      -0.08  -0.36   0.16
+ long 2026 Jan-Jun       ens lgbm_ewp30       0.30  -0.01   0.72
+ long 2026 Jan-Jun       tft       lgbm       6.53   3.71  10.41
+ long 2026 Jan-Jun tft_ewp30 lgbm_ewp30       0.38  -0.16   1.05
+ long 2026 Jan-Jun tft_ewp30        tft       2.90   0.66   6.15
+ long 2026 Jan-Jun       tft     tft_p1      -1.41  -2.81  -0.38
+ long 2026 Jul-Aug    mlpoly        ens      -0.18  -0.28  -0.04
+ long 2026 Jul-Aug    mlpoly  tft_ewp30      -0.84  -1.49   0.20
+ long 2026 Jul-Aug    mlpoly lgbm_ewp30       0.95   0.31   1.43
+ long 2026 Jul-Aug       ens  tft_ewp30      -0.66  -1.24   0.24
+ long 2026 Jul-Aug       ens lgbm_ewp30       1.12   0.34   1.68
+ long 2026 Jul-Aug       tft       lgbm       0.26  -0.31   0.81
+ long 2026 Jul-Aug tft_ewp30 lgbm_ewp30       1.77   0.13   2.88
+ long 2026 Jul-Aug tft_ewp30        tft       2.33   0.44   3.47
+ long 2026 Jul-Aug       tft     tft_p1      -0.56  -0.93  -0.08
+ long 2025 burn-in    mlpoly        ens      -0.13  -1.18   0.96
+ long 2025 burn-in    mlpoly  tft_ewp30       2.18   0.04   4.41
+ long 2025 burn-in    mlpoly lgbm_ewp30       0.08  -1.10   1.29
+ long 2025 burn-in       ens  tft_ewp30       2.31   0.92   3.85
+ long 2025 burn-in       ens lgbm_ewp30       0.21  -1.20   1.54
+ long 2025 burn-in       tft       lgbm      -1.70  -4.72   0.94
+ long 2025 burn-in tft_ewp30 lgbm_ewp30      -2.15  -5.14   0.61
+ long 2025 burn-in tft_ewp30        tft      -0.05  -1.18   1.10
+ long 2025 burn-in       tft     tft_p1       1.22  -0.00   2.30
+EPEX share of covariate selection weight: 9.4% (43 of 270 features)
+top 25 covariates:
+it_nord_gen_solar_da_fc_mw__fc_d1       0.0604
+fr_gen_solar_da_fc_mw__fc_d1            0.0510
+de_lu_gen_solar_da_fc_mw__fc_d1         0.0465
+at_gen_solar_da_fc_mw__fc_d1            0.0429
+ch_mfrr_up_act_all_mw__lb24h_d1         0.0313
+ch_hdh_lw_kh__lb24h_d1                  0.0302
+ch_gen_solar_da_fc_mw__fc_d1            0.0274
+de_lu_price_da_eur_mwh__fc_d1           0.0232
+idup_fr_solar_mw__lb1h_h1               0.0220
+ch_afrr_down_act_mw__lb24h_d1           0.0218
+spikehist_short_q990__lb24h_d1          0.0217
+ch_imb_price_short_eur_mwh__lb24h_d1    0.0192
+ch_ida1_curve_q_mw__fc_d1               0.0184
+it_nord_load_da_fc_mw__fc_d1            0.0149
+idup_de_lu_solar_mw__lb1h_h1            0.0141
+ch_temp_lw_degc__lb24h_d1               0.0130
+ch_mfrr_down_act_all_mw__lb7d_d1        0.0127
+err_de_lu_solar_mw__lb1h_h1             0.0126
+pers_short_96                           0.0122
+idup_at_wind_on_mw__lb4h_h1             0.0102
+err_de_lu_solar_mw__last_h1             0.0094
+ch_imb_price_long_eur_mwh__lb24h_d1     0.0090
+err_de_lu_load_mw__lb24h_d1             0.0087
+ch_imb_price_short_eur_mwh__lb7d_d1     0.0087
+de_lu_resid_load_da_fc_mw__fc_d1        0.0081
+encoder variable weights: {'vol_z': np.float64(0.298), 'abs_vol_z': np.float64(0.229), 'flag_short_t': np.float64(0.083), 'flag_long_t': np.float64(0.104), 'flag_short_p': np.float64(0.151), 'flag_long_p': np.float64(0.115), 'missing': np.float64(0.021)}
+outputs in /content/drive/MyDrive/Master_Thesis/justchecking/Output/h26_tft
