@@ -1,0 +1,410 @@
+{
+  "script": "rq2_7_stack",
+  "label": "RQ2 stacking",
+  "status": "ok",
+  "error": "",
+  "argv": [
+    "--tier2",
+    "Modelling/Output/rq2_6_tft_mfrr_up",
+    "Modelling/Output/rq2_6_tabpfn_small",
+    "Modelling/Output/rq2_6_nhits_chronos",
+    "Modelling/Output/rq2_6c_tabpfn_fcr_4h",
+    "Modelling/Output/rq2_6c_tabpfn_mfrr_down_4h",
+    "Modelling/Output/rq2_6c_tabpfn_mfrr_up_4h",
+    "Modelling/Output/rq2_6c_tft_afrr_down_4h",
+    "Modelling/Output/rq2_6c_tft_afrr_down_week",
+    "Modelling/Output/rq2_6c_tft_afrr_up_4h",
+    "Modelling/Output/rq2_6c_tft_afrr_up_week",
+    "Modelling/Output/rq2_6c_tft_fcr_4h",
+    "Modelling/Output/rq2_6c_tft_mfrr_down_4h",
+    "Modelling/Output/rq2_6c_tft_mfrr_down_week",
+    "Modelling/Output/rq2_6c_tft_mfrr_up_week",
+    "--out",
+    "Modelling/Output/rq2_7c"
+  ],
+  "start": "2026-12-14T11:03:14",
+  "end": "2026-12-14T11:03:23",
+  "duration_s": 8.8,
+  "duration": "9 s",
+  "summary": [
+    "FCR sym 4h: ridge +9.2% (best single chronos +8.2%)",
+    "aFRR down 4h: best_past +10.7% (best single tabpfn +11.6%)",
+    "aFRR down week: best_past +27.5% (best single tabpfn +28.3%)",
+    "aFRR up 4h: best_past +7.4% (best single tabpfn +8.0%)",
+    "aFRR up week: median_all +3.5% (best single cat_q +3.4%)",
+    "mFRR down 4h: invmae +11.9% (best single tabpfn +9.2%)",
+    "mFRR down week: avg_top3 +11.3% (best single tabpfn +10.2%)",
+    "mFRR up 4h: invmae +27.4% (best single tabpfn +25.4%)",
+    "mFRR up week: invmae +4.8% (best single chronos +4.1%)"
+  ],
+  "output_dir": "Modelling/Output/rq2_7c",
+  "git": {
+    "commit": "4005549",
+    "branch": "master",
+    "uncommitted_files_in_Modelling_Clean": [
+      "odelling/rq2_6_tier2.py",
+      "Modelling/tier2_nets.py",
+      "Modelling/Output/rq2_6c_tabpfn_fcr_4h/",
+      "Modelling/Output/rq2_6c_tabpfn_mfrr_down_4h/",
+      "Modelling/Output/rq2_6c_tabpfn_mfrr_up_4h/",
+      "Modelling/Output/rq2_6c_tft_afrr_down_4h/",
+      "Modelling/Output/rq2_6c_tft_afrr_down_week/",
+      "Modelling/Output/rq2_6c_tft_afrr_up_4h/",
+      "Modelling/Output/rq2_6c_tft_afrr_up_week/",
+      "Modelling/Output/rq2_6c_tft_fcr_4h/",
+      "Modelling/Output/rq2_6c_tft_mfrr_down_4h/",
+      "Modelling/Output/rq2_6c_tft_mfrr_down_week/",
+      "Modelling/Output/rq2_6c_tft_mfrr_up_week/",
+      "Modelling/Output/rq2_7c/",
+      "Modelling/Output/smoke_rq2_6c/",
+      "Modelling/rq2_6c_README.md",
+      "Modelling/rq2_6c_colab.ipynb"
+    ]
+  },
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "Johans-MacBook-Air.local",
+  "cpu_count": 8,
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "pyarrow": "25.0.1",
+    "duckdb": "1.5.6",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "quantile-forest": "1.4.2",
+    "torch": "2.14.1",
+    "tabpfn": "9.2.0",
+    "chronos-forecasting": "2.3.2",
+    "transformers": "5.19.0",
+    "matplotlib": "3.11.2"
+  },
+  "files_written": [
+    {
+      "file": "components.csv",
+      "kB": 1.1
+    },
+    {
+      "file": "diagnostics/error_breakdown.csv",
+      "kB": 502.3
+    },
+    {
+      "file": "diagnostics/fold_metrics.csv",
+      "kB": 133.2
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/error_hist.png",
+      "kB": 30.2
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/mae_by_slot.png",
+      "kB": 27.3
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/mae_by_year.png",
+      "kB": 28.7
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/quantile_calibration.png",
+      "kB": 42.8
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/rolling_mae.png",
+      "kB": 147.3
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/scatter.png",
+      "kB": 98.6
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/timeseries.png",
+      "kB": 153.2
+    },
+    {
+      "file": "diagnostics/plots/FCR_sym_4h/zoom_last_8w.png",
+      "kB": 221.5
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/error_hist.png",
+      "kB": 25.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/mae_by_slot.png",
+      "kB": 28.4
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/mae_by_year.png",
+      "kB": 23.8
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/quantile_calibration.png",
+      "kB": 44.3
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/rolling_mae.png",
+      "kB": 77.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/scatter.png",
+      "kB": 49.5
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/timeseries.png",
+      "kB": 73.4
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/zoom_last_8w.png",
+      "kB": 129.6
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_week/error_hist.png",
+      "kB": 29.2
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_week/mae_by_year.png",
+      "kB": 27.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_week/quantile_calibration.png",
+      "kB": 48.5
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_week/rolling_mae.png",
+      "kB": 89.0
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_week/scatter.png",
+      "kB": 33.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_week/timeseries.png",
+      "kB": 68.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_week/zoom_last_8w.png",
+      "kB": 95.1
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/error_hist.png",
+      "kB": 28.8
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/mae_by_slot.png",
+      "kB": 27.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/mae_by_year.png",
+      "kB": 25.0
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/quantile_calibration.png",
+      "kB": 48.2
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/rolling_mae.png",
+      "kB": 104.3
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/scatter.png",
+      "kB": 52.4
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/timeseries.png",
+      "kB": 95.2
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/zoom_last_8w.png",
+      "kB": 153.0
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/error_hist.png",
+      "kB": 27.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/mae_by_year.png",
+      "kB": 29.3
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/quantile_calibration.png",
+      "kB": 47.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/rolling_mae.png",
+      "kB": 86.6
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/scatter.png",
+      "kB": 37.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/timeseries.png",
+      "kB": 66.0
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/zoom_last_8w.png",
+      "kB": 97.2
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/error_hist.png",
+      "kB": 27.5
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/mae_by_slot.png",
+      "kB": 27.4
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/mae_by_year.png",
+      "kB": 32.1
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/quantile_calibration.png",
+      "kB": 45.4
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/rolling_mae.png",
+      "kB": 117.4
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/scatter.png",
+      "kB": 94.5
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/timeseries.png",
+      "kB": 79.9
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/zoom_last_8w.png",
+      "kB": 149.6
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_week/error_hist.png",
+      "kB": 30.9
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_week/mae_by_year.png",
+      "kB": 28.9
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_week/quantile_calibration.png",
+      "kB": 47.6
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_week/rolling_mae.png",
+      "kB": 121.9
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_week/scatter.png",
+      "kB": 38.5
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_week/timeseries.png",
+      "kB": 81.8
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_week/zoom_last_8w.png",
+      "kB": 87.1
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/error_hist.png",
+      "kB": 26.5
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/mae_by_slot.png",
+      "kB": 30.1
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/mae_by_year.png",
+      "kB": 31.4
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/quantile_calibration.png",
+      "kB": 43.8
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/rolling_mae.png",
+      "kB": 103.0
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/scatter.png",
+      "kB": 88.9
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/timeseries.png",
+      "kB": 86.4
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/zoom_last_8w.png",
+      "kB": 117.1
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_week/error_hist.png",
+      "kB": 27.2
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_week/mae_by_year.png",
+      "kB": 29.5
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_week/quantile_calibration.png",
+      "kB": 46.0
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_week/rolling_mae.png",
+      "kB": 78.4
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_week/scatter.png",
+      "kB": 36.6
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_week/timeseries.png",
+      "kB": 68.3
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_week/zoom_last_8w.png",
+      "kB": 85.7
+    },
+    {
+      "file": "diagnostics/quantile_calibration.csv",
+      "kB": 95.1
+    },
+    {
+      "file": "diagnostics/summary_by_model.csv",
+      "kB": 33.9
+    },
+    {
+      "file": "diagnostics/worst_errors.csv",
+      "kB": 68.7
+    },
+    {
+      "file": "dm.csv",
+      "kB": 25.4
+    },
+    {
+      "file": "metrics_by_year.csv",
+      "kB": 95.2
+    },
+    {
+      "file": "metrics_point.csv",
+      "kB": 20.6
+    },
+    {
+      "file": "metrics_prob.csv",
+      "kB": 14.4
+    },
+    {
+      "file": "preds.parquet",
+      "kB": 52558.5
+    },
+    {
+      "file": "report_rq2_7.txt",
+      "kB": 46.8
+    },
+    {
+      "file": "weights.csv",
+      "kB": 110.0
+    }
+  ]
+}

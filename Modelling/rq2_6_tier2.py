@@ -395,7 +395,7 @@ def main() -> None:
     ap.add_argument("--quick", action="store_true", help="smoke test: 2 folds, 3 epochs, small TabPFN / Chronos context")
     ap.add_argument("--tier1", nargs="*", default=None, help="Tier 1 preds.parquet files / folders (default: Output/rq2_5_<product>, Output/rq2_5)")
     # nets
-    ap.add_argument("--device", default="cpu", help="cpu | mps | auto (nets; small nets are often faster on CPU - see tier2_setup_check.py)")
+    ap.add_argument("--device", default="cpu", help="cpu | mps | cuda | auto (nets; small nets are often faster on CPU - see tier2_setup_check.py)")
     ap.add_argument("--threads", type=int, default=0, help="torch CPU threads (0 = torch default)")
     ap.add_argument("--epochs", type=int, default=60, help="max epochs, first fold (cold start)")
     ap.add_argument("--epochs-warm", type=int, default=20, help="max epochs, later folds (warm start)")
@@ -428,6 +428,9 @@ def main() -> None:
     ap.add_argument("--chronos-batch", type=int, default=64)
     ap.add_argument("--chronos-space", default="asinh", choices=["asinh", "raw"])
     ap.add_argument("--chronos-cov", nargs="*", default=[], help="feature columns passed as known covariates (default none)")
+    ap.add_argument("--exclude-areas", nargs="*", default=[],
+                    help="drop features of these zones, e.g. be nl dk1 si cz = the FCR Cooperation members added on "
+                         "27 Oct 2026 (reproduces the frozen thesis feature set, Section 3.84: 777 / 776 / 778 features)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     if a.quick:
@@ -453,6 +456,8 @@ def main() -> None:
     for view in a.products:
         df = C.load_view(view)
         feats, _ = feature_list(df, view, "exante")
+        if a.exclude_areas:                     # e.g. be nl dk1 si cz = FCR Cooperation members added 27 Oct 2026
+            feats = [c for c in feats if c.split("_")[0] not in set(a.exclude_areas)]
         X = make_X(df, feats)
         for c in a.chronos_cov:
             if c not in X.columns:

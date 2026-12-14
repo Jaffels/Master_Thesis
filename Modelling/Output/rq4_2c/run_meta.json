@@ -1,0 +1,214 @@
+{
+  "script": "rq4_2_quantile_bids",
+  "label": "RQ4 quantile bids",
+  "status": "ok",
+  "error": "",
+  "argv": [
+    "--stack",
+    "rq2_7c",
+    "--out",
+    "Modelling/Output/rq4_2c"
+  ],
+  "start": "2026-12-14T11:05:01",
+  "end": "2026-12-14T11:05:10",
+  "duration_s": 8.8,
+  "duration": "9 s",
+  "summary": [
+    "aFRR up 4h: lgbm_off 65% -> bestq_qsel 67%, best_off 67%",
+    "aFRR down 4h: lgbm_off 59% -> bestq_qsel 60%, best_off 59%",
+    "mFRR up 4h: lgbm_off 48% -> bestq_qsel 48%, best_off 48%",
+    "mFRR down 4h: lgbm_off 54% -> bestq_qsel 52%, best_off 53%"
+  ],
+  "output_dir": "Modelling/Output/rq4_2c",
+  "git": {
+    "commit": "4005549",
+    "branch": "master",
+    "uncommitted_files_in_Modelling_Clean": [
+      "odelling/rq2_6_tier2.py",
+      "Modelling/tier2_nets.py",
+      "Modelling/Output/rq2_6c_tabpfn_fcr_4h/",
+      "Modelling/Output/rq2_6c_tabpfn_mfrr_down_4h/",
+      "Modelling/Output/rq2_6c_tabpfn_mfrr_up_4h/",
+      "Modelling/Output/rq2_6c_tft_afrr_down_4h/",
+      "Modelling/Output/rq2_6c_tft_afrr_down_week/",
+      "Modelling/Output/rq2_6c_tft_afrr_up_4h/",
+      "Modelling/Output/rq2_6c_tft_afrr_up_week/",
+      "Modelling/Output/rq2_6c_tft_fcr_4h/",
+      "Modelling/Output/rq2_6c_tft_mfrr_down_4h/",
+      "Modelling/Output/rq2_6c_tft_mfrr_down_week/",
+      "Modelling/Output/rq2_6c_tft_mfrr_up_week/",
+      "Modelling/Output/rq2_7c/",
+      "Modelling/Output/rq2_8c/",
+      "Modelling/Output/rq4_2c/",
+      "Modelling/Output/smoke_rq2_6c/",
+      "Modelling/rq2_6c_README.md",
+      "Modelling/rq2_6c_colab.ipynb"
+    ]
+  },
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "Johans-MacBook-Air.local",
+  "cpu_count": 8,
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "pyarrow": "25.0.1",
+    "duckdb": "1.5.6",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "quantile-forest": "1.4.2",
+    "torch": "2.14.1",
+    "tabpfn": "9.2.0",
+    "chronos-forecasting": "2.3.2",
+    "transformers": "5.19.0",
+    "matplotlib": "3.11.2"
+  },
+  "files_written": [
+    {
+      "file": "blocks.parquet",
+      "kB": 8912.4
+    },
+    {
+      "file": "check_vs_rq4_1.csv",
+      "kB": 1.5
+    },
+    {
+      "file": "choices.csv",
+      "kB": 90.5
+    },
+    {
+      "file": "diagnostics/README.txt",
+      "kB": 0.6
+    },
+    {
+      "file": "diagnostics/bid_vs_clearing.csv",
+      "kB": 11.2
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/bid_ratio_hist.png",
+      "kB": 29.0
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/chosen_tau.png",
+      "kB": 26.7
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/cumulative_revenue.png",
+      "kB": 63.0
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/offset_k.png",
+      "kB": 25.5
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/share_of_oracle_by_year.png",
+      "kB": 21.8
+    },
+    {
+      "file": "diagnostics/plots/aFRR_down_4h/win_rate_monthly.png",
+      "kB": 67.7
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/bid_ratio_hist.png",
+      "kB": 30.5
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/chosen_tau.png",
+      "kB": 28.2
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/cumulative_revenue.png",
+      "kB": 76.7
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/offset_k.png",
+      "kB": 25.3
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/share_of_oracle_by_year.png",
+      "kB": 21.4
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_4h/win_rate_monthly.png",
+      "kB": 69.5
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/bid_ratio_hist.png",
+      "kB": 28.9
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/chosen_tau.png",
+      "kB": 30.2
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/cumulative_revenue.png",
+      "kB": 54.2
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/offset_k.png",
+      "kB": 26.6
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/share_of_oracle_by_year.png",
+      "kB": 25.0
+    },
+    {
+      "file": "diagnostics/plots/mFRR_down_4h/win_rate_monthly.png",
+      "kB": 143.6
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/bid_ratio_hist.png",
+      "kB": 30.2
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/chosen_tau.png",
+      "kB": 31.3
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/cumulative_revenue.png",
+      "kB": 57.5
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/offset_k.png",
+      "kB": 27.7
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/share_of_oracle_by_year.png",
+      "kB": 24.3
+    },
+    {
+      "file": "diagnostics/plots/mFRR_up_4h/win_rate_monthly.png",
+      "kB": 153.0
+    },
+    {
+      "file": "diagnostics/plots/quantile_curve.png",
+      "kB": 134.0
+    },
+    {
+      "file": "diagnostics/revenue_monthly.csv",
+      "kB": 334.2
+    },
+    {
+      "file": "quantile_curve.csv",
+      "kB": 11.0
+    },
+    {
+      "file": "report_rq4_2.txt",
+      "kB": 22.9
+    },
+    {
+      "file": "revenue_by_year.csv",
+      "kB": 28.4
+    },
+    {
+      "file": "revenue_diff_bootstrap.csv",
+      "kB": 8.7
+    },
+    {
+      "file": "revenue_summary.csv",
+      "kB": 16.3
+    }
+  ]
+}

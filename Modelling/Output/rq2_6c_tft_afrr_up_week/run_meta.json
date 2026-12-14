@@ -1,0 +1,179 @@
+{
+  "script": "rq2_6_tier2",
+  "label": "RQ2 Tier 2 models",
+  "status": "ok",
+  "error": "",
+  "argv": [
+    "--products",
+    "afrr",
+    "--only",
+    "aFRR|up|week",
+    "--models",
+    "tft",
+    "--device",
+    "cuda",
+    "--exclude-areas",
+    "be",
+    "nl",
+    "dk1",
+    "si",
+    "cz",
+    "--out",
+    "Modelling/Output/rq2_6c_tft_afrr_up_week"
+  ],
+  "start": "2026-12-14T09:30:49",
+  "end": "2026-12-14T09:31:08",
+  "duration_s": 19.4,
+  "duration": "19 s",
+  "summary": [
+    "aFRR up week: tft +0.7% (best T1 cat_q +3.4%)"
+  ],
+  "output_dir": "Modelling/Output/rq2_6c_tft_afrr_up_week",
+  "git": {
+    "commit": "",
+    "branch": "",
+    "uncommitted_files_in_Modelling_Clean": []
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "a8dd0739c8f6",
+  "cpu_count": 2,
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "pyarrow": "23.0.1",
+    "duckdb": "1.3.2",
+    "lightgbm": "4.6.0",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "quantile-forest": "1.5.0",
+    "statsmodels": "0.15.0",
+    "torch": "2.14.1+cu130",
+    "tabpfn": "9.2.0",
+    "transformers": "5.24.1",
+    "matplotlib": "3.10.0"
+  },
+  "files_written": [
+    {
+      "file": "colab_console.log",
+      "kB": 7.2
+    },
+    {
+      "file": "diagnostics/README.txt",
+      "kB": 1.5
+    },
+    {
+      "file": "diagnostics/error_breakdown.csv",
+      "kB": 43.7
+    },
+    {
+      "file": "diagnostics/fold_metrics.csv",
+      "kB": 6.3
+    },
+    {
+      "file": "diagnostics/importance_tft.csv",
+      "kB": 77.4
+    },
+    {
+      "file": "diagnostics/importance_tft_past.csv",
+      "kB": 0.8
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/error_hist.png",
+      "kB": 30.1
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/importance_tft.png",
+      "kB": 62.6
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/importance_tft_past.png",
+      "kB": 27.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/mae_by_year.png",
+      "kB": 25.4
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/quantile_calibration.png",
+      "kB": 56.8
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/rolling_mae.png",
+      "kB": 85.8
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/scatter.png",
+      "kB": 40.2
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/tft_attention.png",
+      "kB": 23.4
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/timeseries.png",
+      "kB": 67.9
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/training_curves_tft.png",
+      "kB": 38.5
+    },
+    {
+      "file": "diagnostics/plots/aFRR_up_week/zoom_last_8w.png",
+      "kB": 115.1
+    },
+    {
+      "file": "diagnostics/quantile_calibration.csv",
+      "kB": 15.9
+    },
+    {
+      "file": "diagnostics/summary_by_model.csv",
+      "kB": 3.0
+    },
+    {
+      "file": "diagnostics/worst_errors.csv",
+      "kB": 6.6
+    },
+    {
+      "file": "dm.csv",
+      "kB": 0.5
+    },
+    {
+      "file": "fold_log.csv",
+      "kB": 0.9
+    },
+    {
+      "file": "metrics_by_year.csv",
+      "kB": 6.2
+    },
+    {
+      "file": "metrics_point.csv",
+      "kB": 1.0
+    },
+    {
+      "file": "metrics_prob.csv",
+      "kB": 1.0
+    },
+    {
+      "file": "preds.parquet",
+      "kB": 77.4
+    },
+    {
+      "file": "preds_partial.parquet",
+      "kB": 77.4
+    },
+    {
+      "file": "report_rq2_6.txt",
+      "kB": 6.1
+    },
+    {
+      "file": "tft_attention.csv",
+      "kB": 7.4
+    },
+    {
+      "file": "training_curves.csv",
+      "kB": 6.9
+    }
+  ]
+}

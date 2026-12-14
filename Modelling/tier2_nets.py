@@ -319,7 +319,7 @@ class NHITSx(nn.Module):
 # ====================================================================== training
 def pick_device(name: str) -> torch.device:
     if name == "auto":
-        name = "mps" if torch.backends.mps.is_available() else "cpu"
+        name = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
     if name == "mps" and not torch.backends.mps.is_available():
         print("   [tier2] MPS not available, using CPU")
         name = "cpu"
