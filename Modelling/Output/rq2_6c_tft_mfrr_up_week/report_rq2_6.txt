@@ -1,0 +1,67 @@
+RQ2 Tier 2 (ML_Options.md) - advanced models vs Tier 1 and the naive baselines.
+Rolling origin, expanding window, refit every 3 months (weekly 12); test from 2021-01-01; errors in EUR/MWh on the common rows of all point models and baselines.
+Tier 2: Temporal Fusion Transformer; seeds 1; nets: device cuda, max epochs 60 / warm 20, patience 8, warm start True, final epochs 2, TFT hidden 32 heads 4, NHITS hidden 256, lr 0.001, wd 0.0001, dropout 0.1, inputs all; TabPFN default, max train 10000, max features 500; Chronos amazon/chronos-2, context 2048, covariates none.
+Tier 1 (merged from rq2_5): lear, lgbm_l1 (round 1), lgbm_q, cat_q, qrf, svr. best_t1 = Tier 1 model with the lowest MAE on these rows (chosen ex post, a strict reference).
+
+== mFRR|up|week   n = 295   best Tier 1 = cat_q
+                 MAE  RMSE  sMAPE_%  MAE_asinh  skill_vs_prev_slot_%  skill_vs_LEAR_%  skill_vs_best_t1_%
+model                                                                                                    
+tft            0.595 1.551   10.015      0.089                -0.355            0.751              -4.019
+lear           0.599 1.532   10.295      0.091                -1.115            0.000              -4.806
+lgbm_l1        0.577 1.517    9.733      0.087                 2.677            3.750              -0.876
+lgbm_q         0.578 1.517    9.642      0.086                 2.460            3.536              -1.101
+cat_q          0.572 1.497    9.973      0.088                 3.522            4.586               0.000
+qrf            0.577 1.522    9.808      0.087                 2.528            3.603              -1.030
+svr            0.623 1.552   10.140      0.091                -5.124           -3.965              -8.962
+b_prev_slot    0.592 1.526   10.225      0.091                 0.000            1.103              -3.651
+b_prev_auction 0.592 1.526   10.225      0.091                 0.000            1.103              -3.651
+b_roll_med     1.128 2.593   21.433      0.190               -90.405          -88.305             -97.356
+   Diebold-Mariano |error| (stat < 0: row model better):
+   vs     b_prev_slot  cat_q   lear  lgbm_l1
+   model                                    
+   tft          0.110  0.970 -0.250    0.960
+   p-values:
+   vs     b_prev_slot  cat_q  lear  lgbm_l1
+   model                                   
+   tft          0.913  0.332 0.804    0.337
+   Probabilistic (pinball / CRPS in EUR/MWh; coverage %, width EUR/MWh on CQR-eligible rows):
+           tier  pinball  CRPS_approx  cov80_raw  cov80_cqr  width80_raw  width80_cqr  n_cqr80  cov90_raw  cov90_cqr  width90_raw  width90_cqr  n_cqr90
+   model                                                                                                                                               
+   tft        2    0.253        0.506     48.971     91.358        0.452        1.873      243     59.259     96.296        0.618        2.810      243
+   lgbm_q     1    0.225        0.449     81.070     87.243        1.399        2.017      243     90.123     95.473        2.214        3.029      243
+   cat_q      1    0.224        0.448     79.835     93.004        1.164        2.256      243     90.947     97.119        1.868        3.337      243
+   qrf        1    0.226        0.451     84.362     88.889        1.801        2.223      243     96.296     97.119        2.750        3.219      243
+   DM pinball: tft vs lgbm_q stat 2.44 p 0.0147; tft vs cat_q stat 2.31 p 0.0209
+   MAE by year:
+   model   tft  lear  lgbm_l1  lgbm_q  cat_q   qrf   svr  b_prev_slot  b_prev_auction  b_roll_med
+   year                                                                                          
+   2021  0.700 0.810    0.764   0.777  0.804 0.784 0.781        0.809           0.809       1.577
+   2022  0.787 0.747    0.754   0.762  0.706 0.763 1.006        0.730           0.730       1.377
+   2023  1.579 1.510    1.454   1.453  1.426 1.438 1.458        1.493           1.493       2.671
+   2024  0.088 0.094    0.089   0.087  0.086 0.087 0.081        0.092           0.092       0.215
+   2025  0.114 0.123    0.113   0.111  0.122 0.109 0.107        0.123           0.123       0.288
+   2026  0.158 0.172    0.147   0.132  0.149 0.144 0.151        0.172           0.172       0.407
+
+== Summary: MAE skill vs same-slot-yesterday (%)
+                tft   lear  lgbm_l1  lgbm_q  cat_q   qrf    svr
+series                                                         
+mFRR|up|week -0.355 -1.115    2.677   2.460  3.522 2.528 -5.124
+   best point model per series: mFRR|up|week: cat_q
+== Summary: mean pinball loss (EUR/MWh), lower is better
+model         cat_q  lgbm_q   qrf   tft
+series                                 
+mFRR|up|week  0.224   0.225 0.226 0.253
+== Summary: 90 % interval coverage raw -> CQR (%)
+model                cat_q        lgbm_q           qrf           tft
+series                                                              
+mFRR|up|week  90.9 -> 97.1  90.1 -> 95.5  96.3 -> 97.1  59.3 -> 96.3
+== Top features: TFT known inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: fr_gen_hydro_ror_mw__lb7d 1.1% (33%); regime_ch_gen_reporting 0.6% (83%); ch_ghi_ramp_lw_wm2__lb24h 0.6% (67%); de_lu_gen_total_da_fc_mw__lb7d 0.6% (67%); src_ch_imb_price 0.5% (83%); ce_freq_out_100mhz_share__lb24h 0.5% (33%); it_nord_gen_hydro_ps_mw__lb24h 0.5% (33%); it_nord_gen_total_mw__lb7d 0.5% (50%); regime_imb_resolution 0.4% (67%); src_ce_freq 0.4% (67%)
+== Top features: TFT past inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: y_observed 59.5% (100%); dow_cos 9.6% (100%); y_delta_observed 9.3% (100%); season_sin 5.0% (100%); y_delta 4.8% (100%); dow_sin 3.3% (100%); season_cos 2.4% (100%); slot_cos 2.2% (100%); y_level 2.0% (100%); slot_sin 1.8% (100%)
+== TFT attention: share on the 6 most attended positions (steps before auction start; 0 = target block)
+   mFRR|up|week: 0: 0.063; 22: 0.036; 21: 0.036; 20: 0.036; 19: 0.036; 23: 0.036
+
+More detail: fold_log.csv (per fold sizes / timings / epochs), training_curves.csv (+ plots/), tft_attention.csv, diagnostics/ (breakdowns, worst errors, calibration, importance, plots; see README.txt)
+
+total runtime 28 s

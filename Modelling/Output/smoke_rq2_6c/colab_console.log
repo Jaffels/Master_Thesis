@@ -1,0 +1,430 @@
+[2026-12-13T12:33:32] rq2_6_tier2 --products mfrr --only mFRR|up|week --models tft tabpfn --device cuda --quick --exclude-areas be nl dk1 si cz --out Modelling/Output/smoke_rq2_6c
+models: Temporal Fusion Transformer, TabPFN; device (nets) cuda; seeds 1; max 2 folds per series  [QUICK MODE - not for the thesis]
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tft    13s, epochs 3 (best 3)
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/Master_Thesis/rq2_colab/Modelling/run_utils.py", line 171, in run
+    main()
+    ~~~~^^
+  File "/content/drive/MyDrive/Master_Thesis/rq2_colab/Modelling/rq2_6_tier2.py", line 472, in main
+    P, flog = run_series(g, Xg, s, a, log, store)
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/Master_Thesis/rq2_colab/Modelling/rq2_6_tier2.py", line 308, in run_series
+    q_, info = fit_tabpfn(Zt.iloc[tr_t], yd[tr_t], Zt.iloc[te], a, seed=1 + sd, cat_cols=cat_cols)
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/Master_Thesis/rq2_colab/Modelling/rq2_6_tier2.py", line 143, in fit_tabpfn
+    Q = fit_pred(kw)
+  File "/content/drive/MyDrive/Master_Thesis/rq2_colab/Modelling/rq2_6_tier2.py", line 132, in fit_pred
+    m.fit(Xtr_, ytr.astype(np.float32))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/usr/local/lib/python3.13/dist-packages/tabpfn/regressor.py", line 1332, in fit
+    byte_size = self._initialize_model_variables()
+  File "/usr/local/lib/python3.13/dist-packages/tabpfn/regressor.py", line 808, in _initialize_model_variables
+    return initialize_model_variables_helper(self, self.estimator_type)
+  File "/usr/local/lib/python3.13/dist-packages/tabpfn/base.py", line 528, in initialize_model_variables_helper
+    initialize_tabpfn_model(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        model_path=calling_instance.model_path,  # pyright: ignore[reportArgumentType]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        force_inference_dtype=forced_inference_dtype,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/tabpfn/base.py", line 221, in initialize_tabpfn_model
+    load_model_criterion_config(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model_path=model_path,  # pyright: ignore[reportArgumentType]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        force_inference_dtype=force_inference_dtype,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/tabpfn/model_loading.py", line 759, in load_model_criterion_config
+    raise res[0]
+  File "/usr/local/lib/python3.13/dist-packages/tabpfn/model_loading.py", line 569, in _download_model
+    ensure_license_accepted(hf_repo_id=_HF_REPOS[version])
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/tabpfn/browser_auth.py", line 621, in ensure_license_accepted
+    raise TabPFNLicenseError(
+    ...<10 lines>...
+    )
+tabpfn.errors.TabPFNLicenseError: TabPFN requires a one-time license acceptance to download
+model weights for local inference, but no interactive terminal
+is available.
+
+To authenticate in a non-interactive environment:
+  1. Open https://ux.priorlabs.ai in a browser and log in (or register)
+  2. Accept the license on the Licenses tab
+  3. Copy your API Key from https://ux.priorlabs.ai/account
+  4. Set the environment variable: export TABPFN_TOKEN="<your-api-key>"
+     or in Python (before calling .fit()): import os; os.environ["TABPFN_TOKEN"] = "<your-api-key>"
+[2026-12-13T12:33:56] rq2_6_tier2: failed after 24 s
+[notify] RQ2 Tier 2 models FAILED | rq2_6_tier2 - after 24 s | TabPFNLicenseError: TabPFN requires a one-time license acceptance to download
+model weights for local inference, but no interactive terminal
+is available.
+
+To authenticate in a non-interactive environment:
+  1. Open https://ux.priorlabs.ai in a browser and log in (or register)
+  2. Accept the license on the Licenses tab
+  3. Copy your API Key from https://ux.priorlabs.ai/account
+  4. Set the environment variable: export TABPFN_TOKEN="<your-api-key>"
+     or in Python (before calling .fit()): import os; os.environ["TABPFN_TOKEN"] = "<your-api-key>"
+[2026-12-13T12:43:01] rq2_6_tier2 --products mfrr --only mFRR|up|week --models tft tabpfn --device cuda --quick --exclude-areas be nl dk1 si cz --out Modelling/Output/smoke_rq2_6c
+models: Temporal Fusion Transformer, TabPFN; device (nets) cuda; seeds 1; max 2 folds per series  [QUICK MODE - not for the thesis]
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tft     4s, epochs 3 (best 3)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tabpfn    12s
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tft     1s, epochs 2 (best 1)
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tabpfn     2s
+   mFRR|up|week     folds=  2  tft     5s  tabpfn    14s
+   attention plot skipped: No module named 'ml_diagnostics'
+   training-curve plot skipped: No module named 'ml_diagnostics'
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/Master_Thesis/rq2_colab/Modelling/run_utils.py", line 171, in run
+    main()
+    ~~~~^^
+  File "/content/drive/MyDrive/Master_Thesis/rq2_colab/Modelling/rq2_6_tier2.py", line 520, in main
+    import ml_diagnostics as D
+ModuleNotFoundError: No module named 'ml_diagnostics'
+[2026-12-13T12:43:24] rq2_6_tier2: failed after 23 s
+[notify] RQ2 Tier 2 models FAILED | rq2_6_tier2 - after 23 s | ModuleNotFoundError: No module named 'ml_diagnostics'
+[2026-12-13T12:48:26] rq2_6_tier2 --products mfrr --only mFRR|up|week --models tft tabpfn --device cuda --quick --exclude-areas be nl dk1 si cz --out Modelling/Output/smoke_rq2_6c
+models: Temporal Fusion Transformer, TabPFN; device (nets) cuda; seeds 1; max 2 folds per series  [QUICK MODE - not for the thesis]
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tft     4s, epochs 3 (best 3)
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tabpfn     3s
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tft     1s, epochs 2 (best 1)
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tabpfn     2s
+   mFRR|up|week     folds=  2  tft     5s  tabpfn     6s
+   diagnostics written: Modelling/Output/smoke_rq2_6c/diagnostics
+RQ2 Tier 2 (ML_Options.md) - advanced models vs Tier 1 and the naive baselines.
+Rolling origin, expanding window, refit every 3 months (weekly 12); test from 2021-01-01; errors in EUR/MWh on the common rows of all point models and baselines.
+Tier 2: Temporal Fusion Transformer, TabPFN; seeds 1; nets: device cuda, max epochs 3 / warm 2, patience 2, warm start True, final epochs 2, TFT hidden 32 heads 4, NHITS hidden 256, lr 0.001, wd 0.0001, dropout 0.1, inputs all; TabPFN default, max train 1000, max features 500; Chronos amazon/chronos-2, context 256, covariates none.
+Tier 1 (merged from rq2_5): lear, lgbm_l1 (round 1), lgbm_q, cat_q, qrf, svr. best_t1 = Tier 1 model with the lowest MAE on these rows (chosen ex post, a strict reference).
+*** QUICK MODE: few folds / epochs - not for the thesis ***
+
+== mFRR|up|week   n = 104   best Tier 1 = cat_q
+                 MAE  RMSE  sMAPE_%  MAE_asinh  skill_vs_prev_slot_%  skill_vs_LEAR_%  skill_vs_best_t1_%
+model                                                                                                    
+tft            0.825 1.211   12.015      0.118                -7.280           -6.014              -9.312
+tabpfn         0.751 1.128   11.278      0.110                 2.394            3.546               0.545
+lear           0.779 1.178   11.832      0.116                -1.194            0.000              -3.111
+lgbm_l1        0.759 1.160   11.351      0.111                 1.349            2.513              -0.519
+lgbm_q         0.770 1.164   11.469      0.112                -0.039            1.142              -1.933
+cat_q          0.755 1.148   11.510      0.113                 1.858            3.017               0.000
+qrf            0.773 1.177   11.659      0.114                -0.518            0.668              -2.422
+svr            0.893 1.263   12.857      0.126               -16.088          -14.718             -18.287
+b_prev_slot    0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_prev_auction 0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_roll_med     1.477 2.180   23.356      0.231               -92.016          -89.750             -95.652
+   Diebold-Mariano |error| (stat < 0: row model better):
+   vs      b_prev_slot  cat_q   lear  lgbm_l1  tabpfn    tft
+   model                                                    
+   tabpfn       -0.580 -0.150 -0.880   -0.260     NaN -2.250
+   tft           1.710  2.170  1.580    2.490   2.250    NaN
+   p-values:
+   vs      b_prev_slot  cat_q  lear  lgbm_l1  tabpfn   tft
+   model                                                  
+   tabpfn        0.559  0.884 0.382    0.796     NaN 0.025
+   tft           0.087  0.030 0.115    0.013   0.025   NaN
+   Probabilistic (pinball / CRPS in EUR/MWh; coverage %, width EUR/MWh on CQR-eligible rows):
+           tier  pinball  CRPS_approx  cov80_raw  cov80_cqr  width80_raw  width80_cqr  n_cqr80  cov90_raw  cov90_cqr  width90_raw  width90_cqr  n_cqr90
+   model                                                                                                                                               
+   tft        2    0.318        0.635     96.154     92.308        5.227        3.985       52    100.000     94.231        7.993        5.361       52
+   tabpfn     2    0.318        0.635    100.000    100.000        5.874        7.166       52    100.000    100.000       11.608       12.962       52
+   lgbm_q     1    0.288        0.575     84.615     96.154        2.953        4.791       52     94.231     98.077        4.258        6.114       52
+   cat_q      1    0.291        0.582     78.846     98.077        2.019        4.791       52     90.385    100.000        3.253        6.397       52
+   qrf        1    0.295        0.590     84.615     98.077        4.025        5.656       52     96.154    100.000        6.014        7.563       52
+   DM pinball: tft vs lgbm_q stat 2.33 p 0.0196; tft vs cat_q stat 1.35 p 0.1759; tft vs tabpfn stat 0.01 p 0.9912; tabpfn vs lgbm_q stat 1.73 p 0.0844; tabpfn vs cat_q stat 1.37 p 0.1709; tabpfn vs tft stat -0.01 p 0.9912
+   MAE by year:
+   model   tft  tabpfn  lear  lgbm_l1  lgbm_q  cat_q   qrf   svr  b_prev_slot  b_prev_auction  b_roll_med
+   year                                                                                                  
+   2021  0.803   0.776 0.810    0.764   0.777  0.804 0.784 0.781        0.809           0.809       1.577
+   2022  0.848   0.726 0.747    0.754   0.762  0.706 0.763 1.006        0.730           0.730       1.377
+
+== Summary: MAE skill vs same-slot-yesterday (%)
+                tft  tabpfn   lear  lgbm_l1  lgbm_q  cat_q    qrf     svr
+series                                                                   
+mFRR|up|week -7.280   2.394 -1.194    1.349  -0.039  1.858 -0.518 -16.088
+   best point model per series: mFRR|up|week: tabpfn
+== Summary: mean pinball loss (EUR/MWh), lower is better
+model         cat_q  lgbm_q   qrf  tabpfn   tft
+series                                         
+mFRR|up|week  0.291   0.288 0.295   0.318 0.318
+== Summary: 90 % interval coverage raw -> CQR (%)
+model                 cat_q        lgbm_q            qrf          tabpfn            tft
+series                                                                                 
+mFRR|up|week  90.4 -> 100.0  94.2 -> 98.1  96.2 -> 100.0  100.0 -> 100.0  100.0 -> 94.2
+== Top features: TFT known inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: fr_outage_gen_forced_mw__exante 0.7% (50%); ch_fr_ntc_ma_mw__dw 0.6% (100%); regime_imb_pricing 0.5% (100%); ch_tn_vertical_feedin_mw__lb7d 0.5% (100%); src_ce_freq 0.5% (100%); regime_mfrr_merged 0.5% (50%); fr_ch_expl_alloc_mw__lb24h 0.5% (50%); ch_load_actual_mw__lb7d 0.5% (100%); ce_freq_out_50mhz_share__lb7d 0.5% (50%); ch_outage_gen_planned_mw__exante 0.5% (50%)
+== Top features: TFT past inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: season_cos 27.6% (100%); dow_sin 18.9% (100%); dow_cos 18.6% (100%); y_level 9.8% (100%); slot_sin 9.6% (100%); y_delta 5.7% (100%); y_observed 3.6% (100%); season_sin 2.8% (100%); slot_cos 1.8% (100%); y_delta_observed 1.7% (100%)
+== TFT attention: share on the 6 most attended positions (steps before auction start; 0 = target block)
+   mFRR|up|week: 0: 0.046; 1: 0.037; 2: 0.037; 3: 0.037; 4: 0.037; 5: 0.037
+
+More detail: fold_log.csv (per fold sizes / timings / epochs), training_curves.csv (+ plots/), tft_attention.csv, diagnostics/ (breakdowns, worst errors, calibration, importance, plots; see README.txt)
+
+total runtime 17 s
+[2026-12-13T12:48:43] rq2_6_tier2: ok after 17 s
+[notify] RQ2 Tier 2 models finished | rq2_6_tier2 - 17 s | mFRR up week: tabpfn +2.4% (best T1 cat_q +1.9%)
+[2026-12-13T18:20:39] rq2_6_tier2 --products mfrr --only mFRR|up|week --models tft tabpfn --device cuda --quick --exclude-areas be nl dk1 si cz --out Modelling/Output/smoke_rq2_6c
+models: Temporal Fusion Transformer, TabPFN; device (nets) cuda; seeds 1; max 2 folds per series  [QUICK MODE - not for the thesis]
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tft    14s, epochs 3 (best 3)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tabpfn    12s
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tft     1s, epochs 2 (best 1)
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tabpfn     2s
+   mFRR|up|week     folds=  2  tft    14s  tabpfn    15s
+   diagnostics written: Modelling/Output/smoke_rq2_6c/diagnostics
+RQ2 Tier 2 (ML_Options.md) - advanced models vs Tier 1 and the naive baselines.
+Rolling origin, expanding window, refit every 3 months (weekly 12); test from 2021-01-01; errors in EUR/MWh on the common rows of all point models and baselines.
+Tier 2: Temporal Fusion Transformer, TabPFN; seeds 1; nets: device cuda, max epochs 3 / warm 2, patience 2, warm start True, final epochs 2, TFT hidden 32 heads 4, NHITS hidden 256, lr 0.001, wd 0.0001, dropout 0.1, inputs all; TabPFN default, max train 1000, max features 500; Chronos amazon/chronos-2, context 256, covariates none.
+Tier 1 (merged from rq2_5): lear, lgbm_l1 (round 1), lgbm_q, cat_q, qrf, svr. best_t1 = Tier 1 model with the lowest MAE on these rows (chosen ex post, a strict reference).
+*** QUICK MODE: few folds / epochs - not for the thesis ***
+
+== mFRR|up|week   n = 104   best Tier 1 = cat_q
+                 MAE  RMSE  sMAPE_%  MAE_asinh  skill_vs_prev_slot_%  skill_vs_LEAR_%  skill_vs_best_t1_%
+model                                                                                                    
+tft            0.755 1.158   11.467      0.112                 1.841            3.000              -0.017
+tabpfn         0.751 1.128   11.278      0.110                 2.394            3.546               0.545
+lear           0.779 1.178   11.832      0.116                -1.194            0.000              -3.111
+lgbm_l1        0.759 1.160   11.351      0.111                 1.349            2.513              -0.519
+lgbm_q         0.770 1.164   11.469      0.112                -0.039            1.142              -1.933
+cat_q          0.755 1.148   11.510      0.113                 1.858            3.017               0.000
+qrf            0.773 1.177   11.659      0.114                -0.518            0.668              -2.422
+svr            0.893 1.263   12.857      0.126               -16.088          -14.718             -18.287
+b_prev_slot    0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_prev_auction 0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_roll_med     1.477 2.180   23.356      0.231               -92.016          -89.750             -95.652
+   Diebold-Mariano |error| (stat < 0: row model better):
+   vs      b_prev_slot  cat_q   lear  lgbm_l1  tabpfn    tft
+   model                                                    
+   tabpfn       -0.580 -0.150 -0.880   -0.260     NaN -0.140
+   tft          -0.650  0.010 -0.940   -0.100   0.140    NaN
+   p-values:
+   vs      b_prev_slot  cat_q  lear  lgbm_l1  tabpfn   tft
+   model                                                  
+   tabpfn        0.559  0.884 0.382    0.796     NaN 0.889
+   tft           0.518  0.996 0.345    0.917   0.889   NaN
+   Probabilistic (pinball / CRPS in EUR/MWh; coverage %, width EUR/MWh on CQR-eligible rows):
+           tier  pinball  CRPS_approx  cov80_raw  cov80_cqr  width80_raw  width80_cqr  n_cqr80  cov90_raw  cov90_cqr  width90_raw  width90_cqr  n_cqr90
+   model                                                                                                                                               
+   tft        2    0.300        0.601     98.077     94.231        4.321        3.663       52    100.000     94.231        7.718        4.585       52
+   tabpfn     2    0.318        0.635    100.000    100.000        5.874        7.166       52    100.000    100.000       11.608       12.962       52
+   lgbm_q     1    0.288        0.575     84.615     96.154        2.953        4.791       52     94.231     98.077        4.258        6.114       52
+   cat_q      1    0.291        0.582     78.846     98.077        2.019        4.791       52     90.385    100.000        3.253        6.397       52
+   qrf        1    0.295        0.590     84.615     98.077        4.025        5.656       52     96.154    100.000        6.014        7.563       52
+   DM pinball: tft vs lgbm_q stat 1.17 p 0.2431; tft vs cat_q stat 0.59 p 0.5532; tft vs tabpfn stat -1.00 p 0.3150; tabpfn vs lgbm_q stat 1.73 p 0.0844; tabpfn vs cat_q stat 1.37 p 0.1709; tabpfn vs tft stat 1.00 p 0.3150
+   MAE by year:
+   model   tft  tabpfn  lear  lgbm_l1  lgbm_q  cat_q   qrf   svr  b_prev_slot  b_prev_auction  b_roll_med
+   year                                                                                                  
+   2021  0.810   0.776 0.810    0.764   0.777  0.804 0.784 0.781        0.809           0.809       1.577
+   2022  0.700   0.726 0.747    0.754   0.762  0.706 0.763 1.006        0.730           0.730       1.377
+
+== Summary: MAE skill vs same-slot-yesterday (%)
+               tft  tabpfn   lear  lgbm_l1  lgbm_q  cat_q    qrf     svr
+series                                                                  
+mFRR|up|week 1.841   2.394 -1.194    1.349  -0.039  1.858 -0.518 -16.088
+   best point model per series: mFRR|up|week: tabpfn
+== Summary: mean pinball loss (EUR/MWh), lower is better
+model         cat_q  lgbm_q   qrf  tabpfn   tft
+series                                         
+mFRR|up|week  0.291   0.288 0.295   0.318 0.300
+== Summary: 90 % interval coverage raw -> CQR (%)
+model                 cat_q        lgbm_q            qrf          tabpfn            tft
+series                                                                                 
+mFRR|up|week  90.4 -> 100.0  94.2 -> 98.1  96.2 -> 100.0  100.0 -> 100.0  100.0 -> 94.2
+== Top features: TFT known inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: at_gen_wind_on_da_fc_mw__lb7d 0.6% (50%); it_nord_gen_oil_mw__lb24h 0.6% (100%); ch_at_outage_trans_planned_n__lb24h 0.6% (100%); at_gen_wind_on_id_fc_mw__lb24h 0.6% (100%); fr_ch_sched_total_mw__lb7d 0.5% (100%); ch_temp_lw_degc__lb7d 0.5% (100%); regime_de_zone 0.5% (50%); it_nord_ch_sched_total_mw__lb7d 0.5% (50%); ch_it_nord_flow_phys_mw__lb24h 0.5% (50%); at_load_ma_fc_min_mw__dw 0.5% (50%)
+== Top features: TFT past inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: y_delta 54.0% (100%); slot_sin 11.4% (100%); season_sin 8.7% (100%); y_delta_observed 5.5% (100%); y_level 5.5% (100%); dow_cos 4.4% (100%); y_observed 3.7% (100%); dow_sin 2.9% (100%); slot_cos 2.6% (100%); season_cos 1.3% (100%)
+== TFT attention: share on the 6 most attended positions (steps before auction start; 0 = target block)
+   mFRR|up|week: 0: 0.041; 26: 0.037; 25: 0.037; 16: 0.037; 15: 0.037; 24: 0.037
+
+More detail: fold_log.csv (per fold sizes / timings / epochs), training_curves.csv (+ plots/), tft_attention.csv, diagnostics/ (breakdowns, worst errors, calibration, importance, plots; see README.txt)
+
+total runtime 50 s
+[2026-12-13T18:21:33] rq2_6_tier2: ok after 54 s
+[notify] RQ2 Tier 2 models finished | rq2_6_tier2 - 54 s | mFRR up week: tabpfn +2.4% (best T1 cat_q +1.9%)
+[2026-12-13T22:42:17] rq2_6_tier2 --products mfrr --only mFRR|up|week --models tft tabpfn --device cuda --quick --exclude-areas be nl dk1 si cz --out Modelling/Output/smoke_rq2_6c
+models: Temporal Fusion Transformer, TabPFN; device (nets) cuda; seeds 1; max 2 folds per series  [QUICK MODE - not for the thesis]
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tft    14s, epochs 3 (best 3)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tabpfn    12s
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tft     1s, epochs 2 (best 1)
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tabpfn     2s
+   mFRR|up|week     folds=  2  tft    14s  tabpfn    14s
+[2026-12-13T22:48:51] rq2_6_tier2 --products mfrr --only mFRR|up|week --models tft tabpfn --device cuda --quick --exclude-areas be nl dk1 si cz --out Modelling/Output/smoke_rq2_6c
+models: Temporal Fusion Transformer, TabPFN; device (nets) cuda; seeds 1; max 2 folds per series  [QUICK MODE - not for the thesis]
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tft    15s, epochs 3 (best 3)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tabpfn    10s
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tft     1s, epochs 2 (best 1)
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tabpfn     1s
+   mFRR|up|week     folds=  2  tft    15s  tabpfn    12s
+   diagnostics written: Modelling/Output/smoke_rq2_6c/diagnostics
+RQ2 Tier 2 (ML_Options.md) - advanced models vs Tier 1 and the naive baselines.
+Rolling origin, expanding window, refit every 3 months (weekly 12); test from 2021-01-01; errors in EUR/MWh on the common rows of all point models and baselines.
+Tier 2: Temporal Fusion Transformer, TabPFN; seeds 1; nets: device cuda, max epochs 3 / warm 2, patience 2, warm start True, final epochs 2, TFT hidden 32 heads 4, NHITS hidden 256, lr 0.001, wd 0.0001, dropout 0.1, inputs all; TabPFN default, max train 1000, max features 500; Chronos amazon/chronos-2, context 256, covariates none.
+Tier 1 (merged from rq2_5): lear, lgbm_l1 (round 1), lgbm_q, cat_q, qrf, svr. best_t1 = Tier 1 model with the lowest MAE on these rows (chosen ex post, a strict reference).
+*** QUICK MODE: few folds / epochs - not for the thesis ***
+
+== mFRR|up|week   n = 104   best Tier 1 = cat_q
+                 MAE  RMSE  sMAPE_%  MAE_asinh  skill_vs_prev_slot_%  skill_vs_LEAR_%  skill_vs_best_t1_%
+model                                                                                                    
+tft            0.793 1.202   12.296      0.120                -3.109           -1.892              -5.061
+tabpfn         0.750 1.127   11.272      0.110                 2.497            3.648               0.651
+lear           0.779 1.178   11.832      0.116                -1.194            0.000              -3.111
+lgbm_l1        0.759 1.160   11.351      0.111                 1.349            2.513              -0.519
+lgbm_q         0.770 1.164   11.469      0.112                -0.039            1.142              -1.933
+cat_q          0.755 1.148   11.510      0.113                 1.858            3.017               0.000
+qrf            0.773 1.177   11.659      0.114                -0.518            0.668              -2.422
+svr            0.893 1.263   12.857      0.126               -16.088          -14.718             -18.287
+b_prev_slot    0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_prev_auction 0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_roll_med     1.477 2.180   23.356      0.231               -92.016          -89.750             -95.652
+   Diebold-Mariano |error| (stat < 0: row model better):
+   vs      b_prev_slot  cat_q   lear  lgbm_l1  tabpfn    tft
+   model                                                    
+   tabpfn       -0.620 -0.180 -0.910   -0.280     NaN -1.830
+   tft           0.940  1.790  0.560    1.350   1.830    NaN
+   p-values:
+   vs      b_prev_slot  cat_q  lear  lgbm_l1  tabpfn   tft
+   model                                                  
+   tabpfn        0.538  0.861 0.364    0.776     NaN 0.068
+   tft           0.345  0.073 0.573    0.177   0.068   NaN
+   Probabilistic (pinball / CRPS in EUR/MWh; coverage %, width EUR/MWh on CQR-eligible rows):
+           tier  pinball  CRPS_approx  cov80_raw  cov80_cqr  width80_raw  width80_cqr  n_cqr80  cov90_raw  cov90_cqr  width90_raw  width90_cqr  n_cqr90
+   model                                                                                                                                               
+   tft        2    0.333        0.666    100.000     71.154        6.310        2.719       52    100.000     96.154        7.476        5.023       52
+   tabpfn     2    0.317        0.634    100.000    100.000        5.840        7.130       52    100.000    100.000       11.505       12.852       52
+   lgbm_q     1    0.288        0.575     84.615     96.154        2.953        4.791       52     94.231     98.077        4.258        6.114       52
+   cat_q      1    0.291        0.582     78.846     98.077        2.019        4.791       52     90.385    100.000        3.253        6.397       52
+   qrf        1    0.295        0.590     84.615     98.077        4.025        5.656       52     96.154    100.000        6.014        7.563       52
+   DM pinball: tft vs lgbm_q stat 4.61 p 0.0000; tft vs cat_q stat 2.84 p 0.0046; tft vs tabpfn stat 1.09 p 0.2777; tabpfn vs lgbm_q stat 1.69 p 0.0907; tabpfn vs cat_q stat 1.34 p 0.1808; tabpfn vs tft stat -1.09 p 0.2777
+   MAE by year:
+   model   tft  tabpfn  lear  lgbm_l1  lgbm_q  cat_q   qrf   svr  b_prev_slot  b_prev_auction  b_roll_med
+   year                                                                                                  
+   2021  0.820   0.776 0.810    0.764   0.777  0.804 0.784 0.781        0.809           0.809       1.577
+   2022  0.767   0.724 0.747    0.754   0.762  0.706 0.763 1.006        0.730           0.730       1.377
+
+== Summary: MAE skill vs same-slot-yesterday (%)
+                tft  tabpfn   lear  lgbm_l1  lgbm_q  cat_q    qrf     svr
+series                                                                   
+mFRR|up|week -3.109   2.497 -1.194    1.349  -0.039  1.858 -0.518 -16.088
+   best point model per series: mFRR|up|week: tabpfn
+== Summary: mean pinball loss (EUR/MWh), lower is better
+model         cat_q  lgbm_q   qrf  tabpfn   tft
+series                                         
+mFRR|up|week  0.291   0.288 0.295   0.317 0.333
+== Summary: 90 % interval coverage raw -> CQR (%)
+model                 cat_q        lgbm_q            qrf          tabpfn            tft
+series                                                                                 
+mFRR|up|week  90.4 -> 100.0  94.2 -> 98.1  96.2 -> 100.0  100.0 -> 100.0  100.0 -> 96.2
+== Top features: TFT known inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: ch_temp_min_lw_degc__lb7d 1.5% (100%); fr_outage_gen_planned_mw__exante 0.9% (100%); it_nord_gen_hydro_res_mw__lb7d 0.9% (100%); de_lu_load_actual_mw__lb7d 0.7% (100%); de_lu_gen_other_mw__lb7d 0.6% (100%); regime_ch_gen_reporting 0.6% (50%); de_lu_gen_solar_id_fc_mw__lb24h 0.5% (100%); at_load_actual_mw__lb24h 0.5% (100%); regime_imb_resolution 0.5% (50%); de_lu_outage_gen_planned_mw__exante 0.5% (100%)
+== Top features: TFT past inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: dow_cos 25.8% (100%); y_observed 24.4% (100%); slot_sin 21.2% (100%); slot_cos 9.9% (100%); season_sin 4.3% (100%); dow_sin 3.9% (100%); y_delta 3.2% (100%); y_level 3.2% (100%); season_cos 2.6% (100%); y_delta_observed 1.6% (100%)
+== TFT attention: share on the 6 most attended positions (steps before auction start; 0 = target block)
+   mFRR|up|week: 0: 0.056; 9: 0.036; 8: 0.036; 10: 0.036; 2: 0.036; 6: 0.036
+
+More detail: fold_log.csv (per fold sizes / timings / epochs), training_curves.csv (+ plots/), tft_attention.csv, diagnostics/ (breakdowns, worst errors, calibration, importance, plots; see README.txt)
+
+total runtime 1 min 07 s
+[2026-12-13T22:50:05] rq2_6_tier2: ok after 1 min 15 s
+[notify] RQ2 Tier 2 models finished | rq2_6_tier2 - 1 min 15 s | mFRR up week: tabpfn +2.5% (best T1 cat_q +1.9%)
+[2026-12-14T05:01:54] rq2_6_tier2 --products mfrr --only mFRR|up|week --models tft tabpfn --device cuda --quick --exclude-areas be nl dk1 si cz --out Modelling/Output/smoke_rq2_6c
+models: Temporal Fusion Transformer, TabPFN; device (nets) cuda; seeds 1; max 2 folds per series  [QUICK MODE - not for the thesis]
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tft    15s, epochs 3 (best 3)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+      mFRR|up|week fold  0 (2021-01-03 -> 2021-12-26, n_train 306): tabpfn    15s
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tft     1s, epochs 2 (best 1)
+      mFRR|up|week fold  1 (2022-01-02 -> 2022-12-25, n_train 358): tabpfn     2s
+   mFRR|up|week     folds=  2  tft    15s  tabpfn    17s
+   diagnostics written: Modelling/Output/smoke_rq2_6c/diagnostics
+RQ2 Tier 2 (ML_Options.md) - advanced models vs Tier 1 and the naive baselines.
+Rolling origin, expanding window, refit every 3 months (weekly 12); test from 2021-01-01; errors in EUR/MWh on the common rows of all point models and baselines.
+Tier 2: Temporal Fusion Transformer, TabPFN; seeds 1; nets: device cuda, max epochs 3 / warm 2, patience 2, warm start True, final epochs 2, TFT hidden 32 heads 4, NHITS hidden 256, lr 0.001, wd 0.0001, dropout 0.1, inputs all; TabPFN default, max train 1000, max features 500; Chronos amazon/chronos-2, context 256, covariates none.
+Tier 1 (merged from rq2_5): lear, lgbm_l1 (round 1), lgbm_q, cat_q, qrf, svr. best_t1 = Tier 1 model with the lowest MAE on these rows (chosen ex post, a strict reference).
+*** QUICK MODE: few folds / epochs - not for the thesis ***
+
+== mFRR|up|week   n = 104   best Tier 1 = cat_q
+                 MAE  RMSE  sMAPE_%  MAE_asinh  skill_vs_prev_slot_%  skill_vs_LEAR_%  skill_vs_best_t1_%
+model                                                                                                    
+tft            0.783 1.185   12.008      0.117                -1.760           -0.558              -3.686
+tabpfn         0.751 1.128   11.278      0.110                 2.394            3.546               0.545
+lear           0.779 1.178   11.832      0.116                -1.194            0.000              -3.111
+lgbm_l1        0.759 1.160   11.351      0.111                 1.349            2.513              -0.519
+lgbm_q         0.770 1.164   11.469      0.112                -0.039            1.142              -1.933
+cat_q          0.755 1.148   11.510      0.113                 1.858            3.017               0.000
+qrf            0.773 1.177   11.659      0.114                -0.518            0.668              -2.422
+svr            0.893 1.263   12.857      0.126               -16.088          -14.718             -18.287
+b_prev_slot    0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_prev_auction 0.769 1.173   11.740      0.115                 0.000            1.180              -1.894
+b_roll_med     1.477 2.180   23.356      0.231               -92.016          -89.750             -95.652
+   Diebold-Mariano |error| (stat < 0: row model better):
+   vs      b_prev_slot  cat_q   lear  lgbm_l1  tabpfn    tft
+   model                                                    
+   tabpfn       -0.580 -0.150 -0.880   -0.260     NaN -1.190
+   tft           0.490  1.090  0.150    0.880   1.190    NaN
+   p-values:
+   vs      b_prev_slot  cat_q  lear  lgbm_l1  tabpfn   tft
+   model                                                  
+   tabpfn        0.559  0.884 0.382    0.796     NaN 0.235
+   tft           0.623  0.274 0.883    0.380   0.235   NaN
+   Probabilistic (pinball / CRPS in EUR/MWh; coverage %, width EUR/MWh on CQR-eligible rows):
+           tier  pinball  CRPS_approx  cov80_raw  cov80_cqr  width80_raw  width80_cqr  n_cqr80  cov90_raw  cov90_cqr  width90_raw  width90_cqr  n_cqr90
+   model                                                                                                                                               
+   tft        2    0.302        0.603     96.154     92.308        4.871        3.380       52    100.000     98.077        6.498        5.210       52
+   tabpfn     2    0.318        0.635    100.000    100.000        5.874        7.166       52    100.000    100.000       11.608       12.962       52
+   lgbm_q     1    0.288        0.575     84.615     96.154        2.953        4.791       52     94.231     98.077        4.258        6.114       52
+   cat_q      1    0.291        0.582     78.846     98.077        2.019        4.791       52     90.385    100.000        3.253        6.397       52
+   qrf        1    0.295        0.590     84.615     98.077        4.025        5.656       52     96.154    100.000        6.014        7.563       52
+   DM pinball: tft vs lgbm_q stat 1.44 p 0.1498; tft vs cat_q stat 0.71 p 0.4764; tft vs tabpfn stat -0.97 p 0.3319; tabpfn vs lgbm_q stat 1.73 p 0.0844; tabpfn vs cat_q stat 1.37 p 0.1709; tabpfn vs tft stat 0.97 p 0.3319
+   MAE by year:
+   model   tft  tabpfn  lear  lgbm_l1  lgbm_q  cat_q   qrf   svr  b_prev_slot  b_prev_auction  b_roll_med
+   year                                                                                                  
+   2021  0.821   0.776 0.810    0.764   0.777  0.804 0.784 0.781        0.809           0.809       1.577
+   2022  0.745   0.726 0.747    0.754   0.762  0.706 0.763 1.006        0.730           0.730       1.377
+
+== Summary: MAE skill vs same-slot-yesterday (%)
+                tft  tabpfn   lear  lgbm_l1  lgbm_q  cat_q    qrf     svr
+series                                                                   
+mFRR|up|week -1.760   2.394 -1.194    1.349  -0.039  1.858 -0.518 -16.088
+   best point model per series: mFRR|up|week: tabpfn
+== Summary: mean pinball loss (EUR/MWh), lower is better
+model         cat_q  lgbm_q   qrf  tabpfn   tft
+series                                         
+mFRR|up|week  0.291   0.288 0.295   0.318 0.302
+== Summary: 90 % interval coverage raw -> CQR (%)
+model                 cat_q        lgbm_q            qrf          tabpfn            tft
+series                                                                                 
+mFRR|up|week  90.4 -> 100.0  94.2 -> 98.1  96.2 -> 100.0  100.0 -> 100.0  100.0 -> 98.1
+== Top features: TFT known inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: ch_tn_vertical_load_mw__lb7d 1.0% (100%); at_gen_solar_mw__lb24h 0.8% (100%); src_ch_imb_price 0.7% (100%); ch_wind_lw_ms__lb7d 0.7% (50%); it_nord_load_actual_mw__lb24h 0.6% (100%); regime_ch_gen_reporting 0.6% (100%); regime_imb_resolution 0.6% (50%); ch_fr_outage_trans_planned_n__lb24h 0.5% (100%); ch_temp_hydro_degc__lb7d 0.5% (100%); ch_imb_price_short_eur_mwh__lb7d 0.5% (100%)
+== Top features: TFT past inputs (VSN weight) (mean share over folds; % of folds in top 20)
+   mFRR|up|week: dow_cos 31.4% (100%); season_sin 16.4% (100%); dow_sin 12.2% (100%); slot_cos 12.0% (100%); y_delta_observed 10.5% (100%); slot_sin 7.0% (100%); y_level 4.8% (100%); y_observed 2.7% (100%); season_cos 1.5% (100%); y_delta 1.5% (100%)
+== TFT attention: share on the 6 most attended positions (steps before auction start; 0 = target block)
+   mFRR|up|week: 0: 0.043; 1: 0.037; 2: 0.037; 3: 0.037; 4: 0.037; 5: 0.037
+
+More detail: fold_log.csv (per fold sizes / timings / epochs), training_curves.csv (+ plots/), tft_attention.csv, diagnostics/ (breakdowns, worst errors, calibration, importance, plots; see README.txt)
+
+total runtime 55 s
+[2026-12-14T05:02:51] rq2_6_tier2: ok after 58 s
+[notify] RQ2 Tier 2 models finished | rq2_6_tier2 - 58 s | mFRR up week: tabpfn +2.4% (best T1 cat_q +1.9%)

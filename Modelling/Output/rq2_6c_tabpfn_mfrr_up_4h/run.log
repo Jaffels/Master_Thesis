@@ -1,0 +1,90 @@
+[2026-12-13T22:50:16] rq2_6_tier2 --products mfrr --only mFRR|up|4h --models tabpfn --exclude-areas be nl dk1 si cz --out Modelling/Output/rq2_6c_tabpfn_mfrr_up_4h
+models: TabPFN; device (nets) cpu; seeds 1
+   tier 1 predictions: Modelling/Output/rq2_5_mfrr/preds.parquet
+mfrr: 43,018 blocks, 778 features
+      mFRR|up|4h fold  0 (2020-12-31 -> 2021-03-31, n_train 10,702): tabpfn   444s
+      mFRR|up|4h fold  1 (2021-03-31 -> 2021-06-30, n_train 11,242): tabpfn   397s
+      mFRR|up|4h fold  2 (2021-06-30 -> 2021-09-30, n_train 11,698): tabpfn   446s
+      mFRR|up|4h fold  3 (2021-09-30 -> 2021-12-31, n_train 12,250): tabpfn   397s
+      mFRR|up|4h fold  4 (2021-12-31 -> 2022-03-31, n_train 12,754): tabpfn   397s
+      mFRR|up|4h fold  5 (2022-03-31 -> 2022-06-30, n_train 13,246): tabpfn   397s
+      mFRR|up|4h fold  6 (2022-06-30 -> 2022-09-30, n_train 13,702): tabpfn   446s
+      mFRR|up|4h fold  7 (2022-09-30 -> 2022-12-31, n_train 14,254): tabpfn   397s
+      mFRR|up|4h fold  8 (2022-12-31 -> 2023-03-31, n_train 14,758): tabpfn   298s
+      mFRR|up|4h fold  9 (2023-03-31 -> 2023-06-30, n_train 15,082): tabpfn   396s
+      mFRR|up|4h fold 10 (2023-06-30 -> 2023-09-30, n_train 15,580): tabpfn   446s
+      mFRR|up|4h fold 11 (2023-09-30 -> 2023-12-31, n_train 16,132): tabpfn   446s
+      mFRR|up|4h fold 12 (2023-12-31 -> 2024-02-04, n_train 16,684): tabpfn   150s
+      mFRR|up|4h fold 15 (2024-12-01 -> 2024-12-31, n_train 16,846): tabpfn   150s
+      mFRR|up|4h fold 16 (2024-12-31 -> 2025-03-31, n_train 17,020): tabpfn   446s
+      mFRR|up|4h fold 17 (2025-03-31 -> 2025-06-30, n_train 17,560): tabpfn   445s
+      mFRR|up|4h fold 18 (2025-06-30 -> 2025-09-30, n_train 18,106): tabpfn   446s
+      mFRR|up|4h fold 19 (2025-09-30 -> 2025-12-31, n_train 18,658): tabpfn   445s
+      mFRR|up|4h fold 20 (2025-12-31 -> 2026-03-31, n_train 19,210): tabpfn   446s
+      mFRR|up|4h fold 21 (2026-03-31 -> 2026-06-30, n_train 19,750): tabpfn   446s
+      mFRR|up|4h fold 22 (2026-06-30 -> 2026-08-31, n_train 20,296): tabpfn   298s
+   mFRR|up|4h       folds= 21  tabpfn  8176s
+[notify] RQ2 Tier 2: series done | 2 h 16 min | mFRR|up|4h: best tabpfn, +25.4% vs naive
+   diagnostics written: Modelling/Output/rq2_6c_tabpfn_mfrr_up_4h/diagnostics
+RQ2 Tier 2 (ML_Options.md) - advanced models vs Tier 1 and the naive baselines.
+Rolling origin, expanding window, refit every 3 months (weekly 12); test from 2021-01-01; errors in EUR/MWh on the common rows of all point models and baselines.
+Tier 2: TabPFN; seeds 1; nets: device cpu, max epochs 60 / warm 20, patience 8, warm start True, final epochs 2, TFT hidden 32 heads 4, NHITS hidden 256, lr 0.001, wd 0.0001, dropout 0.1, inputs all; TabPFN default, max train 10000, max features 500; Chronos amazon/chronos-2, context 2048, covariates none.
+Tier 1 (merged from rq2_5): lear, lgbm_l1 (round 1), lgbm_q, cat_q, qrf, svr. best_t1 = Tier 1 model with the lowest MAE on these rows (chosen ex post, a strict reference).
+
+== mFRR|up|4h   n = 9,958   best Tier 1 = lgbm_q
+                 MAE  RMSE  sMAPE_%  MAE_asinh  skill_vs_prev_slot_%  skill_vs_LEAR_%  skill_vs_best_t1_%
+model                                                                                                    
+tabpfn         0.882 2.523   28.688      0.204                25.403            9.681               0.684
+lear           0.977 2.925   35.061      0.227                17.407            0.000              -9.962
+lgbm_l1        0.890 2.688   29.137      0.206                24.728            8.863              -0.216
+lgbm_q         0.888 2.692   29.016      0.205                24.890            9.059               0.000
+cat_q          0.895 2.704   29.003      0.206                24.296            8.340              -0.790
+qrf            0.925 2.781   28.455      0.209                21.737            5.242              -4.197
+svr            1.149 3.187   37.845      0.273                 2.831          -17.648             -29.368
+b_prev_slot    1.183 3.382   34.766      0.266                 0.000          -21.076             -33.138
+b_prev_auction 2.286 4.992   63.882      0.548               -93.301         -134.041            -157.356
+b_roll_med     2.153 5.837   56.721      0.465               -82.038         -120.405            -142.361
+   Diebold-Mariano |error| (stat < 0: row model better):
+   vs      b_prev_slot   lear  lgbm_l1  lgbm_q
+   model                                      
+   tabpfn       -8.850 -3.740   -0.410  -0.310
+   p-values:
+   vs      b_prev_slot  lear  lgbm_l1  lgbm_q
+   model                                     
+   tabpfn        0.000 0.000    0.682   0.758
+   Probabilistic (pinball / CRPS in EUR/MWh; coverage %, width EUR/MWh on CQR-eligible rows):
+           tier  pinball  CRPS_approx  cov80_raw  cov80_cqr  width80_raw  width80_cqr  n_cqr80  cov90_raw  cov90_cqr  width90_raw  width90_cqr  n_cqr90
+   model                                                                                                                                               
+   tabpfn     2    0.326        0.652     84.551     84.689        3.425        3.582     9418     93.183     93.332        5.346        5.611     9418
+   lgbm_q     1    0.338        0.676     81.769     83.298        2.688        2.873     9418     89.966     92.716        3.869        4.656     9418
+   cat_q      1    0.338        0.677     81.100     86.621        2.603        3.171     9418     89.839     94.511        3.859        5.089     9418
+   qrf        1    0.351        0.702     85.496     83.086        3.680        3.618     9418     93.130     92.366        5.783        5.808     9418
+   DM pinball: tabpfn vs lgbm_q stat -1.48 p 0.1400; tabpfn vs cat_q stat -1.45 p 0.1469
+   MAE by year:
+   model  tabpfn  lear  lgbm_l1  lgbm_q  cat_q   qrf   svr  b_prev_slot  b_prev_auction  b_roll_med
+   year                                                                                            
+   2021    1.566 1.668    1.503   1.501  1.488 1.498 1.912        2.046           3.801       3.507
+   2022    1.345 1.550    1.375   1.372  1.412 1.497 1.893        1.971           4.055       4.199
+   2023    0.465 0.503    0.484   0.484  0.489 0.493 0.650        0.649           1.327       0.975
+   2024    0.980 1.129    1.132   1.127  1.152 1.158 1.221        1.325           2.410       2.402
+   2025    0.562 0.587    0.578   0.575  0.570 0.603 0.711        0.670           1.182       0.989
+   2026    0.291 0.388    0.309   0.308  0.313 0.333 0.348        0.320           0.607       0.671
+
+== Summary: MAE skill vs same-slot-yesterday (%)
+            tabpfn   lear  lgbm_l1  lgbm_q  cat_q    qrf   svr
+series                                                        
+mFRR|up|4h  25.403 17.407   24.728  24.890 24.296 21.737 2.831
+   best point model per series: mFRR|up|4h: tabpfn
+== Summary: mean pinball loss (EUR/MWh), lower is better
+model       cat_q  lgbm_q   qrf  tabpfn
+series                                 
+mFRR|up|4h  0.338   0.338 0.351   0.326
+== Summary: 90 % interval coverage raw -> CQR (%)
+model              cat_q        lgbm_q           qrf        tabpfn
+series                                                            
+mFRR|up|4h  89.8 -> 94.5  90.0 -> 92.7  93.1 -> 92.4  93.2 -> 93.3
+
+More detail: fold_log.csv (per fold sizes / timings / epochs), training_curves.csv (+ plots/), tft_attention.csv, diagnostics/ (breakdowns, worst errors, calibration, importance, plots; see README.txt)
+
+total runtime 2 h 16 min
+[2026-12-14T01:06:37] rq2_6_tier2: ok after 2 h 16 min

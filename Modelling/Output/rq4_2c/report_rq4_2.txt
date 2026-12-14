@@ -1,0 +1,285 @@
+RQ4 extension - quantile bids and best forecast per series  (forecasts: rq2_7c; price-taker 1 MW; pay-as-bid; c = highest accepted bid)
+common rows per series: {'aFRR|down|4h': 1444, 'aFRR|up|4h': 1451, 'mFRR|down|4h': 9226, 'mFRR|up|4h': 9958}
+
+check vs rq4_1 (same rows and revenue for the rq4_1 strategies): max |diff| per block = 1.78e-15, rows equal: True
+
+== aFRR|up|4h  (n = 1,451)
+               rev_per_block  rev_per_mw_year  win_rate  share_of_oracle  mae_vs_y  mae_vs_c  mean_bid
+strategy                                                                                              
+oracle                 2.482       21,738.867     1.000            1.000     0.363     0.000     2.482
+naive                  1.085        9,502.714     0.543            0.437     0.274     0.506     2.129
+naive_off              1.499       13,131.647     0.853            0.604     0.335     0.645     1.901
+lgbm                   1.364       11,947.727     0.682            0.550     0.259     0.512     2.070
+lgbm_off               1.624       14,227.746     0.884            0.654     0.316     0.626     1.899
+invmae                 1.295       11,347.192     0.640            0.522     0.256     0.507     2.080
+invmae_off             1.602       14,032.379     0.868            0.645     0.309     0.619     1.908
+tabpfn                 1.451       12,713.243     0.702            0.585     0.252     0.515     2.052
+tabpfn_off             1.666       14,596.223     0.895            0.671     0.321     0.635     1.882
+best_past_off          1.608       14,086.427     0.872            0.648     0.318     0.631     1.895
+best                   1.451       12,713.243     0.702            0.585     0.252     0.515     2.052
+best_off               1.666       14,596.223     0.895            0.671     0.321     0.635     1.882
+qavg_qsel              1.604       14,046.839     0.873            0.646     0.314     0.624     1.902
+qavg_qk                1.618       14,174.107     0.873            0.652     0.312     0.625     1.898
+qavg_off               1.624       14,223.891     0.877            0.654     0.315     0.626     1.898
+lgbmq_qsel             1.582       13,860.397     0.873            0.638     0.315     0.625     1.906
+lgbmq_qk               1.575       13,800.057     0.869            0.635     0.329     0.642     1.888
+lgbmq_off              1.559       13,660.495     0.859            0.628     0.339     0.653     1.878
+tabpfnq_qsel           1.654       14,490.918     0.891            0.667     0.308     0.622     1.896
+tabpfnq_qk             1.628       14,265.304     0.845            0.656     0.318     0.631     1.894
+tabpfnq_off            1.666       14,596.223     0.895            0.671     0.321     0.635     1.882
+bestq_qsel             1.654       14,490.918     0.891            0.667     0.308     0.622     1.896
+bestq_qk               1.628       14,265.304     0.845            0.656     0.318     0.631     1.894
+bestq_off              1.666       14,596.223     0.895            0.671     0.321     0.635     1.882
+
+paired revenue difference per block (moving-block bootstrap 7 days, 95 % CI):
+     strategy          vs  mean_diff_per_block  diff_per_mw_year  ci_lo  ci_hi  rel_diff_pct  significant
+   bestq_qsel    lgbm_off                0.030           263.172 -0.013  0.130         1.850        False
+     best_off    lgbm_off                0.042           368.476 -0.004  0.131         2.590        False
+    qavg_qsel    lgbm_off               -0.021          -180.907 -0.055  0.044        -1.272        False
+   invmae_off    lgbm_off               -0.022          -195.368 -0.041  0.021        -1.373        False
+   tabpfn_off    lgbm_off                0.042           368.476 -0.005  0.130         2.590        False
+best_past_off    lgbm_off               -0.016          -141.319 -0.035  0.031        -0.993        False
+     bestq_qk    lgbm_off                0.004            37.558 -0.045  0.100         0.264        False
+   lgbmq_qsel    lgbm_off               -0.042          -367.349 -0.058 -0.002        -2.582         True
+    qavg_qsel    qavg_off               -0.020          -177.051 -0.040 -0.000        -1.245         True
+   lgbmq_qsel   lgbmq_off                0.023           199.903  0.003  0.045         1.463         True
+ tabpfnq_qsel tabpfnq_off               -0.012          -105.305 -0.034  0.004        -0.721        False
+   bestq_qsel   bestq_off               -0.012          -105.305 -0.032  0.004        -0.721        False
+   bestq_qsel    best_off               -0.012          -105.305 -0.033  0.004        -0.721        False
+   bestq_qsel   naive_off                0.155         1,359.271  0.043  0.268        10.351         True
+     best_off   naive_off                0.167         1,464.575  0.055  0.272        11.153         True
+         best        lgbm                0.087           765.516  0.034  0.182         6.407         True
+
+chosen k / tau (share of months): best_off: 0.9 88%, 1.0 12%; bestq_qsel: 0.2 88%, 0.5 12%; lgbm_off: 0.9 88%, 1.0 12%; qavg_qsel: 0.2 75%, 0.5 12%, 0.1 12%
+
+ex-post revenue share of oracle for every FIXED tau (diagnostic only, not a strategy):
+model  lgbm_q   qavg  tabpfn
+tau                         
+0.050  67.300 65.500  61.800
+0.100  69.600 69.100  68.100
+0.200  68.800 69.500  69.600
+0.300  62.800 67.600  67.800
+0.400  57.300 61.300  63.500
+0.500  50.300 54.300  58.500
+0.600  39.100 42.400  48.300
+0.700  33.800 33.800  38.000
+0.800  26.800 26.300  28.500
+0.900  19.800 20.200  18.300
+0.950  16.800 14.600  10.900
+
+== aFRR|down|4h  (n = 1,444)
+               rev_per_block  rev_per_mw_year  win_rate  share_of_oracle  mae_vs_y  mae_vs_c  mean_bid
+strategy                                                                                              
+oracle                 9.726       85,197.673     1.000            1.000     2.071     0.000     9.726
+naive                  4.251       37,242.450     0.562            0.437     1.526     2.793     7.687
+naive_off              5.426       47,534.838     0.835            0.558     1.573     3.240     6.872
+lgbm                   5.226       45,782.291     0.738            0.537     1.400     2.892     7.340
+lgbm_off               5.754       50,404.999     0.882            0.592     1.552     3.317     6.709
+invmae                 5.062       44,342.626     0.679            0.520     1.396     2.849     7.424
+invmae_off             5.731       50,200.890     0.869            0.589     1.520     3.258     6.785
+tabpfn                 5.408       47,374.302     0.702            0.556     1.350     2.952     7.198
+tabpfn_off             5.730       50,190.627     0.880            0.589     1.578     3.404     6.579
+best_past_off          5.653       49,519.124     0.875            0.581     1.596     3.412     6.594
+best                   5.408       47,374.302     0.702            0.556     1.350     2.952     7.198
+best_off               5.730       50,190.627     0.880            0.589     1.578     3.404     6.579
+qavg_qsel              5.698       49,914.473     0.855            0.586     1.473     3.196     6.860
+qavg_qk                5.706       49,980.990     0.865            0.587     1.517     3.255     6.794
+qavg_off               5.741       50,289.488     0.867            0.590     1.524     3.265     6.776
+lgbmq_qsel             5.609       49,137.490     0.870            0.577     1.536     3.275     6.773
+lgbmq_qk               5.710       50,021.242     0.884            0.587     1.575     3.347     6.675
+lgbmq_off              5.741       50,289.893     0.879            0.590     1.549     3.312     6.714
+tabpfnq_qsel           5.796       50,771.817     0.872            0.596     1.528     3.338     6.651
+tabpfnq_qk             5.769       50,538.579     0.870            0.593     1.502     3.307     6.686
+tabpfnq_off            5.730       50,190.627     0.880            0.589     1.578     3.404     6.579
+bestq_qsel             5.796       50,771.817     0.872            0.596     1.528     3.338     6.651
+bestq_qk               5.769       50,538.579     0.870            0.593     1.502     3.307     6.686
+bestq_off              5.730       50,190.627     0.880            0.589     1.578     3.404     6.579
+
+paired revenue difference per block (moving-block bootstrap 7 days, 95 % CI):
+     strategy          vs  mean_diff_per_block  diff_per_mw_year  ci_lo  ci_hi  rel_diff_pct  significant
+   bestq_qsel    lgbm_off                0.042           366.818 -0.039  0.228         0.728        False
+     best_off    lgbm_off               -0.024          -214.372 -0.129  0.156        -0.425        False
+    qavg_qsel    lgbm_off               -0.056          -490.526 -0.150  0.154        -0.973        False
+   invmae_off    lgbm_off               -0.023          -204.109 -0.099  0.143        -0.405        False
+   tabpfn_off    lgbm_off               -0.024          -214.372 -0.121  0.163        -0.425        False
+best_past_off    lgbm_off               -0.101          -885.875 -0.167  0.085        -1.758        False
+     bestq_qk    lgbm_off                0.015           133.580 -0.084  0.210         0.265        False
+   lgbmq_qsel    lgbm_off               -0.145        -1,267.509 -0.282 -0.022        -2.515         True
+    qavg_qsel    qavg_off               -0.043          -375.015 -0.128  0.037        -0.746        False
+   lgbmq_qsel   lgbmq_off               -0.132        -1,152.403 -0.279 -0.023        -2.292         True
+ tabpfnq_qsel tabpfnq_off                0.066           581.190  0.010  0.140         1.158         True
+   bestq_qsel   bestq_off                0.066           581.190  0.007  0.140         1.158         True
+   bestq_qsel    best_off                0.066           581.190  0.003  0.143         1.158         True
+   bestq_qsel   naive_off                0.370         3,236.979  0.140  0.612         6.810         True
+     best_off   naive_off                0.303         2,655.789  0.065  0.515         5.587         True
+         best        lgbm                0.182         1,592.011  0.016  0.450         3.477         True
+
+chosen k / tau (share of months): best_off: 0.9 88%, 1.0 12%; bestq_qsel: 0.3 88%, 0.5 12%; lgbm_off: 0.9 88%, 1.0 12%; qavg_qsel: 0.3 88%, 0.5 12%
+
+ex-post revenue share of oracle for every FIXED tau (diagnostic only, not a strategy):
+model  lgbm_q   qavg  tabpfn
+tau                         
+0.050  52.000 50.500  45.100
+0.100  56.300 56.400  53.100
+0.200  59.500 60.300  59.200
+0.300  60.100 60.900  61.700
+0.400  57.700 57.000  59.200
+0.500  53.300 52.400  55.600
+0.600  39.900 43.300  50.500
+0.700  34.000 34.900  44.200
+0.800  25.800 25.200  34.000
+0.900  19.600 18.400  20.200
+0.950  17.100 15.700  12.300
+
+== mFRR|up|4h  (n = 9,958)
+               rev_per_block  rev_per_mw_year  win_rate  share_of_oracle  mae_vs_y  mae_vs_c  mean_bid
+strategy                                                                                              
+oracle                 5.236       45,870.669     1.000            1.000     1.709     0.000     5.236
+naive                  1.971       17,265.920     0.586            0.376     1.183     2.327     3.535
+naive_off              2.391       20,945.799     0.818            0.457     1.147     2.522     3.021
+lgbm                   2.419       21,186.516     0.732            0.462     0.890     2.263     3.243
+lgbm_off               2.487       21,789.644     0.836            0.475     0.943     2.424     2.976
+invmae                 2.478       21,710.034     0.713            0.473     0.859     2.256     3.228
+invmae_off             2.527       22,137.804     0.816            0.483     0.914     2.387     3.007
+tabpfn                 2.557       22,403.434     0.795            0.488     0.882     2.301     3.143
+tabpfn_off             2.555       22,381.135     0.833            0.488     0.914     2.348     3.072
+best_past_off          2.488       21,798.499     0.821            0.475     0.947     2.401     3.038
+best                   2.478       21,710.034     0.713            0.473     0.859     2.256     3.228
+best_off               2.527       22,137.804     0.816            0.483     0.914     2.387     3.007
+qavg_qsel              2.509       21,981.927     0.792            0.479     0.888     2.276     3.176
+qavg_qk                2.566       22,476.027     0.786            0.490     0.900     2.291     3.191
+qavg_off               2.520       22,077.505     0.808            0.481     0.906     2.353     3.059
+lgbmq_qsel             2.462       21,562.773     0.825            0.470     0.947     2.390     3.050
+lgbmq_qk               2.506       21,948.815     0.808            0.478     0.945     2.365     3.123
+lgbmq_off              2.492       21,826.831     0.837            0.476     0.938     2.417     2.985
+tabpfnq_qsel           2.584       22,638.927     0.806            0.494     0.898     2.257     3.242
+tabpfnq_qk             2.623       22,980.239     0.786            0.501     0.990     2.257     3.439
+tabpfnq_off            2.555       22,381.135     0.833            0.488     0.914     2.348     3.072
+bestq_qsel             2.509       21,981.927     0.792            0.479     0.888     2.276     3.176
+bestq_qk               2.566       22,476.027     0.786            0.490     0.900     2.291     3.191
+bestq_off              2.520       22,077.505     0.808            0.481     0.906     2.353     3.059
+
+paired revenue difference per block (moving-block bootstrap 7 days, 95 % CI):
+     strategy          vs  mean_diff_per_block  diff_per_mw_year  ci_lo  ci_hi  rel_diff_pct  significant
+   bestq_qsel    lgbm_off                0.022           192.283 -0.034  0.074         0.882        False
+     best_off    lgbm_off                0.040           348.161 -0.000  0.083         1.598        False
+    qavg_qsel    lgbm_off                0.022           192.283 -0.032  0.074         0.882        False
+   invmae_off    lgbm_off                0.040           348.161 -0.000  0.087         1.598        False
+   tabpfn_off    lgbm_off                0.068           591.492  0.009  0.134         2.715         True
+best_past_off    lgbm_off                0.001             8.855 -0.032  0.039         0.041        False
+     bestq_qk    lgbm_off                0.078           686.384  0.021  0.141         3.150         True
+   lgbmq_qsel    lgbm_off               -0.026          -226.870 -0.066  0.014        -1.041        False
+    qavg_qsel    qavg_off               -0.011           -95.578 -0.058  0.028        -0.433        False
+   lgbmq_qsel   lgbmq_off               -0.030          -264.058 -0.071  0.009        -1.210        False
+ tabpfnq_qsel tabpfnq_off                0.029           257.792 -0.018  0.076         1.152        False
+   bestq_qsel   bestq_off               -0.011           -95.578 -0.058  0.028        -0.433        False
+   bestq_qsel    best_off               -0.018          -155.878 -0.061  0.021        -0.704        False
+   bestq_qsel   naive_off                0.118         1,036.128  0.045  0.195         4.947         True
+     best_off   naive_off                0.136         1,192.006  0.067  0.206         5.691         True
+         best        lgbm                0.060           523.519  0.021  0.098         2.471         True
+
+chosen k / tau (share of months): best_off: 0.9 53%, 1.0 22%, 0.8 17%, 1.1 7%; bestq_qsel: 0.3 28%, 0.5 22%, 0.4 17%, 0.2 14%; lgbm_off: 0.9 60%, 1.0 22%, 0.8 17%; qavg_qsel: 0.3 28%, 0.5 22%, 0.4 17%, 0.2 14%
+
+ex-post revenue share of oracle for every FIXED tau (diagnostic only, not a strategy):
+model  lgbm_q   qavg  tabpfn
+tau                         
+0.050  36.800 37.500  31.000
+0.100  41.600 42.300  37.500
+0.200  45.500 46.600  43.600
+0.300  47.000 47.900  46.800
+0.400  47.300 48.400  48.600
+0.500  46.500 47.900  48.800
+0.600  43.900 46.200  48.000
+0.700  41.300 43.400  46.500
+0.800  38.000 38.700  41.900
+0.900  28.000 31.300  33.600
+0.950  22.300 24.300  24.300
+
+== mFRR|down|4h  (n = 9,226)
+               rev_per_block  rev_per_mw_year  win_rate  share_of_oracle  mae_vs_y  mae_vs_c  mean_bid
+strategy                                                                                              
+oracle                23.566      206,439.389     1.000            1.000     5.807     0.000    23.566
+naive                 10.606       92,908.132     0.624            0.450     4.443     8.541    17.672
+naive_off             12.284      107,611.557     0.846            0.521     4.834     9.851    15.021
+lgbm                  11.676      102,281.303     0.723            0.495     4.048     8.447    17.067
+lgbm_off              12.748      111,671.663     0.861            0.541     4.369     9.393    15.276
+invmae                11.868      103,966.306     0.695            0.504     3.914     8.528    16.754
+invmae_off            12.544      109,886.147     0.830            0.532     4.378     9.514    15.081
+tabpfn                12.495      109,455.191     0.764            0.530     4.035     8.890    15.915
+tabpfn_off            12.439      108,966.481     0.817            0.528     4.328     9.343    15.293
+best_past_off         12.546      109,905.214     0.850            0.532     4.474     9.462    15.328
+best                  11.868      103,966.306     0.695            0.504     3.914     8.528    16.754
+best_off              12.544      109,886.147     0.830            0.532     4.378     9.514    15.081
+qavg_qsel             12.272      107,502.130     0.818            0.521     4.204     9.246    15.419
+qavg_qk               12.080      105,817.775     0.799            0.513     4.410     9.342    15.798
+qavg_off              12.453      109,086.877     0.827            0.528     4.290     9.404    15.197
+lgbmq_qsel            12.641      110,737.552     0.846            0.536     4.266     9.284    15.352
+lgbmq_qk              12.514      109,623.173     0.851            0.531     4.408     9.431    15.334
+lgbmq_off             12.675      111,032.740     0.859            0.538     4.384     9.384    15.309
+tabpfnq_qsel          12.547      109,909.830     0.798            0.532     4.171     9.116    15.539
+tabpfnq_qk            12.576      110,165.671     0.791            0.534     4.459     9.230    15.968
+tabpfnq_off           12.439      108,966.481     0.817            0.528     4.328     9.343    15.293
+bestq_qsel            12.272      107,502.130     0.818            0.521     4.204     9.246    15.419
+bestq_qk              12.080      105,817.775     0.799            0.513     4.410     9.342    15.798
+bestq_off             12.453      109,086.877     0.827            0.528     4.290     9.404    15.197
+
+paired revenue difference per block (moving-block bootstrap 7 days, 95 % CI):
+     strategy          vs  mean_diff_per_block  diff_per_mw_year  ci_lo  ci_hi  rel_diff_pct  significant
+   bestq_qsel    lgbm_off               -0.476        -4,169.533 -0.797 -0.204        -3.734         True
+     best_off    lgbm_off               -0.204        -1,785.517 -0.436 -0.029        -1.599         True
+    qavg_qsel    lgbm_off               -0.476        -4,169.533 -0.807 -0.205        -3.734         True
+   invmae_off    lgbm_off               -0.204        -1,785.517 -0.420 -0.032        -1.599         True
+   tabpfn_off    lgbm_off               -0.309        -2,705.182 -0.586 -0.087        -2.422         True
+best_past_off    lgbm_off               -0.202        -1,766.449 -0.423 -0.022        -1.582         True
+     bestq_qk    lgbm_off               -0.668        -5,853.888 -1.012 -0.376        -5.242         True
+   lgbmq_qsel    lgbm_off               -0.107          -934.112 -0.291  0.069        -0.836        False
+    qavg_qsel    qavg_off               -0.181        -1,584.747 -0.352 -0.029        -1.453         True
+   lgbmq_qsel   lgbmq_off               -0.034          -295.189 -0.238  0.151        -0.266        False
+ tabpfnq_qsel tabpfnq_off                0.108           943.348 -0.031  0.270         0.866        False
+   bestq_qsel   bestq_off               -0.181        -1,584.747 -0.383 -0.019        -1.453         True
+   bestq_qsel    best_off               -0.272        -2,384.017 -0.502 -0.065        -2.170         True
+   bestq_qsel   naive_off               -0.012          -109.427 -0.372  0.333        -0.102        False
+     best_off   naive_off                0.260         2,274.589 -0.103  0.615         2.114        False
+         best        lgbm                0.192         1,685.003 -0.012  0.405         1.647        False
+
+chosen k / tau (share of months): best_off: 0.9 65%, 0.8 18%, 1.0 14%, 1.1 4%; bestq_qsel: 0.2 35%, 0.3 25%, 0.4 19%, 0.5 14%; lgbm_off: 0.9 81%, 1.0 12%, 0.8 7%; qavg_qsel: 0.2 35%, 0.3 25%, 0.4 19%, 0.5 14%
+
+ex-post revenue share of oracle for every FIXED tau (diagnostic only, not a strategy):
+model  lgbm_q   qavg  tabpfn
+tau                         
+0.050  42.300 42.700  33.600
+0.100  47.500 47.800  41.600
+0.200  52.400 52.400  48.800
+0.300  53.800 53.400  51.900
+0.400  52.400 52.500  53.200
+0.500  49.600 50.200  53.000
+0.600  45.700 47.400  50.900
+0.700  39.500 43.300  48.200
+0.800  32.600 36.000  41.800
+0.900  25.600 27.900  31.000
+0.950  20.200 21.200  20.400
+
+== Decision rule (declared before the run): candidate replaces lgbm_off if significantly better in >= 2 of 4 series and not significantly worse in any
+   bestq_qsel     better in 0, worse in 1 of 4 series -> does not meet the rule   aFRR down 4h +0.7%  aFRR up 4h +1.8%  mFRR down 4h -3.7%*  mFRR up 4h +0.9%
+   best_off       better in 0, worse in 1 of 4 series -> does not meet the rule   aFRR down 4h -0.4%  aFRR up 4h +2.6%  mFRR down 4h -1.6%*  mFRR up 4h +1.6%
+   qavg_qsel      better in 0, worse in 1 of 4 series -> does not meet the rule   aFRR down 4h -1.0%  aFRR up 4h -1.3%  mFRR down 4h -3.7%*  mFRR up 4h +0.9%
+   bestq_qk       better in 1, worse in 1 of 4 series -> does not meet the rule   aFRR down 4h +0.3%  aFRR up 4h +0.3%  mFRR down 4h -5.2%*  mFRR up 4h +3.2%*
+   best_past_off  better in 0, worse in 1 of 4 series -> does not meet the rule   aFRR down 4h -1.8%  aFRR up 4h -1.0%  mFRR down 4h -1.6%*  mFRR up 4h +0.0%
+
+== share of oracle revenue by year (selected strategies)
+strategy           best_off  bestq_qsel  lgbm_off  naive_off  qavg_qsel
+series       year                                                      
+aFRR|down|4h 2026     0.589       0.596     0.592      0.558      0.586
+aFRR|up|4h   2026     0.671       0.667     0.654      0.604      0.646
+mFRR|down|4h 2021     0.517       0.513     0.521      0.485      0.513
+             2022     0.536       0.513     0.541      0.518      0.513
+             2023     0.496       0.481     0.512      0.485      0.481
+             2024     0.581       0.567     0.561      0.593      0.567
+             2025     0.558       0.566     0.583      0.582      0.566
+             2026     0.512       0.514     0.514      0.505      0.514
+mFRR|up|4h   2021     0.443       0.444     0.444      0.424      0.444
+             2022     0.477       0.467     0.461      0.441      0.467
+             2023     0.568       0.568     0.559      0.523      0.568
+             2024     0.504       0.501     0.474      0.463      0.501
+             2025     0.509       0.506     0.509      0.503      0.506
+             2026     0.524       0.527     0.517      0.518      0.527
